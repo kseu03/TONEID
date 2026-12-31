@@ -339,7 +339,15 @@ h1{font-size:26px;line-height:35px;font-weight:700;letter-spacing:-.035em}
 /* 하단: 코치 캡슐과 탭 */
 .dock{position:absolute;left:0;right:0;bottom:0;z-index:20;pointer-events:none}.dock>*{pointer-events:auto}
 .cap{margin:0 16px 8px;background:rgba(255,255,255,.97);border-radius:24px;box-shadow:0 1px 2px rgba(17,19,23,.05),0 8px 22px rgba(17,19,23,.09),0 0 0 1px rgba(17,19,23,.05);height:50px;display:grid;grid-template-columns:34px 1fr auto auto;gap:10px;align-items:center;padding:0 4px 0 8px;overflow:hidden;transition:height 280ms cubic-bezier(.32,.72,0,1);touch-action:none}
-.cap .cf{width:34px;height:34px;border-radius:17px;overflow:hidden;background:var(--fill)}.cap .cf img,.cap .cf .ini{width:100%;height:100%;object-fit:cover;object-position:50% 15%}.cap .cf .ini{font-size:14px;font-weight:700;background:#DDE0E7;color:var(--ink)}
+.cap .cf{width:34px;height:34px;border-radius:17px;overflow:hidden;background:var(--fill);position:relative;flex-shrink:0}.cap .cf img,.cap .cf video,.cap .cf .ini{width:100%;height:100%;object-fit:cover;object-position:50% 15%;display:block}.cap .cf .ini{font-size:14px;font-weight:700;background:#DDE0E7;color:var(--ink)}
+/* 펫처럼 살짝 왔다 갔다 + 숨 쉬는 살아 있는 미니 코치 */
+@keyframes coachPetFloat{0%{transform:translate3d(0,0,0) rotate(0deg)}25%{transform:translate3d(5px,-3px,0) rotate(0.7deg)}50%{transform:translate3d(0,-5px,0) rotate(0deg)}75%{transform:translate3d(-5px,-2px,0) rotate(-0.7deg)}100%{transform:translate3d(0,0,0) rotate(0deg)}}
+@keyframes coachPetBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+.cap:not(.open):not(.talking){animation:coachPetFloat 5.2s ease-in-out infinite}
+.cap.talking .cf{box-shadow:0 0 0 2.5px rgba(59,130,246,.85),0 0 12px rgba(59,130,246,.45)}
+.cap .cf img{animation:coachPetBreathe 3.8s ease-in-out infinite}
+.cap .cf video{animation:none}
+@media (prefers-reduced-motion:reduce){.cap:not(.open):not(.talking),.cap .cf img{animation:none!important}}
 .cap .tx{min-width:0}.cap .tx small{display:block;font-size:10.5px;line-height:14px;color:var(--ink3);font-weight:500;white-space:nowrap}.cap [data-cap]{font-size:13.5px;line-height:19px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cap .wave{height:16px;opacity:0;transition:opacity .2s}.cap.talking .wave{opacity:1}
 .cap .pl{width:44px;height:44px;display:grid;place-items:center;color:var(--act)}
@@ -2134,7 +2142,10 @@ function toast(msg) { const t = $('#toast'); t.textContent = UI.voice(msg); t.cl
 /* ==========================================================================
    7. AI 코치: 가상인물, 음성, 파형, 자막
    ========================================================================== */
-const COACHES = { f: { name: '서아', img: 'assets/teacher-f.png', label: '여성' }, m: { name: '지안', img: 'assets/teacher-m.png', label: '남성' } };
+const COACHES = {
+  f: { name: '서아', img: 'assets/teacher-f.png', video: 'assets/teacher-f-loop.mp4', label: '여성', audio: { calm: 'assets/audio/seoa-calm.mp3', clear: 'assets/audio/seoa-crisp.mp3', warm: 'assets/audio/seoa-warm.mp3' } },
+  m: { name: '지안', img: 'assets/teacher-m.png', video: null, label: '남성', audio: { calm: 'assets/audio/jian-calm.mp3', clear: 'assets/audio/jian-crisp.mp3', warm: 'assets/audio/jian-warm.mp3' } }
+};
 const VOICES = {
   calm:  { name: '차분하게', rate: 0.92, f: 0.95, m: 0.70, note: '짧고 단정한 문장' },
   clear: { name: '또렷하게', rate: 1.06, f: 1.05, m: 0.80, note: '결론과 숫자부터' },
@@ -2161,7 +2172,11 @@ const Coach = {
   who() { return COACHES[S.coach.g]; },
   scene(k, ctx = null) { this.stop(); S.coach.scene = k; S.coach.ctx = ctx; this.compose(); },
   compose() { const f = (LINES[S.coach.scene] || LINES.hello)[S.coach.voice]; S.coach.text = f(this.who().name, S.coach.ctx); this.paint(); },
-  img(c = '') { const w = this.who(); return `<img class="${c}" src="${w.img}" alt="${w.name}, AI 가상인물 코치" onerror="coachFail(this,'${w.name[0]}')">`; },
+  img(c = '') {
+    const w = this.who();
+    if (w.video) return `<video class="${c}" src="${w.video}" poster="${w.img}" autoplay loop muted playsinline preload="auto" aria-label="${w.name}, AI 가상인물 코치"></video>`;
+    return `<img class="${c}" src="${w.img}" alt="${w.name}, AI 가상인물 코치" onerror="coachFail(this,'${w.name[0]}')">`;
+  },
   wave(n = 5) { return `<span class="wave" data-wave aria-hidden="true">${'<i></i>'.repeat(n)}</span>`; },
   words() { return S.coach.text.split(' '); },
   capHtml() { return this.words().map(w => `<span>${esc(w)}</span>`).join(' '); },
@@ -2179,9 +2194,30 @@ const Coach = {
   },
   toggle() { S.coach.speaking ? this.stop() : this.play(); },
   play() {
-    this.stop(); const id = ++this.token, V = VOICES[S.coach.voice], text = S.coach.text;
-    this.dur = text.replace(/\s/g, '').length * 165 / V.rate + 500; S.coach.speaking = true; S.coach.note = ''; this.t0 = performance.now(); this.paint(); this.tick();
-    const pv = this.pickVoice(), quiet = S.coach.mute && app.classList.contains('call'); let started = false;      /* 통화 중 '소리 끄기'면 자막만 */
+    this.stop(); const id = ++this.token, V = VOICES[S.coach.voice], w = this.who(), text = S.coach.text;
+    const mp3 = w.audio && w.audio[S.coach.voice];
+    const quiet = S.coach.mute && app.classList.contains('call');
+    this.dur = text.replace(/\s/g, '').length * 165 / V.rate + 500;
+    S.coach.speaking = true; S.coach.note = ''; this.t0 = performance.now(); this.paint(); this.tick();
+    /* 자연스러운 사람 목소리 MP3 우선 재생 (기계음 0%) */
+    if (!quiet && mp3) {
+      try {
+        const a = new Audio(mp3);
+        a.preload = 'auto';
+        this.audioEl = a;
+        a.onloadedmetadata = () => { if (id === this.token && a.duration && isFinite(a.duration)) this.dur = a.duration * 1000; };
+        a.onplay = () => { if (id === this.token) this.t0 = performance.now(); };
+        a.onended = () => { if (id === this.token) this.stop(); };
+        a.onerror = () => { if (id === this.token) this._playTtsFallback(id, V, text, quiet); };
+        const p = a.play();
+        if (p && p.catch) p.catch(() => { if (id === this.token) this._playTtsFallback(id, V, text, quiet); });
+        return;
+      } catch (e) { /* 아래 fallback으로 */ }
+    }
+    this._playTtsFallback(id, V, text, quiet);
+  },
+  _playTtsFallback(id, V, text, quiet) {
+    const pv = this.pickVoice(); let started = false;
     if (!quiet && 'speechSynthesis' in window) {
       const u = new SpeechSynthesisUtterance(text); u.lang = 'ko-KR'; if (pv.v) u.voice = pv.v; u.rate = V.rate; u.pitch = S.coach.g === 'm' && pv.exact ? 1 : V[S.coach.g];
       u.onstart = () => { if (id !== this.token) return; started = true; this.t0 = performance.now(); };
@@ -2194,7 +2230,7 @@ const Coach = {
     if (!pv.any) S.coach.note = '한국어 음성을 찾지 못하면 자막으로 보여줘요.';
     setTimeout(() => { if (id === this.token && S.coach.speaking && (!started || performance.now() - this.t0 > this.dur + 1500)) this.stop(); }, this.dur + 1200);
   },
-  stop() { this.token++; cancelAnimationFrame(this.raf); if ('speechSynthesis' in window) speechSynthesis.cancel(); const was = S.coach.speaking; S.coach.speaking = false; if (was) this.paint(); $$('[data-wave] i').forEach(i => (i.style.transform = '')); $$('[data-cap]').forEach(e => (e.scrollLeft = 0)); },
+  stop() { this.token++; cancelAnimationFrame(this.raf); if (this.audioEl) { try { this.audioEl.pause(); this.audioEl.currentTime = 0; } catch (e) {} this.audioEl = null; } if ('speechSynthesis' in window) speechSynthesis.cancel(); const was = S.coach.speaking; S.coach.speaking = false; if (was) this.paint(); $$('[data-wave] i').forEach(i => (i.style.transform = '')); $$('[data-cap]').forEach(e => (e.scrollLeft = 0)); },
   tick() {
     if (!S.coach.speaking) return;
     const t = performance.now() - this.t0, r = clamp(t / this.dur, 0, 1), text = S.coach.text, ch = text[Math.min(text.length - 1, Math.floor(r * text.length))] || ' ';
