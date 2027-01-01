@@ -20,17 +20,17 @@
 /* ==========================================================================
    공통 바닥: 초기화, 색과 크기 토큰, 앱 틀
    앱 화면은 코치 설정 시트와 같은 값을 씁니다
-   바탕 #F5F6F8 / 카드 #FFF / 글자 #191F28 · 보조 #4E5968 / 면 #E5E8EB / 포인트는 자두 #8E2043 하나
+   바탕 #F5F6F8 / 카드 #FFF / 글자 #191F28 · 보조 #4E5968 / 면 #E5E8EB / 포인트는 차콜 #191F28 하나
    ========================================================================== */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 :root{
   --font:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;--serif:var(--font);
   --bg:#F5F6F8;--surface:#FFF;--ink:#191F28;--ink2:#4E5968;--ink3:#626C7A;--line:#E5E8EB;--fill:#F2F4F6;--off:#D1D6DB;--track:#E5E8EB;
-  --act:#8E2043;--act-p:#751836;--act-s:#F8ECF0;--cta:#191F28;--cta-p:#333D4B;--focus:#191F28;--scrim:rgba(25,31,40,.5);
+  --act:#191F28;--act-p:#333D4B;--act-s:#F2F4F6;--cta:#191F28;--cta-p:#333D4B;--focus:#191F28;--scrim:rgba(25,31,40,.5);
   --r-card:20px;--r-in:16px;--r-btn:14px;--pad:20px;--dock:58px;--st:calc(12px + env(safe-area-inset-top));
   --ease:cubic-bezier(.32,.72,0,1);--t-sheet:300ms var(--ease);--mast:24.800vw;
-  --paper:#F5F6F8;--butter:#F8ECF0;--wine:#191F28;--wine2:#4E5968;--hair:#E5E8EB;--strip:0px;
+  --paper:#F5F6F8;--butter:#F2F4F6;--wine:#191F28;--wine2:#4E5968;--hair:#E5E8EB;--strip:0px;
 }
 :root:lang(ja){--font:'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic UI','Yu Gothic','Noto Sans JP','Pretendard',sans-serif;--serif:var(--font)}
 :root:lang(zh-Hans){--font:'PingFang SC','Microsoft YaHei','Noto Sans SC','Pretendard',sans-serif;--serif:var(--font)}
@@ -365,7 +365,7 @@ button{transition:transform 80ms}button:active{transform:scale(.98)}.strip butto
 /* ==========================================================================
    TONEID 미니 펫 컴패니언 (공용)
    ========================================================================== */
-:root{--pw-tip:#8E2043;--pet-w:78px}
+:root{--pw-tip:#191F28;--pet-w:78px}
 .pet-svg{display:block;width:100%;height:auto;overflow:visible}
 .pet-svg *{transform-box:view-box}
 .pet-chip{position:absolute;right:10px;bottom:calc(env(safe-area-inset-bottom) + (var(--dock) - 44px)/2);z-index:21;width:44px;height:44px;border-radius:50%;background:var(--act-s);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(25,31,40,.08)}.pet-chip span{position:absolute;left:5px;top:5px;width:34px;height:60px}.pet-chip span .pet-svg{width:52px;margin-left:-9px}.pet-chip[aria-expanded=true]{box-shadow:inset 0 0 0 2px var(--act)}
@@ -2454,7 +2454,7 @@ function copyText(text, done) {
 }
 
 /* ==========================================================================
-   7. 코치: 이름, 그림, 사람 목소리 미리듣기 6종. 안내 대사는 companion-script 에 있습니다
+   7. 코치: 이름, 그림, 사람 목소리 미리듣기(한국어 6종 + 언어별 18종). 안내 대사는 companion-script 에 있습니다
    ========================================================================== */
 const COACHES = {
   f: { name: '서아', img: 'assets/teacher-f.png', video: 'assets/teacher-f-loop.mp4', label: '여성', audio: { calm: 'assets/audio/seoa-calm.mp3', clear: 'assets/audio/seoa-crisp.mp3', warm: 'assets/audio/seoa-warm.mp3' } },
@@ -3184,7 +3184,7 @@ function hairArt(g) {
     part: ['', `<path d="M92 42c-20-4-36 18-34 52 0 8 2 14 4 20 2-10 6-18 12-24 10-10 18-24 18-48z" fill="${H}"/><path d="M92 42c26-14 54 8 50 52 0 8-2 14-4 20-2-12-7-20-14-27-14-12-28-22-32-45z" fill="${H}"/>${st('M88 50c-4 16-12 28-22 38')}${st('M100 46c8 18 20 28 34 42')}${st('M110 42c12 12 22 24 28 44', L, 1.4, .4)}<path d="M62 114c0-8 1-14 4-20M138 114c0-8-1-14-4-20" stroke="${D}" stroke-width="5" stroke-linecap="round" fill="none"/>`],
     asperm: ['', `<path d="M60 112c-14-14-10-34-2-42-4-16 12-32 24-30 10-12 30-10 38-2 16-4 28 12 24 28 12 12 10 32-4 46-1-8-4-14-8-18-2 4-5 6-9 7 1-10-6-22-20-30-10 12-18 20-18 32-5-1-8-4-10-8-7 4-12 10-15 17z" fill="${H}"/>${['M70 56c8-6 16-4 18 4-4-2-10 0-12 6', 'M96 44c10-4 18 2 18 10-5-4-12-2-14 4', 'M120 54c10 0 16 8 14 16-3-5-9-6-13-2', 'M62 78c6-8 14-8 18-2-5 0-9 4-9 9', 'M124 80c8-4 14 0 16 8-4-3-9-2-12 2'].map(d => st(d, L, 2, .65)).join('')}`],
     slickback: ['', `<path d="M62 104C50 60 70 30 102 30c32 0 48 30 36 74-2-10-5-18-10-24-8-10-18-14-28-14s-20 4-28 14c-5 6-8 14-10 24z" fill="${H}"/>${st('M74 74c2-18 10-32 22-40', L, 2)}${st('M88 67c2-14 8-26 16-34', L, 2)}${st('M104 66c0-12 4-22 10-30', L, 2)}${st('M120 70c-1-12 2-20 6-26', L, 2)}<path d="M62 106c-1-8 0-14 2-18M138 106c1-8 0-14-2-18" stroke="${D}" stroke-width="5" stroke-linecap="round" fill="none"/>`],
-    down: ['', `<path d="M64 116c-7-46 8-80 38-80 28 0 42 32 34 80-3-8-4-16-5-24-12 4-20 2-26-6-10 8-22 10-34 6-2 8-4 16-7 24z" fill="${H}"/>${st('M82 50c-4 12-4 24-4 34')}${st('M108 44c2 12 2 24 0 36')}<g stroke="#8E2043" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M44 76v34M37 102l7 8 7-8"/><path d="M156 76v34M149 102l7 8 7-8"/></g>`]
+    down: ['', `<path d="M64 116c-7-46 8-80 38-80 28 0 42 32 34 80-3-8-4-16-5-24-12 4-20 2-26-6-10 8-22 10-34 6-2 8-4 16-7 24z" fill="${H}"/>${st('M82 50c-4 12-4 24-4 34')}${st('M108 44c2 12 2 24 0 36')}<g stroke="#191F28" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M44 76v34M37 102l7 8 7-8"/><path d="M156 76v34M149 102l7 8 7-8"/></g>`]
   }[g.art];
   return svgBox(A[0] + body + face + A[1]);
 }
@@ -3226,7 +3226,7 @@ const PetArt = (() => {
    TONEID 코치
    - 평소에는 44px 동그란 단추 하나로 접혀 있습니다. 탭바 오른쪽 칸(영통에서는 오른쪽 위)이 전용 자리라 아무것도 가리지 않습니다
    - 누르면 안내 띠가 열립니다. 띠는 본문 위에 겹치지 않고 본문을 그만큼 줄여 자리를 만듭니다
-   - 저절로 움직이거나 말을 걸지 않습니다. 문구가 녹음과 같은 줄만 사람 목소리 MP3(assets/audio/lines/*.mp3)를 재생하고, 나머지는 자막만 보여 줍니다
+   - 저절로 움직이거나 말을 걸지 않습니다. 문구가 녹음과 같은 줄만 사람 목소리 MP3(assets/audio/lines/{언어}/{코치}/*.mp3)를 재생하고, 나머지는 자막만 보여 줍니다
    본문 스크립트의 S, Coach, Sheet, UI, ACT, $, $$, clamp, josa, icon 을 그대로 씁니다
    ========================================================================== */
 const Companion = (() => {
@@ -3235,16 +3235,23 @@ const Companion = (() => {
   /* mp3에 실제로 녹음된 문장(받아쓰기). at: 둘째 문장이 시작되는 초 */
   const RECORDED = {
     f: { calm: { s: 3, t: ['서아입니다. 밝은 곳에서 정면을 봐 주세요.'] },
-         clear: { s: 7, at: 3.5, t: ['서아입니다. 밝은 곳에서 정면을 봐 주세요.', '결론부터 숫자만 딱 짚어 드릴게요.'] },
-         warm: { s: 7, at: 3.6, t: ['서아입니다. 밝은 곳에서 편하게 정면을 봐 주세요.', '하나씩 차근차근 알려 드릴게요.'] } },
+         clear: { s: 6, at: 3.5, t: ['서아입니다. 밝은 곳에서 정면을 봐 주세요.', '결론부터 숫자만 딱 짚어 드릴게요.'] },
+         warm: { s: 6, at: 4.3, t: ['서아입니다. 밝은 곳에서 편하게 정면을 봐 주세요.', '하나씩 차근차근 알려 드릴게요.'] } },
     m: { calm: { s: 3, t: ['지안입니다. 밝은 곳에서 정면을 봐 주세요.'] },
-         clear: { s: 5, at: 2.7, t: ['지안입니다. 밝은 곳에서 정면을 봐 주세요.', '핵심부터 깔끔하게 정리해 드릴게요.'] },
-         warm: { s: 6, at: 3.2, t: ['지안입니다. 밝은 곳에서 편하게 정면을 봐 주세요.', '하나씩 쉽게 같이 볼게요.'] } }
+         clear: { s: 6, at: 4.0, t: ['지안입니다. 밝은 곳에서 정면을 봐 주세요.', '핵심부터 깔끔하게 정리해 드릴게요.'] },
+         warm: { s: 6, at: 4.6, t: ['지안입니다. 밝은 곳에서 편하게 정면을 봐 주세요.', '하나씩 쉽게 같이 볼게요.'] } }
   };
   const recorded = () => RECORDED[S.coach.g][S.coach.voice];
   const recText = (g, v) => RECORDED[g][v].t.map(t => tx(t));
-  /* 대사별 사람 목소리 MP3 (서아 차분 톤과 같은 ko-kr-storyteller-9) */
-  const lineMp3 = id => `assets/audio/lines/${id}.mp3`;
+  /* 대사별 사람 목소리 MP3: 언어 × 코치별로 따로 녹음했습니다 (assets/audio/lines/{언어}/{f|m}/{id}.mp3)
+     - 서아(f): 한국어 ko-kr-assistant-3 · 영어/일본어/중국어 Aoede
+     - 지안(m): 한국어 ko-kr-assistant-5 · 영어/일본어/중국어 Achird
+     녹음이 없는 대사는 한국어로 대신 읽지 않고 자막만 보여 줍니다 */
+  const LINE_IDS = new Set(['home-shoot', 'home-quick', 'scan-ask', 'result-cleanser', 'result-shade', 'routine-fit', 'routine-steps', 'routine-pm', 'dict-cho', 'dict-tap', 'color-tone', 'color-shade', 'unlocked']);
+  const lineMp3 = id => LINE_IDS.has(id) ? `assets/audio/lines/${LANG}/${S.coach.g}/${id}.mp3` : null;
+  /* 미리듣기: 한국어는 기본 파일(서아 ko-kr-assistant-3 · 지안 ko-kr-assistant-5, 또렷 톤은 podcaster-4/9)
+     그 밖의 언어는 그 나라 말 인사말을 녹음한 assets/audio/preview/{언어}/ 파일을 씁니다 */
+  const previewSrc = (g, v) => LANG === 'ko' ? COACHES[g].audio[v] : `assets/audio/preview/${LANG}/${g === 'f' ? 'seoa' : 'jian'}-${v}.mp3`;
 
   /* ---------- 화면 조각 ---------- */
   const chip = document.createElement('button'); chip.type = 'button'; chip.id = 'pet'; chip.className = 'pet-chip'; chip.setAttribute('aria-expanded', 'false'); chip.setAttribute('aria-controls', 'coach-strip');
@@ -3333,9 +3340,7 @@ const Companion = (() => {
     <div class="cpn-tog">
       <label class="switch"><span>${tx('자막 표시')}</span><input type="checkbox" data-change="caption" ${S.coach.caption ? 'checked' : ''}><i></i></label>
       <label class="switch"><span>${tx('음성 안내')}</span><input type="checkbox" data-change="sound" ${S.coach.mute ? '' : 'checked'}><i></i></label>
-      <div class="lrow"><span>${tx('언어')}</span>${langSeg()}</div>
     </div>
-    ${LANG === 'ko' ? '' : `<p class="hint">${tx('목소리는 한국어로 나오고, 자막은 고른 언어로 보여 드려요.')}</p>`}
   </div>`;
   };
   function openPanel() { stop(); stopPreview(); Sheet.open({ label: () => tx('코치 설정'), size: 'auto', cls: 'coachset', html: panelHtml, foot: () => `<button class="k-btn main" type="button" data-act="pet-again">${tx('다시 안내받기')}</button><p class="cpn-fine">${tx('서아·지안은 가상 캐릭터예요. 안내는 참고용이에요.')}</p>`, onClose: stopPreview }); }
@@ -3351,7 +3356,7 @@ const Companion = (() => {
   function stopPreview() { if (pv) { try { pv.a.pause(); } catch (e) {} pv = null; } }
   function preview(g, v) {
     const same = pv && pv.id === g + v; stopPreview(); if (same) { syncPanel(); return; }
-    const src = COACHES[g].audio[v], a = new Audio(src), me = (pv = { id: g + v, g, v, a }); a.onended = () => { if (pv === me) { pv = null; syncPanel(); } }; a.onplaying = () => note('voice', { how: 'mp3', src, text: RECORDED[g][v].t.join(' '), panel: true });
+    const src = previewSrc(g, v), a = new Audio(src), me = (pv = { id: g + v, g, v, a }); a.onended = () => { if (pv === me) { pv = null; syncPanel(); } }; a.onplaying = () => note('voice', { how: 'mp3', src, text: recText(g, v).join(' '), panel: true });
     a.play().catch(() => { if (pv === me) { pv = null; syncPanel(); toast(tx('이 기기에서 목소리를 재생하지 못했어요.')); } }); syncPanel();
   }
   const muteUi = () => { const b = $('[data-call="mute"]'), t = $('[data-call-mute]'); if (b) { b.classList.toggle('muted', !!S.coach.mute); b.setAttribute('aria-pressed', !!S.coach.mute); } if (t) t.textContent = tx(S.coach.mute ? '소리 켜기' : '소리 끄기'); };
@@ -3397,7 +3402,7 @@ const Companion = (() => {
     sync();
   }
   /* 언어가 바뀌면 하던 안내를 멈추고 이름표와 버튼 글자를 바꿉니다 */
-  function relang() { stop(); dress(); muteUi(); }
+  function relang() { stop(); stopPreview(); dress(); muteUi(); }
   return { start, relang, tour, show, stop, openPanel, log, name: '', script: SCRIPT, recorded: RECORDED, state: () => ({ ...st }) };
 })();
 </script>
