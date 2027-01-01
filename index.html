@@ -280,7 +280,7 @@ button{transition:transform 80ms}button:active{transform:scale(.98)}.strip butto
   .lhead .seg{justify-self:end}
 
   /* Hero: 매거진 지면 한 장. 제호가 화면 폭을 채우고 폰이 그 위에 놓입니다 */
-  .pcl{--s:1;display:grid;position:relative;width:100%;margin-top:var(--hd);overflow:hidden;color:var(--wine);grid-template-columns:minmax(0,1.420fr) minmax(0,1fr) calc(414px*var(--s)*.93 + 40px) clamp(40px,5.600vw,96px);grid-template-rows:minmax(calc(100vh - var(--hd)),auto)}
+  .pcl{--s:1;display:grid;position:relative;width:100%;margin-top:var(--hd);overflow:hidden;color:var(--wine);grid-template-columns:minmax(0,1.420fr) minmax(0,1fr) calc(414px*var(--s)*.93 + 40px) 26px clamp(56px,4.800vw,84px);grid-template-rows:minmax(calc(100vh - var(--hd)),auto)}
   .pcl-stage{display:grid;grid-area:1/3;place-items:center end;min-width:0;z-index:3}.pcl-fit{display:block;width:calc(414px*var(--s)*.93);height:calc(868px*var(--s)*.93)}
   .pcl-bezel{position:relative;display:block;width:414px;height:868px;padding:12px;border-radius:56px;background:linear-gradient(145deg,#F28A4E 0%,#DF672B 28%,#C9531E 68%,#EA7E42 100%);box-shadow:inset 0 0 0 1px rgba(255,212,184,.65),inset 0 0 0 2.500px #B14515,inset 0 0 0 5px #0E0F12,0 26px 52px -20px rgba(34,18,10,.34),0 8px 20px -8px rgba(17,19,23,.18);transform:scale(calc(var(--s)*.93));transform-origin:0 0}
   .pcl-bezel::before,.pcl-btn-vol{content:'';display:block;position:absolute;left:-3.500px;width:3.500px;border-radius:2px 0 0 2px;background:linear-gradient(180deg,#F5965E,#BF4B1B)}.pcl-bezel::before{top:128px;height:26px}.pcl-btn-vol{top:174px;height:48px;pointer-events:none;box-shadow:0 62px 0 0 #D65E25}
@@ -299,13 +299,12 @@ button{transition:transform 80ms}button:active{transform:scale(.98)}.strip butto
   .pcl .strip,.pcl .hs,.pcl .qtags{cursor:grab}.pcl .pcl-drag,.pcl .pcl-drag *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
   .b-paper{position:absolute;inset:0;z-index:0;isolation:isolate;background:var(--paper)}
   .b-title{position:absolute;left:0;right:0;top:.04em;color:#EBEDF1;padding-left:clamp(20px,3.200vw,52px);font-family:var(--font);font-weight:800;font-size:calc((100vw - 414px*var(--s)*.93 - 190px)/4.300);line-height:1;letter-spacing:-.055em;white-space:nowrap;z-index:-1;will-change:transform}
-  .b-bottle{position:absolute;left:calc((100vw - 414px*var(--s)*.93 - 90px)*.56);top:5vh;height:48vh;width:auto;mix-blend-mode:multiply;filter:brightness(1.080) contrast(1.060);-webkit-mask:linear-gradient(90deg,transparent,#000 16% 84%,transparent),linear-gradient(transparent,#000 10% 88%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 16% 84%,transparent),linear-gradient(transparent,#000 10% 88%,transparent);mask-composite:intersect;will-change:transform}
   .b-main{grid-area:1/1;z-index:2;align-self:end;padding:0 0 44px clamp(28px,4vw,64px)}.b-name{font-size:17px;font-weight:700;letter-spacing:-.04em}.b-name span{margin-left:12px;font-size:13px;font-weight:400;letter-spacing:-.02em;color:var(--wine2)}
   .b-h{margin-top:12px;font-family:var(--serif);font-size:clamp(36px,3.900vw,62px);line-height:1.240;font-weight:800;letter-spacing:-.05em}:lang(en) .b-h{letter-spacing:-.04em;font-size:clamp(36px,3.800vw,60px);line-height:1.120}:lang(ja) .b-h,:lang(zh-Hans) .b-h{letter-spacing:-.02em;font-size:clamp(34px,3.500vw,54px);line-height:1.300;font-weight:700}
   .b-lead{margin-top:14px;max-width:24em;font-size:16px;line-height:1.600;color:var(--wine2)}.b-note{text-wrap:balance;margin-top:16px;max-width:32em;font-size:13px;line-height:20px;color:var(--ink3)}.b-go{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:22px}
   .b-cta,.b-more{min-height:50px;padding:0 24px;border-radius:var(--r-btn);font-size:16px;font-weight:700;letter-spacing:-.02em;transition:background-color .18s ease,transform .24s var(--ease)}.b-cta{background:var(--act);color:#fff}.b-cta:hover{background:var(--act-p);transform:translateY(-1px)}.b-more{padding:0 18px;font-weight:600;color:var(--wine)}.b-more:hover{background:rgba(25,31,40,.07)}
   .b-lines{grid-area:1/2;z-index:2;align-self:end;display:grid;gap:22px;padding:0 16px 48px clamp(40px,7.600vw,130px)}.b-lines button{display:block;text-align:left}.b-lines b{display:block;font-family:var(--serif);font-weight:700;font-size:clamp(18px,1.500vw,24px);line-height:1.360;letter-spacing:-.04em}:lang(en) .b-lines b{letter-spacing:-.04em;font-size:clamp(19px,1.700vw,26px)}:lang(ja) .b-lines b,:lang(zh-Hans) .b-lines b{letter-spacing:0;font-size:clamp(18px,1.500vw,24px)}.b-lines span{display:inline-block;margin-top:5px;font-size:13px;line-height:20px;text-decoration:underline;text-decoration-color:var(--off);text-underline-offset:4px}.b-lines button:hover span{color:var(--act);text-decoration-color:currentColor}
-  .b-scale-l{display:block;grid-area:1/4;z-index:2;align-self:center;justify-self:start;margin-left:4px;writing-mode:vertical-rl;font-size:12px;line-height:18px;color:var(--ink2);white-space:nowrap}.b-scale{display:flex;flex-direction:column;grid-area:1/4;z-index:1;margin-left:28px;position:relative}.b-scale li{flex:1;background:var(--c);display:grid;place-items:end center;padding-bottom:10px;font-size:13px;color:#5B4636}.b-scale .on{font-weight:800;color:var(--wine);margin-left:-18px}
+  .b-scale-l{display:block;grid-area:1/4;z-index:2;align-self:center;justify-self:start;margin-left:4px;writing-mode:vertical-rl;font-size:12px;line-height:18px;color:var(--ink2);white-space:nowrap}.b-scale{display:flex;flex-direction:column;grid-area:1/5;z-index:1;margin:24px 16px 24px 6px;position:relative;border-radius:14px;overflow:hidden}.b-scale li{flex:1;background:var(--c);display:grid;place-items:end center;padding-bottom:10px;font-size:13px;color:#5B4636}.b-scale .on{font-weight:800;color:var(--wine);box-shadow:inset 0 0 0 2.500px var(--ink)}
 
   /* ------------------------------------------------------------------ 스크롤 섹션 */
   .lpage{position:relative;z-index:1;color:var(--wine)}.lsec{position:relative;padding:clamp(80px,9vw,132px) clamp(28px,4vw,64px)}.lwrap{max-width:1280px;margin:0 auto}
@@ -353,13 +352,13 @@ button{transition:transform 80ms}button:active{transform:scale(.98)}.strip butto
   #pc-toast{display:block;position:fixed;left:50%;bottom:32px;z-index:210;max-width:420px;translate:-50% 0}
 }
 @media (min-width:900px) and (hover:hover){
-  .l4 .pcard:hover,.l4 .gcard:hover{transform:translateY(-8px);box-shadow:0 28px 48px -28px rgba(25,31,40,.38)}.l4 .pcard:hover .pimg img{transform:scale(1.060)}.l4 .gcard:hover .gart svg{transform:scale(1.050)}
+  .l4 .pcard:hover,.l4 .gcard:hover{transform:translateY(-8px);box-shadow:0 28px 48px -28px rgba(25,31,40,.38)}.l4 .pcard:hover .pimg img{transform:scale(1.060)}.l4 .gcard:hover .gart :is(svg,img){transform:scale(1.050)}
   .pcl .btn:not(.act):not(.sub):hover{background:var(--cta-p)}.pcl .btn.act:hover{background:var(--act-p)}.pcl .btn.sub:hover,.pcl .ask button:not(.on):hover{background:var(--line)}
 }
 @media (min-width:1000px){.l4 .grid{grid-template-columns:repeat(3,1fr)}}@media (min-width:1280px){.l4 .grid{grid-template-columns:repeat(4,1fr)}}
 @media (min-width:900px) and (max-height:899.98px){.pcl{--s:.95}}@media (min-width:900px) and (max-height:857.98px){.pcl{--s:.91}}@media (min-width:900px) and (max-height:819.98px){.pcl{--s:.875}}@media (min-width:900px) and (max-height:787.98px){.pcl{--s:.835}}@media (min-width:900px) and (max-height:749.98px){.pcl{--s:.79}}@media (min-width:900px) and (max-height:709.98px){.pcl{--s:.745}}@media (min-width:900px) and (max-height:669.98px){.pcl{--s:.7}}@media (min-width:900px) and (max-height:629.98px){.pcl{--s:.65}}
 @media (min-width:1600px) and (min-height:1100px){.pcl{--s:1.150}}
-@media (min-width:900px) and (max-width:1179.98px){.pcl{grid-template-columns:minmax(0,1fr) calc(414px*var(--s)*.93 + 30px) 34px}.b-lines{display:none}.b-bottle{left:24px;top:3vh;height:38vh}.pcl-stage{grid-area:1/2}.b-scale{grid-area:1/3;margin-left:8px}.b-scale-l{display:none}.b-foot .lwrap{grid-template-columns:1fr}.b-foot nav{grid-area:auto}
+@media (min-width:900px) and (max-width:1179.98px){.pcl{grid-template-columns:minmax(0,1fr) calc(414px*var(--s)*.93 + 30px) 52px}.b-lines{display:none}.pcl-stage{grid-area:1/2}.b-scale{grid-area:1/3;margin:20px 10px 20px 4px}.b-scale-l{display:none}.b-foot .lwrap{grid-template-columns:1fr}.b-foot nav{grid-area:auto}
   .l1 .lwrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.l1 .lintro{grid-column:1/-1}.pals{grid-template-columns:repeat(4,1fr);max-width:none}.l1 .cface.model{height:500px}.mtag{left:16px}.l4 .halls{grid-template-columns:1fr 1fr}.steps3{gap:14px}.scene{height:280px}.vf{width:180px;height:240px}.stp{font-size:19px}.l3 .lwrap{gap:32px}}
 @media (min-width:900px) and (prefers-reduced-motion:reduce){[data-rv]{opacity:1;transform:none}}
 </style>
@@ -489,10 +488,61 @@ button{transition:transform 80ms}button:active{transform:scale(.98)}.strip butto
 .b-cta:hover{background:var(--mint-h)}
 .dPair h3 i{color:#191F28}
 .dcombo .ic,.ck .on .ic{color:var(--mint-ink)}
-/* PC 배경 대형 TONEID 워터마크: 흐린 회색(#EBEDF1) → 은은하고 화사한 민트 */
-.lp .b-title{color:rgba(44,217,197,.26)}
+/* PC 배경 대형 TONEID 워터마크: 흐린 회색(#EBEDF1) → 아주 옅은 민트(.08) */
+.lp .b-title{color:rgba(44,217,197,.08)}
 /* 가격·정가·할인율·용량 숫자: Pretendard 고정폭 숫자(tnum)로 0~9 폭 통일 — 숫자 자간 들쭉날쭉 0 */
 .cpv,.oldp,.offp,.pv,.pc-p,.pc-p b,.price,.price b,.price small,.pt .pr,.pt .pr b,.pt .pr small,.buyrow p,.buyrow p b,.buyrow .oldp,.total .big{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;letter-spacing:-0.02em}
+</style>
+<style id="v84-style">
+/* v8.4: 카드 위계 · 섹션 리듬 · 정렬 시트 · 기기 저장 · 헤어 사진 */
+:root{--sale:#D92D20}
+.offp{background:#FDECEA;color:var(--sale)}
+/* 제품 카드: 사진 → 이름 → 가격 → 이유 → 단추 */
+.pcard{position:relative}.pc-main{display:flex;flex-direction:column;width:100%;min-width:0;text-align:left}.pc-img{display:block;position:relative;width:100%}
+.ov{position:absolute;z-index:1;display:flex;pointer-events:none}.ov.tl{left:6px;top:6px}.ov.bl{left:6px;bottom:6px}.pcard .ximg{left:auto;right:6px}
+.ov .bd{min-height:22px;padding:2px 8px;font-size:11px;line-height:15px;box-shadow:0 0 0 1px rgba(255,255,255,.7)}.ov.bl .bd:not(.src){background:rgba(255,255,255,.94)}
+.pcard .pc-t{flex:none;gap:2px;padding:10px 6px 0}.pcard .pc-t b{font-size:15px;line-height:21px;min-height:42px}
+.favb{position:absolute;z-index:2;right:8px;top:8px;width:44px;height:44px;display:grid;place-items:center;color:var(--ink2)}.favb::before{content:'';position:absolute;right:4px;top:4px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.94);box-shadow:0 0 0 1px rgba(25,31,40,.06)}.favb .ic{position:absolute;right:10px;top:10px;width:20px;height:20px}.favb[aria-pressed=true]{color:var(--sale)}.favb[aria-pressed=true] .ic{fill:currentColor}
+.pb{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}.pb1{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 5px;color:var(--ink)}.pb-off{font-size:15px;line-height:25px;font-weight:800;font-style:normal;letter-spacing:-.03em;color:var(--sale)}.pb-w{font-size:11px;letter-spacing:-.03em;min-width:0;line-height:25px;font-weight:600;color:var(--ink2)}.pb-w b{white-space:nowrap;font-size:18px;line-height:25px;font-weight:800;letter-spacing:-.035em;color:var(--ink)}
+.pb2{display:flex;flex-wrap:wrap;align-items:baseline;margin-left:-11px;clip-path:inset(0 0 0 11px);font-size:12px;line-height:17px;color:var(--ink3)}.pb2 s{text-decoration-color:currentColor}.pb2>*{position:relative;padding-left:11px;white-space:nowrap}.pb2>span::before{content:'·';position:absolute;left:4px}
+.pc-b{display:flex;flex-direction:column;flex:1;padding:6px 4px 8px 6px}.pc-w{margin-top:7px;font-size:12.500px;line-height:18px;color:var(--ink2);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.pc-n{margin-top:5px;font-size:11.500px;line-height:16px;color:var(--ink3)}
+.pc-a{display:flex;flex-wrap:wrap;gap:6px}.pc-btn{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:4px 8px;border-radius:12px;background:var(--fill);color:var(--ink);font-size:13px;line-height:17px;font-weight:600;letter-spacing:-.03em;white-space:nowrap;text-decoration:none;transition:background-color .15s ease}.pc-btn:active{background:var(--line)}.pc-btn.go{background:var(--mint-p);color:#191F28}.pc-btn.go:active{background:var(--mint-h)}
+/* 일본어는 통화 글자가 길어 숫자를 조금 줄입니다 */
+:lang(ja) :is(#ex-home,.pcl .ex) .pb-w b{font-size:16px}:lang(ja) .pb2{letter-spacing:-.05em}
+/* 정렬 바 · 개수 · 기준 */
+.ex-stick{display:contents}.ex-sort{position:sticky;top:calc(var(--st)*-1 + env(safe-area-inset-top));z-index:5;display:flex;align-items:center;gap:6px;margin:6px calc(var(--pad)*-1) 0;padding:6px var(--pad);background:var(--bg);overflow-x:auto;scrollbar-width:none}.ex-sort::-webkit-scrollbar{display:none}.ex-sort>*{flex:none}
+.sortb{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 10px 0 15px;border-radius:999px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);font-size:14px;line-height:18px;font-weight:700;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}.sortb .ic{width:18px;height:18px}
+.ex-cnt{margin:6px 0 8px}.ex-cnt p{font-size:14px;line-height:20px;color:var(--ink2)}.ex-cnt p b{color:var(--ink);font-weight:700}.ex-cnt small{display:block;margin-top:1px;font-size:12px;line-height:17px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.ex .ad{margin:0 0 12px}
+.sortl{display:grid;padding:6px}.sortl button{display:flex;align-items:center;gap:12px;min-height:50px;padding:6px 12px;border-radius:12px;text-align:left;font-size:15px;line-height:21px;font-weight:500;color:var(--ink)}.sortl small{display:block;font-size:12px;line-height:17px;font-weight:500;color:var(--ink3)}.sortl i{flex:none;width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1.500px var(--ink3)}.sortl [aria-pressed=true]{background:var(--mint-s);font-weight:700}.sortl [aria-pressed=true] i{box-shadow:inset 0 0 0 6px var(--ink)}.sortset .hint{margin:12px 4px 0}
+/* 교집합 요약 · 가로 목록 */
+.xsec{margin:0 0 14px;padding:14px 16px;border-radius:var(--r-in);background:var(--mint-s);color:var(--mint-ink)}.xsec small{display:block;font-size:12px;line-height:17px;font-weight:600}.xsec b{font-size:16px;line-height:23px;font-weight:700;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}.xsec .xs{margin-top:2px;font-size:13px;line-height:19px;color:var(--mint-ink)}
+.ex .ccard{margin-bottom:16px}.xrail{margin:18px 0 20px}.xrail h3,.xall{font-size:17px;line-height:24px;font-weight:700;letter-spacing:-.03em}.xall{margin:20px 0 10px}.xrail>p{margin:1px 0 10px;font-size:12px;line-height:18px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.rail{display:flex;gap:10px;margin:0 calc(var(--pad)*-1);padding:0 var(--pad) 4px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:var(--pad);overscroll-behavior-x:contain;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}.rail .pcard{flex:0 0 168px;scroll-snap-align:start}.rail a,.rail img{-webkit-user-drag:none}
+/* 내 기록 */
+.rec{margin-bottom:12px}.card+.rec{margin-top:12px}.rec h2{font-size:16px;line-height:23px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.rec>p:first-of-type{margin-top:2px;font-size:13px;line-height:19px;color:var(--ink2)}.rec ul{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;margin:12px 0}.rec li{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;line-height:19px;color:var(--ink2)}:lang(en) .rec ul{grid-template-columns:1fr}.rec li>span:first-child{white-space:nowrap}.rec .chipwrap{margin-top:12px}.rec .chip{background:var(--fill);gap:6px;max-width:100%;padding:0 13px;font-size:13.500px;font-variant-numeric:tabular-nums}.rec .chip .ic{width:16px;height:16px}.rec .chip small{font-size:12px;color:var(--ink3)}
+.rec .rec-f{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 10px;margin:4px 0 -10px;font-size:12px;line-height:17px;color:var(--ink3)}.rec-f span{display:inline-flex;align-items:center;gap:4px}.rec-f .ic{width:14px;height:14px}.rec-f button{min-height:44px;font-size:12px;color:var(--ink2);text-decoration:underline;text-underline-offset:3px}
+.rc{display:grid;gap:10px;margin-top:12px}.rc li{display:flex;justify-content:space-between;gap:12px;font-size:15px;line-height:22px}.rc b{font-weight:600;color:var(--ink2)}.rc i{font-style:normal;color:var(--ink3)}.rc span{text-align:right}.rc-h{font-size:16px;line-height:23px;font-weight:700;letter-spacing:-.03em}.rc-d{font-size:20px;line-height:28px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+/* 상세 */
+.hprice{display:grid;gap:2px}.hprice .pb-w b{font-size:24px;line-height:32px}.hprice .pb-off{font-size:21px;line-height:32px}.hprice .pb-w{font-size:14px}.hprice .pb2{font-size:13px;line-height:19px}.pnote{font-size:12px;line-height:18px;color:var(--ink3);font-variant-numeric:tabular-nums}.nofit{padding:12px 14px;border-radius:14px;background:var(--fill);font-size:13.500px;line-height:20px;color:var(--ink2)}.ir{color:var(--ink2)!important}#sec-ing h3:focus{outline:none}#sec-ing h3:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:4px}#sec-ing .inglist .fwd{flex:none}
+/* 헤어 사진 */
+.gart img{width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block;transition:transform .6s var(--ease)}.gart img[hidden]{display:none}.combo p+p{margin-top:4px}.combo small{margin-right:2px;font-size:12px;color:var(--ink3)}
+/* 코치 단추: 조용한 선 아이콘 하나. 말하는 동안에만 띠가 펼쳐집니다 */
+.pet-chip{right:8px;bottom:calc(env(safe-area-inset-bottom) + (var(--dock) - 32px)/2);width:32px;height:32px;display:grid;place-items:center;background:var(--fill);color:var(--ink2);overflow:visible;box-shadow:none}.pet-chip::after{content:'';position:absolute;inset:-6px}.pet-chip .ic{width:18px;height:18px}.coach-on .pet-chip{background:var(--mint-s);color:var(--mint-ink)}.tabs{padding-right:48px}
+.app.call .pet-chip{right:16px;top:calc(12px + env(safe-area-inset-top));background:rgba(255,255,255,.2);color:#fff}.call-home{position:absolute;left:16px;top:calc(12px + env(safe-area-inset-top));z-index:4;display:none;width:32px;height:32px;place-items:center;border-radius:50%;background:rgba(255,255,255,.2);color:#fff}.call-home::after{content:'';position:absolute;inset:-6px}.call-home svg{width:18px;height:18px}
+.call.is-demo .call-home{display:grid}.call.is-demo [data-call="end"],.call.is-demo [data-call="flip"]{display:none}.call.is-demo .call-bar{grid-template-columns:repeat(3,1fr)}
+@media (min-width:900px){
+  .pcl .pet-chip{bottom:calc(16px + (var(--dock) - 32px)/2)}.pcl .app.call .pet-chip,.pcl .call-home{top:62px}.pcl .ex-sort{top:-5px}
+  /* 파트·고민·정렬을 한 덩어리로 헤더 바로 아래에 붙여 칩이 반쯤 잘려 지나가지 않게 합니다 */
+  .l4 .ex-stick{display:block;position:sticky;top:var(--hd);z-index:20;margin:16px -12px 0;padding:12px 12px 10px;background:var(--bg);box-shadow:0 1px 0 var(--line)}.l4 .ex-part{margin-top:0}.l4 .ex-sort{position:static;margin:10px 0 0;padding:0;gap:8px;overflow:visible;flex-wrap:wrap}.l4 .sortb:hover{background:var(--line)}
+  @media (min-width:1100px){.l4 .ex-stick{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 20px}.l4 .ex-need{grid-area:2/1}.l4 .ex-sort{grid-area:2/2;margin:10px 0 0;justify-content:flex-end}}
+  .l4 .ex-cnt{margin:16px 0 10px}.l4 .ex-cnt p{font-size:16px;line-height:24px}.l4 .ex-cnt small{font-size:13px;line-height:19px}.l4 :is(.pcard,.gcard) :is(button,a),.l4 :is(.more>summary,.ccard button,.hall){scroll-margin-top:190px}
+  .l4 .pcard .pc-t{padding:14px 8px 0}.l4 .pcard .pc-t b{min-height:46px}.l4 .pc-b{padding:8px 8px 12px}.l4 .pb-w b{font-size:20px}.l4 .pb-off{font-size:18px}.l4 .pb2{font-size:12.500px;line-height:18px}.l4 .pc-w{font-size:13.500px;line-height:20px}.l4 .ov.tl{left:8px;top:8px}.l4 .ov.bl{left:8px;bottom:8px}.l4 .favb{right:12px;top:12px}.l4 .pc-btn:hover{background:var(--line)}.l4 .pc-btn.go:hover{background:var(--mint-h)}
+  .l4 .xsec{padding:20px 24px;margin-bottom:20px}.l4 .xsec small{font-size:13px}.l4 .xsec b{font-size:20px;line-height:29px}.l4 .xsec .xs{font-size:15px;line-height:22px}.l4 .xrail h3,.l4 .xall{font-size:22px;line-height:30px}.l4 .xrail{margin:28px 0}.l4 .xall{margin:30px 0 14px}.l4 .xrail>p{font-size:13px;line-height:19px;margin-bottom:14px}
+  .l4 .rail{gap:14px;margin:0;padding:8px 2px 14px;scrollbar-width:thin;scrollbar-color:var(--off) transparent}.l4 .rail::-webkit-scrollbar{display:block;height:8px}.l4 .rail::-webkit-scrollbar-thumb{border-radius:8px;background:var(--off)}.l4 .rail .pcard{flex-basis:236px}.l4 .rail .pcard:hover{transform:none}
+  #modal-root .hprice .pb-w b{font-size:28px;line-height:36px}#modal-root .ghero>.gart img{position:absolute;inset:0}
+}
+@media (min-width:900px) and (max-height:619.98px){.l4 .ex-stick{position:static}}
 </style>
 </head>
 <body data-concept="b">
@@ -502,7 +552,7 @@ button{transition:transform 80ms}button:active{transform:scale(.98)}.strip butto
   <div data-lang-seg></div>
 </header>
 <div class="pcl" id="top">
-  <div class="lp b-paper" aria-hidden="true"><p class="b-title" translate="no">TONEID</p><img class="b-bottle" src="assets/prod-serum.png" alt=""></div>
+  <div class="lp b-paper" aria-hidden="true"><p class="b-title" translate="no">TONEID</p></div>
   <section class="lp b-main" aria-label="톤아이디 소개" data-t-aria>
     <p class="b-name"><b data-t>톤아이디</b><span data-t>toneid.kr 오픈 예정</span></p>
     <h1 class="b-h" data-t>번들거리는데<br>속은 당긴다면</h1>
@@ -549,6 +599,7 @@ button{transition:transform 80ms}button:active{transform:scale(.98)}.strip butto
     <div class="call-note"><p data-t>사진·카메라 화면은 이 기기(브라우저) 안에서만 처리되고 서버로 전송·저장되지 않아요.</p><p data-t>의료 진단이 아닌 참고용 추정이에요.</p></div>
     <div class="call-top"><span class="call-title" data-t>톤아이디 피부 체크</span><span data-call-time>00:00</span></div>
     <p class="call-src"><b data-call-src></b><small data-t>예시 얼굴(AI 가상 인물)</small></p>
+    <button class="call-home" type="button" data-call="home" aria-label="홈 화면 보기" data-t-aria><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-7 8 7v8.500a.500.500 0 0 1-.500.500H15v-6H9v6H4.500a.500.500 0 0 1-.500-.500z"/></svg></button>
     <button class="call-ex" type="button" data-call="example" data-t>예시 결과 보기</button>
   </div>
   <div class="call-bar" role="group" aria-label="영상통화 버튼" data-t-aria>
@@ -574,7 +625,7 @@ button{transition:transform 80ms}button:active{transform:scale(.98)}.strip butto
   </div></section>
   <section class="lsec l2" id="sec-how"><div class="lwrap"><h2 data-rv data-t>사진 한 장이면<br>루틴이 나와요</h2><ol class="steps3" id="land-steps"></ol></div></section>
   <section class="lsec l3" id="sec-weekly"><div class="lwrap">
-    <div data-rv><h2 data-t>다시 찍을 때는<br>조건을 맞춰 주세요</h2><p class="llead" data-t>조명과 시간이 다르면 같은 피부도 다르게 보여요. 세 가지만 맞추면 비교하기 쉬워요.</p><p class="lcap" data-t>지금은 결과를 저장하지 않아요. 화면을 닫으면 사라져요.</p></div>
+    <div data-rv><h2 data-t>다시 찍을 때는<br>조건을 맞춰 주세요</h2><p class="llead" data-t>조명과 시간이 다르면 같은 피부도 다르게 보여요. 세 가지만 맞추면 비교하기 쉬워요.</p><p class="lcap" data-t>체크 결과 요약은 내 기기에만 저장돼요 (서버 전송 0). 사진은 저장하지 않아요.</p></div>
     <div id="land-week"></div>
   </div></section>
   <section class="lsec l4" id="sec-products"><div class="lwrap">
@@ -624,6 +675,35 @@ function tx(ko, v) {
 const J = (word, pair) => LANG === 'ko' ? josa(word, pair) : word;
 
 const TR = {
+  /* v8.4: 카드 · 정렬 · 교집합 · 기기 저장 · 가격 기준일 */
+  '성분·근거': ['Ingredients', '成分・根拠', '成分·依据'], '성분·정보': ['Ingredient info', '成分・情報', '成分·信息'], '쿠팡 실측가': ['Coupang price', 'Coupang実測', 'Coupang实测'], '기준가': ['Reference', '基準価格', '参考价'], '참고값': ['Estimate', '参考値', '参考值'], '{p} 저장': ['Save {p}', '{p}を保存', '收藏{p}'],
+  '가격 기준 {d} · 변동 가능': ['Price as of {d}, may change', '価格は{d}時点・変動あり', '价格截至{d}，可能变动'], '검색 기준가 · 변동 가능': ['Reference price from search, may change', '検索時の基準価格・変動あり', '搜索参考价，可能变动'],
+  '쿠팡가는 {d} 실측 기준이고, 나머지는 검색 기준가예요. 판매처와 시점에 따라 달라질 수 있어요.': ['Coupang prices were checked on {d}; the rest are reference prices from search. They may change by seller and date.', 'Coupang価格は{d}の実測、それ以外は検索時の基準価格です。販売店や時期により変わることがあります。', 'Coupang价格为{d}实测，其余为搜索参考价，可能随卖家和时间变动。'],
+  '등급은 들어 있는 성분과 내 답변을 기준으로 한 참고용이에요.': ['Ratings are a reference based on listed ingredients and your answers.', '目安は配合成分と回答をもとにした参考です。', '等级根据所含成分和你的回答划分，仅供参考。'],
+  '두 제품의 가격을 용량으로 나눠 비교했어요.': ['We divided each price by size to compare the two.', '両製品の価格を容量で割って比較しました。', '将两款产品的价格按容量换算比较。'],
+  '쿠팡 실측가로 더한 값이에요 (가격 기준 {d} · 변동 가능). 실제 가격은 쿠팡에서 확인하세요.': ['Total of Coupang prices checked on {d}; they may change. Check the current price on Coupang.', 'Coupang実測価格の合計です（{d}時点・変動あり）。実際の価格はCoupangでご確認ください。', '按Coupang实测价合计（截至{d}，可能变动）。实际价格请在 Coupang 确认。'],
+  '{p}, {w}, 자세히 보기': ['{p}, {w}, see details', '{p}、{w}、詳しく見る', '{p}，{w}，查看详情'], '예시 피부 기준이에요. 체크하면 내 피부로 바뀌어요': ['Based on a sample skin. Check yours to switch', 'サンプル肌が基準です。チェックすると自分の肌に変わります', '以示例肌肤为准，检查后换成你的皮肤'],
+  '체크 전이라 예시 피부({t}) 기준으로 골랐어요.': ['You have not checked yet, so this uses a sample skin ({t}).', 'まだチェック前なので、サンプル肌（{t}）を基準に選びました。', '尚未检查，因此以示例肌肤（{t}）为准挑选。'], '내 피부 등급은 체크 후에 나와요': ['Your skin match appears after a check', '自分の肌との目安はチェック後に表示されます', '检查后会显示与你皮肤的匹配等级'],
+  '왜 이 성분인가 · 성분과 근거': ['Why these ingredients: role and sources', 'なぜこの成分？ 成分と根拠', '为什么是这些成分 · 成分与依据'], '성분을 누르면 식약처·국내 논문·PubMed 원문 링크를 볼 수 있어요.': ['Tap an ingredient for links to MFDS, Korean papers and PubMed.', '成分を押すと食薬処・韓国の論文・PubMedの原文リンクが見られます。', '点击成分可查看食药处、韩国论文和PubMed原文链接。'],
+  '식약처': ['MFDS', '食薬処', '食药处'], '국내 논문': ['Korean papers', '韓国の論文', '韩国论文'], '확인한 출처: {s}': ['Sources checked: {s}', '確認した出典: {s}', '已确认的来源：{s}'],
+  '예시로 보여 드리는 등급이고 실제 측정이 아니에요. 팔레트를 누르면 색만 바뀌어요.': ['Sample ratings, not a real measurement. Palettes only change the colours.', 'サンプルの目安で、実際の測定ではありません。パレットを押すと色だけが変わります。', '这是示例等级，并非实际测量。点击色板只会改变颜色。'],
+  '기본순': ['Default order', '基本順', '默认排序'], '할인율 높은 순': ['Biggest discount', '割引率が高い順', '折扣从高到低'], '쿠팡 실측가 낮은 순': ['Lowest Coupang price', 'Coupang実測価格が安い順', 'Coupang实测价从低到高'], '용량당 가격 낮은 순': ['Lowest price per size', '容量あたりの価格が安い順', '单位容量价格从低到高'], '핵심 성분 수 적은 순': ['Fewest key ingredients', '主な成分が少ない順', '核心成分从少到多'], '잘 맞음 먼저': ['Good matches first', '「合う」を先に', '很合适的在前'], '♡ 저장한 것 먼저': ['♡ Saved first', '♡ 保存したものを先に', '♡ 收藏的在前'], '구매 링크 있는 제품 먼저': ['Products with a shopping link first', '購入リンクのある製品が先', '有购买链接的产品在前'],
+  '기준: 구매 링크가 있는 제품 먼저, 그다음 내 피부 참고 등급': ['Order: products with a shopping link, then your reference rating', '基準: 購入リンクのある製品、次に自分の肌の目安', '依据：有购买链接的在前，其次为你的参考等级'], '기준: 구매 링크가 있는 제품 먼저, 그다음 예시 피부 참고 등급': ['Order: products with a shopping link, then a sample skin’s reference rating', '基準: 購入リンクのある製品、次にサンプル肌の目安', '依据：有购买链接的在前，其次为示例肌肤的参考等级'],
+  '기준: 할인율(정가 대비 쿠팡 실측가) · {d}': ['Order: discount (Coupang price vs list price) · {d}', '基準: 割引率（定価に対するCoupang実測価格）· {d}', '依据：折扣率（Coupang实测价对比原价）· {d}'], '기준: 쿠팡 실측가가 낮은 제품부터 · {d}': ['Order: lowest Coupang price first · {d}', '基準: Coupang実測価格が安い製品から · {d}', '依据：Coupang实测价从低到高 · {d}'], '기준: 100ml당 가격, g 단위 제품은 그 뒤에 10g당 가격 · {d}': ['Order: price per 100ml, then products sold by weight per 10g · {d}', '基準: 100mlあたりの価格、g表示の製品はその後に10gあたり · {d}', '依据：每100ml价格，按克计的产品随后按每10g排列 · {d}'],
+  '기준: 이 화면에 적은 핵심 성분 수 (전성분 수가 아니에요)': ['Order: number of key ingredients shown here (not the full ingredient list)', '基準: この画面に載せた主な成分の数（全成分の数ではありません）', '依据：此处列出的核心成分数量（不是全成分数量）'], '기준: 내 피부 참고 등급 (잘 맞음 → 보통 → 주의)': ['Order: your reference rating (good, fair, caution)', '基準: 自分の肌の目安（合う → ふつう → 注意）', '依据：你的参考等级（很合适 → 一般 → 注意）'], '기준: 내가 ♡ 저장한 제품 먼저, 나머지는 기본순': ['Order: products you saved with ♡, then the default order', '基準: ♡で保存した製品が先、残りは基本順', '依据：♡收藏的产品在前，其余为默认排序'],
+  '정렬 바꾸기, 지금 {s}': ['Change sort order, now {s}', '並び替え、現在は{s}', '更改排序，当前为{s}'], '잘 맞음만': ['Good matches only', '「合う」だけ', '只看很合适'], '이 조건에는 잘 맞음 등급인 제품이 없어요': ['No good matches with these filters', 'この条件に「合う」の製品はありません', '此条件下没有“很合适”的产品'], '등급을 가리지 않으면 {n}개 있어요.': ['There {n|is|are} {n} if you include every rating.', '目安を問わなければ{n}件あります。', '不限等级则有{n}款。'], '모든 등급 보기': ['Show every rating', 'すべての目安を見る', '显示所有等级'],
+  '피부 고민 (여러 개 고를 수 있어요)': ['Skin concerns (choose more than one)', '肌悩み（複数選べます）', '皮肤烦恼（可多选）'], '오늘의 교집합': ['Where your picks overlap', '今日の重なり', '今日交集'], '지금 고른 조건': ['Your current filter', '今選んでいる条件', '当前所选条件'], '지금 목록': ['On this list', '今のリスト', '当前列表'],
+  '쿠팡 실측 {n}개 · 할인 중 {m}개 · {d} 기준': ['{n} checked on Coupang · {m} discounted · as of {d}', 'Coupang実測{n}件 · 割引中{m}件 · {d}時点', 'Coupang实测{n}款 · 折扣中{m}款 · 截至{d}'], '정보만 {n}개': ['{n} info only', '情報のみ{n}件', '仅信息{n}款'], '{p} {n}개': ['{p}: {n}', '{p}{n}件', '{p}{n}款'], '같이 쓰는 성분 {i}': ['Shared ingredients: {i}', '共通の成分: {i}', '共同成分：{i}'], '이 제품들에 든 성분 {i}': ['Found in these products: {i}', 'これらの製品に入っている成分: {i}', '这些产品含有：{i}'],
+  '모두 되는 항목은 지금 목록에 없어요': ['Nothing on the list covers them all right now', 'すべてを同時にかなえる項目は今のリストにありません', '目前列表中没有同时满足全部的项目'], '고른 고민을 한 번에 챙기는 제품이 없어서, 고민마다 따로 나눴어요.': ['No single product covers every concern you chose, so we split them up.', '選んだ悩みを一度にケアする製品がないため、悩みごとに分けました。', '没有能同时照顾所选烦恼的产品，因此按烦恼分开列出。'],
+  '실측가 내려간 순': ['Furthest below list price', '定価より下がった順', '低于原价最多'], '정가 대비 할인율이 큰 제품부터예요 · {d} 실측': ['Largest discount from list price first · checked {d}', '定価からの割引率が大きい順です · {d}実測', '按相对原价的折扣从大到小 · {d}实测'], '내 피부에 잘 맞음': ['Good match for my skin', '私の肌に合う', '很适合我的皮肤'], '{b} 기준 추정이고 성분으로 본 참고 등급이에요': ['An estimate from {b}; ratings are an ingredient-based reference', '{b}をもとにした推定で、成分による参考の目安です', '根据{b}推测，等级为基于成分的参考'], '전체 제품 ({n})': ['All products ({n})', 'すべての製品（{n}）', '全部产品（{n}）'],
+  '내 최근 체크 · {d}': ['My last check · {d}', '前回のチェック · {d}', '最近一次检查 · {d}'], '내 저장': ['Saved', '保存した製品', '我的收藏'], '저장한 제품 {n}개': ['{n} saved {n|product|products}', '保存した製品{n}件', '收藏的产品{n}款'], '이전 결과 비교': ['Compare with last time', '前回の結果と比べる', '与上次结果对比'], '2주 뒤 다시 체크': ['Check again in 2 weeks', '2週間後にもう一度', '两周后再检查'],
+  '내 기기에만 저장돼요 (서버 전송 0)': ['Saved only on this device (nothing sent to a server)', 'この端末だけに保存（サーバー送信なし）', '仅保存在本机（不发送到服务器）'], '체크 결과 요약은 내 기기에만 저장돼요 (서버 전송 0). 사진은 저장하지 않아요.': ['Your result summary is saved only on this device (nothing sent to a server). Photos are not saved.', '結果の要約はこの端末だけに保存されます（サーバー送信なし）。写真は保存しません。', '结果摘要仅保存在本机（不发送到服务器）。不保存照片。'], '기록 지우기': ['Clear my data', '記録を消す', '清除记录'], '지우기': ['Clear', '消す', '清除'],
+  '첫 기록이에요. 2주 뒤에 다시 체크하면 달라진 점을 보여 드려요.': ['This is your first record. Check again in two weeks to see what changed.', '初めての記録です。2週間後にもう一度チェックすると、変わった点をお見せします。', '这是第一条记录。两周后再检查，就能看到变化。'], '고민': ['Concern', '悩み', '烦恼'], '마무리': ['Finish', '仕上がり', '妆效'], '에서': ['to', 'から', '变为'],
+  '달라진 항목 {n}개': ['{n} {n|item|items} changed', '変わった項目{n}件', '有{n}项变化'], '달라진 항목이 없어요': ['Nothing changed', '変わった項目はありません', '没有变化'], '그대로인 항목': ['Unchanged', '変わらない項目', '未变化'], '두 기록의 기준이 달라요 ({a} → {b}). 차이가 실제 피부 변화가 아닐 수 있어요.': ['The two records use different inputs ({a} → {b}), so a difference may not be a real change in your skin.', '2つの記録は基準が違います（{a} → {b}）。差が実際の肌の変化とは限りません。', '两条记录的依据不同（{a} → {b}），差异未必是皮肤的真实变化。'],
+  '{d} 다시 체크': ['Check again on {d}', '{d}にもう一度チェック', '{d}再检查'], '다시 체크할 날이 지났어요. 지금 체크하면 지난 결과와 비교할 수 있어요.': ['It is time for another check. Check now to compare with last time.', '再チェックの日になりました。今チェックすると前回の結果と比べられます。', '已到再次检查的日子。现在检查即可与上次对比。'], '알림은 보내지 않아요. 날짜만 알려 드리고, 원하면 지금 바로 체크해도 돼요.': ['We do not send reminders, only show the date. You can also check right now.', '通知は送りません。日付だけお知らせします。今すぐチェックしても大丈夫です。', '不会发送提醒，只显示日期。想现在检查也可以。'],
+  '이 기기에 남은 체크 기록 {n}개와 저장한 제품 {m}개를 지울까요? 되돌릴 수 없어요.': ['Clear {n} check {n|record|records} and {m} saved {m|product|products} from this device? This cannot be undone.', 'この端末のチェック記録{n}件と保存した製品{m}件を消しますか？元に戻せません。', '要清除本机的{n}条检查记录和{m}款收藏吗？此操作无法撤销。'], '이 브라우저에서는 저장이 막혀 있어요. 화면을 닫으면 사라져요.': ['This browser blocks saving. It will be gone when you close the page.', 'このブラウザでは保存できません。画面を閉じると消えます。', '此浏览器禁止保存，关闭页面后会消失。'], '내 저장에 담았어요': ['Added to Saved', '保存しました', '已加入收藏'], '내 저장에서 뺐어요': ['Removed from Saved', '保存から外しました', '已从收藏移除'], '기록을 지웠어요': ['Your data is cleared', '記録を消しました', '记录已清除'],
+  '헤어 사진은 AI로 만든 가상 인물이에요.': ['Hair photos show AI-generated virtual people.', 'ヘア写真はAIで作成した仮想人物です。', '发型照片为AI生成的虚拟人物。'],
+  '성별': ['Gender', '性別', '性别'], '여성|hair': ['Women', '女性', '女士'], '남성|hair': ['Men', '男性', '男士'], 'AI로 만든 가상 인물 사진이에요. 스타일 예시이고 모질과 길이에 따라 결과가 달라질 수 있어요.': ['AI-generated photo of a virtual person. It is a style example, and results vary with hair type and length.', 'AIで作成した仮想人物の写真です。スタイルの例で、髪質や長さによって仕上がりは変わります。', '照片为AI生成的虚拟人物。仅为造型示例，效果会因发质和长度而不同。'], '홈 화면 보기': ['See the home screen', 'ホーム画面を見る', '查看首页'],
   /* 탭과 화면 */
   '홈': ['Home', 'ホーム', '首页'], '루틴': ['Routine', 'ルーティン', '护肤'], '성분': ['Ingredients', '成分', '成分'], '컬러': ['Color', 'カラー', '色彩'],
   '언어': ['Language', '言語', '语言'], '톤아이디': ['TONEID', 'TONEID', 'TONEID'], '주요 화면': ['Main tabs', 'メイン画面', '主要页面'],
@@ -685,7 +765,6 @@ const TR = {
   '맞음': ['Good fit', '合う', '适合'], '부분': ['partly', '一部', '部分'], '해당 없음': ['Not a fit', '該当なし', '不适用'], '주의': ['Caution', '注意', '注意'], '중복': ['Overlap', '重複', '重复'], '필수': ['Needed', '必須', '必需'], '잘 맞는 이유': ['Why it fits', '合う理由', '适合理由'], '충돌 없음': ['No conflict', '衝突なし', '无冲突'], '일부 맞음': ['Partly fits', '一部合う', '部分适合'],
   '핵심 성분': ['Key ingredients', '主な成分', '核心成分'], '고민 매칭': ['Concern match', '悩みとの相性', '烦恼匹配'], '가성비 대체': ['Budget swap', 'お得な代替', '平价替代'], '{c} 보정': ['{c} correction', '{c}補正', '{c}调色'], '내 톤 추천': ['Fits my tone', '私のトーン向き', '适合我的肤色'], '호수와 톤': ['Shades and tone', '色番とトーン', '色号与色调'], '추천': ['Pick', 'おすすめ', '推荐'], '예상': ['Estimated', '予想', '预估'],
   '복숭아빛': ['Peach', 'ピーチ', '蜜桃色'], '핑크빛': ['Pink', 'ピンク', '粉色'], '라벤더빛': ['Lavender', 'ラベンダー', '薰衣草紫'], '푸르스름하게 칙칙한 톤을 환하게': ['Brightens a bluish, dull tone', '青みがかったくすみを明るく', '提亮发青暗沉的肤色'], '핏기 없는 톤에 혈색을': ['Adds color to a pale tone', '血色のない肌に血色感を', '为苍白肤色增添血色'], '노란기가 도는 톤을 투명하게': ['Clears a yellowish tone', '黄みのある肌を透明感のある印象に', '让偏黄肤色更通透'],
-  '2026.12.31 확인': ['checked Dec 31, 2026', '2026.12.31確認', '2026.12.31查询'], 
   '광고': ['Ad', '広告', '广告'],
   'toneid.kr 오픈 예정': ['toneid.kr, opening soon', 'toneid.kr 近日オープン', 'toneid.kr 即将上线'], '개인정보처리방침(초안)': ['Privacy policy (draft)', 'プライバシーポリシー（草案）', '隐私政策（草案）'], '이용약관(초안)': ['Terms of use (draft)', '利用規約（草案）', '使用条款（草案）'],
   '상호 아이더베스트 · 대표 김승유 · 사업자등록번호 169-40-01449': ['Company: <span lang="ko">아이더베스트</span> · CEO: <span lang="ko">김승유</span> · Business registration no. 169-40-01449', '商号 <span lang="ko">아이더베스트</span> · 代表 <span lang="ko">김승유</span> · 事業者登録番号 169-40-01449', '商号 <span lang="ko">아이더베스트</span> · 代表 <span lang="ko">김승유</span> · 营业执照号 169-40-01449'],
@@ -794,7 +873,6 @@ const TR = {
   '수분, 진정, 모공, 장벽을 챙길 필요가 높음·보통·낮음으로 나누고, 왜 그런지 한 줄로 알려 드려요.': ['Hydration, calm, pores and barrier are each rated high, medium or low need, with a one-line reason.', '水分・鎮静・毛穴・バリアのケア必要度を高・中・低に分け、理由を一行で伝えます。', '把水分、舒缓、毛孔、屏障的护理需求分为高、中、低，并用一句话说明原因。'],
   '다시 찍을 때는<br>조건을 맞춰 주세요': ['Retaking a photo?<br>Match the conditions', '撮り直すときは<br>条件をそろえて', '重拍时<br>请保持条件一致'],
   '조명과 시간이 다르면 같은 피부도 다르게 보여요. 세 가지만 맞추면 비교하기 쉬워요.': ['The same skin looks different under other light or at another hour. Match three things to compare fairly.', '照明や時間が違うと同じ肌でも違って見えます。3つそろえると比べやすくなります。', '光线和时间不同，同样的皮肤看起来也会不同。保持三点一致就更容易比较。'],
-  '지금은 결과를 저장하지 않아요. 화면을 닫으면 사라져요.': ['Results are not saved for now. They disappear when you close the page.', '今は結果を保存しません。画面を閉じると消えます。', '目前不保存结果，关闭页面后就会消失。'],
   '고민을 검색하면<br>성분부터 알려 드려요': ['Search a concern,<br>start with ingredients', '悩みを検索すると<br>まず成分から', '搜索困扰<br>先了解成分'],
   '구매 링크가 있는 제품 15개를 먼저 보여 드리고, 나머지 13개는 성분 정보로 접어 두었어요.': ['The 15 products with a shopping link come first. The other 13 are folded away as ingredient information.', '購入リンクのある15製品を先に表示し、残り13製品は成分情報として折りたたんでいます。', '先显示有购买链接的15款产品，其余13款作为成分信息收起。'],
   '이 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.': ['These links are part of Coupang Partners activity, for which we receive a set commission.', 'このリンクはCoupang Partnersの活動の一環であり、これに伴う一定額の手数料を受け取ります。', '此链接属于 Coupang Partners 推广活动，我们会因此获得一定金额的佣金。'],
@@ -911,11 +989,9 @@ const TR = {
   '예시 이미지': ['Illustration', 'イメージ', '示意图'],
   '비슷한 제품': ['Similar product', '似た製品', '类似产品'],
   '검색 전 참고값, 변동 가능': ['Unverified estimate, subject to change', '検索前の参考値、変動あり', '查询前的参考值，可能变动'],
-  '2026.12.31 검색 기준가, 변동 가능': ['Reference price found on 31 Dec 2026, may change', '2026.12.31検索時の基準価格、変動あり', '2026.12.31 查询的参考价，可能变动'],
   '검색 전 참고값이 포함되어 있어요. 실제 가격은 판매처에서 확인하세요.': ['Includes unverified estimates. Check current prices with the seller.', '検索前の参考値を含みます。実際の価格は販売店でご確認ください。', '含查询前的参考值，请向商家确认实际价格。'],
   '의료 진단이 아니에요. 사진의 밝기와 색, 내 답변으로 나눈 참고 등급이라 실제 피부 상태와 다를 수 있어요. 증상이 있으면 피부과에서 확인해 주세요.': ['This is not medical advice. Ratings come from photo brightness, colour and your answers, so your actual skin may differ. See a dermatologist if you have symptoms.', '医療上の判断ではありません。写真の明るさと色、回答から分けた参考の目安なので、実際の肌状態と異なる場合があります。症状があれば皮膚科でご確認ください。', '这不是医疗判断。等级根据照片亮度、颜色和你的回答划分，可能与实际皮肤状态不同。如有症状，请到皮肤科确认。'],
   '참고값 {w}': ['Estimate {w}', '参考値 {w}', '参考值 {w}'],
-  '등급은 들어 있는 성분과 내 답변을 기준으로 한 참고용이에요. 참고값을 제외한 가격은 2026년 12월 31일 검색 기준가이고 바뀔 수 있어요.': ['Ratings are a reference based on listed ingredients and your answers. Except for estimates, prices were found on 31 December 2026 and may change.', '目安は配合成分と回答をもとにした参考です。参考値を除く価格は2026年12月31日検索時の基準価格で、変わることがあります。', '等级根据所含成分和你的回答划分，仅供参考。除参考值外，价格为2026年12月31日查询的参考价，可能变动。'],
   '톤아이디 TONEID': ['TONEID', 'TONEID', 'TONEID'],
   '잘 맞는 순': ['Best match', '合う順', '按匹配度'],
   '용량당 기준가 순': ['Price per size', '容量あたり価格順', '按单位价格'],
@@ -931,7 +1007,6 @@ const TR = {
   '호수와 바탕 톤 보기': ['See shade and undertone', '色番とベーストーンを見る', '查看色号和底色调'],
   '주요 성분 정리': ['Key ingredients', '主な成分', '主要成分'],
   '비슷한 제품과 비교': ['Compare with a similar product', '似た製品と比較', '与类似产品比较'],
-  '두 제품의 2026.12.31 검색 기준가를 용량으로 나눠 비교했어요. 판매처와 시점에 따라 달라질 수 있어요.': ['We divided each reference price found on 31 Dec 2026 by size. It can differ by seller and date.', '両製品の2026.12.31検索時の基準価格を容量で割って比較しました。販売店や時期で変わることがあります。', '将两款产品2026.12.31查询的参考价按容量换算比较，可能因卖家和时间而不同。'],
   '비슷한 제품 자세히 보기': ['See the similar product', '似た製品を詳しく見る', '查看类似产品详情'],
   '구매 링크 없이 성분과 정보만 보여 드리는 제품이에요.': ['This product shows ingredients and information only, with no shopping link.', '購入リンクなしで成分と情報だけを表示する製品です。', '此产品仅提供成分和信息，没有购买链接。'],
   '기준가 {w}': ['Reference {w}', '基準価格 {w}', '参考价 {w}'],
@@ -989,7 +1064,6 @@ const TR = {
   '예산보다 {w} 많아요': ['{w} over budget', '予算を{w}超えています', '超出预算 {w}'],
   '예산': ['Budget', '予算', '预算'],
   '예산에 맞춰 {c} 단계는 뺐어요. 꼭 다 살 필요는 없어요.': ['To fit your budget we left out: {c}. You don\'t need to buy everything.', '予算に合わせて {c} を外しました。すべて買う必要はありません。', '为符合预算，已省略：{c}。不必全部购买。'],
-  '2026.12.31 검색 기준가로 더한 값이에요. 실제 가격은 쿠팡에서 확인하세요.': ['Total of reference prices found on 31 Dec 2026. Check the current price on Coupang.', '2026.12.31検索時の基準価格の合計です。実際の価格はCoupangでご確認ください。', '按2026.12.31查询的参考价合计。实际价格请在 Coupang 确认。'],
   '기준가가 더 낮은 제품': ['Lower reference price', '基準価格がより低い製品', '参考价更低的产品'],
   '기준가 {w} 낮음': ['{w} lower reference price', '基準価格 {w} 低い', '参考价低 {w}'],
   '바꾸기': ['Swap', '入れ替える', '更换'],
@@ -1008,7 +1082,6 @@ const TR = {
   '어울리는 색 미리보기': ['Colours that may suit you', '似合う色プレビュー', '适合颜色预览'],
   '바탕 톤을 알아야 보여 드릴 수 있어요. 사진으로 먼저 체크해 주세요.': ['We need your undertone first. Please check with a photo.', 'ベーストーンがわかると表示できます。先に写真でチェックしてください。', '需要先了解底色调，请先用照片检查。'],
   '내 얼굴로 체크하기': ['Check my skin', '自分の顔でチェック', '用我的脸检查'],
-  '예시 피부와의 등급': ['Match with the example skin', 'サンプル肌との目安', '与示例肌肤的等级'],
   '내 피부와의 등급': ['Match with your skin', '自分の肌との目安', '与我的肌肤的等级'],
   '모공은 크기를 없애기보다 피지와 각질을 관리해 덜 도드라져 보이게 하는 쪽이 현실적이에요.': ['Pores can\'t be erased. Managing oil and dead skin to make them look less visible is a realistic goal.', '毛穴はなくすより、皮脂と角質をケアして目立ちにくくするのが現実的です。', '毛孔无法消除，通过管理油脂和角质让它看起来不那么明显更现实。'],
   '번들거림은 피지를 조금씩 덜어 내고 수분을 함께 채울 때 관리하기 편해요.': ['Shine is easier to manage when you lift oil gently and add moisture too.', 'テカリは皮脂を少しずつ取り、水分も補うとケアしやすくなります。', '温和去油并同时补水，更容易管理出油。'],
@@ -1034,7 +1107,7 @@ const TR = {
   '이 조건에 맞는 가이드가 없어요. 조건을 하나 풀어 보세요.': ['No guide matches. Try removing one filter.', 'この条件に合うガイドはありません。条件を一つ外してみてください。', '没有符合条件的指南，请减少一个条件。'],
   '<b>제품 {n}개</b>': ['<b>{n} {n|product|products}</b>', '<b>製品 {n}件</b>', '<b>{n}款产品</b>'],
   '{n} 코치': ['Coach {n}', '{n}コーチ', '{n}教练'],
-  '{n} 코치 안내 열기': ['Open coach {n}\'s tips', '{n}コーチの案内を開く', '打开{n}教练的提示'],
+
   '코치 안내': ['Coach tips', 'コーチの案内', '教练提示'],
   '다음 안내': ['Next tip', '次の案内', '下一条'],
   '얼굴을 타원에 맞추고 촬영을 눌러 주세요.': ['Fit your face in the oval and tap Capture.', '顔を楕円に合わせて撮影を押してください。', '请将脸部对准椭圆后点击拍摄。'],
@@ -1057,7 +1130,6 @@ const TR = {
   '볼과 이마의 붉은 정도': ['Redness of cheeks and forehead', '頬と額の赤み', '脸颊与额头的泛红程度'],
   '이마와 코의 밝은 반사': ['Bright shine on forehead and nose', '額と鼻の明るい反射', '额头和鼻子的反光'],
   '예민하지 않다는 답변': ['Answer: not sensitive', '回答：敏感ではない', '回答：不敏感'],
-  '측정이 아닌 참고 등급이에요. 팔레트를 누르면 색만 바뀌어요.': ['Reference ratings, not measurements. Palettes only change the colours.', '測定ではなく参考の目安です。パレットを押すと色だけが変わります。', '这是参考等级，不是测量值。点击色板只会改变颜色。'],
   '얼굴 확인': ['Face check', '顔の確認', '确认脸部'],
   '조명 확인': ['Lighting check', '照明の確認', '确认光线'],
   '질문 답변': ['Your answers', '質問への回答', '回答问题'],
@@ -1079,7 +1151,6 @@ const TR = {
   '식약처 / 공식 원료': ['MFDS / official ingredient', '食薬処／公的原料', '食药处／官方原料'],
   '국내 논문 (KCI · KoreaScience)': ['Korean papers (KCI · KoreaScience)', '韓国の論文（KCI・KoreaScience）', '韩国论文（KCI·KoreaScience）'],
   '해외 논문 (PubMed)': ['International papers (PubMed)', '海外の論文（PubMed）', '海外论文（PubMed）'],
-  '근거 {n}건': ['{n} sources', '根拠 {n}件', '依据 {n}条'],
   '식약처 기능성': ['MFDS functional', '食薬処 機能性', '食药处 功能性'],
   '국내 직접 논문 미확인': ['No direct Korean paper found', '韓国での直接論文は未確認', '未确认直接韩国论文'],
   '국내 학술지에서 이 성분의 피부 효능을 직접 다룬 논문을 찾지 못했어요.': ['We could not find a Korean journal paper that directly studies this ingredient for skin.', 'この成分の肌への効能を直接扱った韓国の学術論文は見つかりませんでした。', '未找到直接研究该成分皮肤功效的韩国学术论文。'],
@@ -1092,7 +1163,6 @@ const TR = {
   '논문 원문 보기': ['View the paper', '論文の原文を見る', '查看论文原文'],
   'PubMed에서 보기': ['View on PubMed', 'PubMedで見る', '在PubMed查看'],
   '리뷰·임상': ['Review or trial', 'レビュー・臨床', '综述·临床'],
-  '성분 근거 3중 검증': ['3-layer source check', '3層の出典確認', '三重来源验证'],
   '성분 근거와 제품 전체 효능·함량은 다를 수 있어요.': ['Ingredient evidence can differ from the full product efficacy and amount.', '成分の根拠と製品全体の効能・含有量は異なることがあります。', '成分依据可能与产品整体功效·含量不同。'],
   '대한화장품협회 화장품 성분사전(식약처 표준 성분명) · 2027-01-02 확인': ['Korea Cosmetic Association ingredient dictionary (MFDS standard names) · checked 2027-01-02', '大韓化粧品協会の成分辞典（食薬処の標準成分名）・2027-01-02確認', '大韩化妆品协会成分词典（食药处标准成分名）· 2027-01-02确认'],
   '기능성화장품 고시 원문': ['Functional cosmetics notice', '機能性化粧品の告示原文', '功能性化妆品告示原文'],
@@ -1109,8 +1179,6 @@ const TR = {
   '쿠팡 보기': ['View on Coupang', 'Coupangで見る', '在Coupang查看'],
   '제휴 링크 준비 중': ['Affiliate link coming soon', '提携リンク準備中', '联盟链接准备中'],
   '정보만': ['Info only', '情報のみ', '仅供参考'],
-  '실측일 2027-01-01 기준 · 변동 가능': ['Measured 2027-01-01 · subject to change', '実測日 2027-01-01 基準・変動あり', '实测日 2027-01-01 为准 · 可能变动'],
-  '쿠팡가는 2027-01-01 실측 기준이고, 나머지는 2026-12-31 검색 기준가예요. 판매처와 시점에 따라 달라질 수 있어요.': ['Coupang prices were measured on 2027-01-01; other prices are reference prices found on 2026-12-31. They may change by seller and date.', 'Coupang価格は2027-01-01の実測、それ以外は2026-12-31時点の参考価格です。販売店や時期により変わることがあります。', 'Coupang价格为2027-01-01实测，其余为2026-12-31查询参考价，可能随卖家和时间变动。'],
   '성분 사전 30가지 · 식약처·국내·해외 논문 98개 출처 검증': ['30 ingredients · verified with 98 sources: MFDS, Korean and international papers', '成分30種・食薬処・韓国・海外の論文98件の出典で検証', '30种成分 · 经食药处·韩国·海外论文98个来源验证']
 };
 
@@ -1219,10 +1287,12 @@ function setLang(k) {
 'use strict';
 /* ==========================================================================
    1. 데이터: 카테고리, 제품 28종, 성분 30종
-   - price: 2026-12-31 검색으로 본 기준가(chk:1) 또는 검색 전 참고값(chk:0)
+   - price: 쿠팡 실측가(coupang 링크가 있는 15개, 실측일은 PRICE_ASOF), 검색 기준가(chk:1), 검색 전 참고값(chk:0)
    - rating, reviews, fit, scores: 화면 검증용 예시 데이터
    - full: 주요 성분 정리. 실제 판매 전 용기 표기와 대조해야 합니다.
    ========================================================================== */
+/* 화면에 나오는 가격 날짜는 이 한 곳에서만 정합니다 */
+const PRICE_ASOF = '2027-01-01';
 const CATS = [
   { id: 'cleanser', name: '폼클렌징',   short: '세안',   img: 'assets/coupang/c3.png', shape: 'tube' },
   { id: 'toner',    name: '토너',       short: '토너',   img: 'assets/coupang/t2.jpg',    shape: 'bottle' },
@@ -2144,7 +2214,7 @@ function finishAnalyze() {
   const keep = S.q; if (demo) S.q = { ...keep, type: '', concern: '', sens: '', done: false };            /* 예시에는 내 답변을 섞지 않습니다 */
   S.m = toMetrics(S.stat); S.type = inferType(S.m, S.stat); S.sens = S.m.진정 < 60; if (!demo && S.q.sens) S.sens = S.q.sens === 'often' || (S.q.sens === 'some' && S.sens); S.q = keep;
   S.skinHex = S.stat.hex; S.unlocked = false; S.phase = 'done';
-  buildRoutine(); Coach.scene('result'); UI.onAnalyzed(); UI.render();
+  buildRoutine(); saveCheck(); Coach.scene('result'); UI.onAnalyzed(); UI.render();
 }
 
 /* ---------- 질문 7개로 체크. 사진이 없어도 등급, 루틴, 호수를 답변만으로 나눕니다 ---------- */
@@ -2169,7 +2239,7 @@ function applyQuiz() {
   const q = S.q, photo = S.basis === '내 사진' && S.phase === 'done'; q.done = true; S.finish = q.finish; S.own = { cats: [...q.own], ids: [] }; S.cap = +q.cap || 0;
   if (!photo) { S.basis = '내 답변'; S.source = null; S.demoFace = false; S.known = false; S.light = null; S.answer = null; }
   const st = photo ? S.stat : null; S.m = toMetrics(st); S.type = inferType(S.m, st); S.sens = q.sens === 'often' || (q.sens === 'some' && S.m.진정 < 60);
-  S.phase = 'done'; S.unlocked = false; buildRoutine(); Sheet.closeAll(); Coach.scene('result'); UI.onAnalyzed(); UI.render(true); toast(tx('답변을 등급, 루틴, 호수에 반영했어요.'));
+  S.phase = 'done'; S.unlocked = false; buildRoutine(); saveCheck(); Sheet.closeAll(); Coach.scene('result'); UI.onAnalyzed(); UI.render(true); toast(tx('답변을 등급, 루틴, 호수에 반영했어요.'));
 }
 
 /* ---------- 결과를 만들 수 없을 때: 다시 찍기, 사진 올리기, 질문으로 체크 ---------- */
@@ -2252,7 +2322,9 @@ function fitGrade(p) {
   const v = p.fit[S.type]; if ((S.sens && p.fit.민감성 < 62) || v < 62) return 'warn';
   return match(p) >= 79 && v >= 78 ? 'good' : 'mid';
 }
-const fitBd = p => { const g = fitGrade(p); return `<span class="bd g-${g}">${tx(FIT[g])}</span>`; };
+/* 실제 체크(사진·질문·고민)를 마친 사람인지. 체크 전이나 예시 화면에는 등급을 하나도 붙이지 않습니다 */
+const REAL = () => S.phase === 'done' && !isExample();
+const fitBd = p => { if (!REAL()) return ''; const g = fitGrade(p); return `<span class="bd g-${g}">${tx(FIT[g])}</span>`; };
 const ROLE_WHY = { 수분: '수분을 채우는 데 쓰이는 성분', 진정: '피부를 편안하게 하는 데 쓰이는 성분', 장벽: '피부 장벽 보습에 쓰이는 성분', 톤: '피부 톤 관리에 쓰이는 성분', 결: '피부 결 관리에 쓰이는 성분', 피지: '피지 관리에 쓰이는 성분', 자외선: '자외선 차단에 쓰이는 성분', 커버: '피부색을 보정하는 데 쓰이는 성분', 세정: '순한 세정에 쓰이는 성분' };
 const ingWhy = i => tx(i.id === 'bha' ? '각질·피지 관리에 쓰이는 성분' : i.id === 'niacinamide' ? '피지와 톤 관리에 쓰이는 성분' : ROLE_WHY[i.role]);
 const HELPS = { 수분: ['수분'], 진정: ['진정'], 모공: ['피지', '결'], 장벽: ['장벽'] }, ALSO = { niacinamide: '모공', panthenol: '장벽', cica: '장벽' };
@@ -2267,6 +2339,13 @@ function fitWhy(p) {
   if (p.shades.length) { const t = shadeEst(); if (t) { const s = recShade(p); return s.depth >= t.a && s.depth <= t.b ? tx('{s} 색이 예상 호수 범위 안에 있어요', { s: tx(s.code) }) : tx('예상 호수 범위에 꼭 맞는 색은 적은 편이에요'); } }
   for (const k of [...ITEMS].sort((a, b) => S.m[a] - S.m[b])) { const i = ingsFor(p, k)[0]; if (i) return tx('{i} 함유 — {w}', { i: ingName(i), w: ingWhy(i) }); }
   const i = ingById(p.ing[0]); return tx('{i} 함유 — {w}', { i: ingName(i), w: ingWhy(i) });
+}
+
+/* 이유 한 줄: 체크를 마쳤으면 등급의 이유, 그 전에는 들어 있는 성분의 역할만 적습니다. cs = 지금 고른 고민(들) */
+function whyLine(p, cs) {
+  if (REAL()) return fitWhy(p);
+  const L = [].concat(cs || []).flatMap(c => ingsOf(c).map(i => i.id)), i = ingById(p.ing.find(x => L.includes(x)) || p.ing[0]);
+  return tx('{i} 함유 — {w}', { i: ingName(i), w: ingWhy(i) });
 }
 
 const UNDER = { N: '뉴트럴', W: '웜', C: '쿨' };
@@ -2364,7 +2443,7 @@ function judge(list, slot) {
   pairs(ret, vc, (p, q) => out.push({ k: 'warn', ids: [p.id, q.id], t: tx('레티놀과 비타민C, 같은 시간에는 겹치지 마세요'), fix: { act: 'move', id: slot === 'pm' ? q.id : p.id, to: slot === 'pm' ? 'am' : 'pm', label: slot === 'pm' ? tx('비타민C를 아침으로') : tx('레티놀을 저녁으로') } }));
   pairs(ret, acid, (p, q) => out.push({ k: 'warn', ids: [p.id, q.id], t: tx('레티놀과 BHA 계열 세안제가 같은 밤에 있어요'), fix: { act: 'swap', id: q.id, to: slot, label: tx('순한 세안제로 바꾸기') } }));
   if (slot === 'am') ret.forEach(p => out.push({ k: 'warn', ids: [p.id], t: tx('레티놀은 저녁에만 쓰는 성분이에요'), fix: { act: 'move', id: p.id, to: 'pm', label: tx('저녁으로 옮기기') } }));
-  if (ret.length && S.sens) ret.forEach(p => out.push({ k: 'warn', ids: [p.id], t: tx('붉어 보이는 피부라 레티놀은 주 2회부터 시작하세요') }));
+  if (ret.length && S.sens && REAL()) ret.forEach(p => out.push({ k: 'warn', ids: [p.id], t: tx('붉어 보이는 피부라 레티놀은 주 2회부터 시작하세요') }));
   if (nia.length >= 3) out.push({ k: 'dup', ids: nia.map(p => p.id), t: tx('나이아신아마이드가 {n}개 제품에 들어 있어요', { n: nia.length }) });
   if (slot === 'pm' && ret.length && !S.routine.am.some(id => ['sun', 'toneup'].includes(byId(id).cat))) out.push({ k: 'need', ids: ret.map(p => p.id), t: tx('레티놀을 쓴 다음 날에는 선크림이 필요해요'), fix: { act: 'addsun', label: tx('선크림 넣기') } });
   const cera = L.filter(p => p.cat === 'cream' && (p.ing.includes('ceramide') || p.ing.includes('pseudocera')));
@@ -2421,6 +2500,7 @@ const ICON = {
   globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.5 3.8 5.300 3.800 8.500s-1.200 6-3.800 8.500c-2.600-2.500-3.800-5.300-3.800-8.500S9.400 6 12 3.500z"/>',
   hair: '<path d="M7 20V9.500a5 5 0 0 1 10 0V20"/><path d="M7 11c3-.5 5.500-2 6.500-4.500.8 2 2 3.500 3.500 4.500"/>', scent: '<rect x="6" y="10" width="12" height="10.500" rx="2.500"/><path d="M9.500 10V7h5v3M10.500 7V4h3v3"/><path d="M6 15h12"/>',
   body: '<path d="M7 11h10v7.500a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2zM10 11V8h4v3M12 8V4.500H8.500"/>', men: '<circle cx="12" cy="8.500" r="4"/><path d="M4.500 20c.8-4 3.700-6 7.500-6s6.700 2 7.500 6M8 7.500c2 .2 4.500-.6 5.500-2.500.6 1.200 1.400 2 2.500 2.500"/>',
+  heart: '<path d="M12 20S4 15 4 9.300A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 8 2.300C20 15 12 20 12 20z"/>', voice: '<path d="M4 9.500v5h3.500l4.500 4v-13l-4.500 4z"/><path d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/>', down: '<path d="m7 10 5 5 5-5"/>',
   copy: '<rect x="9" y="9" width="10.500" height="10.500" rx="2.500"/><path d="M6 15H5.500A1.500 1.500 0 0 1 4 13.500v-8A1.500 1.500 0 0 1 5.500 4h8A1.500 1.500 0 0 1 15 5.500V6"/>', bag: '<path d="M6 8h12l1 12H5z"/><path d="M9 10V7.500a3 3 0 0 1 6 0V10"/>'
 };
 const icon = (n, c = '') => `<svg class="ic ${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
@@ -2455,10 +2535,10 @@ function shadeHtml(p, full = false) {
   return `<ul class="shades" aria-label="${tx('호수와 톤')}">${p.shades.map(s => `<li class="${s === r ? 'on' : ''}"><i style="background:${s.swatch}"></i><b>${tx(s.code)}</b><span>${full ? tx(s.label) + ', ' : ''}${tx(UNDER[s.tone])}</span>${s === r ? `<em>${tx(S.unlocked ? '추천' : '예상')}</em>` : ''}</li>`).join('')}</ul>`;
 }
 const unverified = () => tx('검색 전 참고값이 포함되어 있어요. 실제 가격은 판매처에서 확인하세요.');
-const priceNote = p => BUY(p) ? tx('실측일 2027-01-01 기준 · 변동 가능') : p?.chk === 0 ? tx('검색 전 참고값, 변동 가능') : tx('2026.12.31 검색 기준가, 변동 가능');
+const priceNote = p => BUY(p) ? tx('가격 기준 {d} · 변동 가능', { d: PRICE_ASOF }) : p?.chk === 0 ? tx('검색 전 참고값, 변동 가능') : tx('검색 기준가 · 변동 가능');
 const unitPrice = p => { const x = altInfo(p); return tx('{u}당 {w}', { u: x.unit, w: won(x.u) }); };
 const MED_NOTE = () => tx('의료 진단이 아니에요. 사진의 밝기와 색, 내 답변으로 나눈 참고 등급이라 실제 피부 상태와 다를 수 있어요. 증상이 있으면 피부과에서 확인해 주세요.');
-const DEMO_NOTE = () => tx('등급은 들어 있는 성분과 내 답변을 기준으로 한 참고용이에요. 참고값을 제외한 가격은 2026년 12월 31일 검색 기준가이고 바뀔 수 있어요.');
+const DEMO_NOTE = () => tx('등급은 들어 있는 성분과 내 답변을 기준으로 한 참고용이에요.') + ' ' + PRICE_LINE();
 const AFFILIATE_NOTE = () => tx('이 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.');
 const adHtml = () => `<p class="ad">${bd(tx('광고'))}<span>${AFFILIATE_NOTE()}</span></p>`;
 const BIZ = () => `${tx('상호 아이더베스트 · 대표 김승유 · 사업자등록번호 169-40-01449 · 간이과세자')}<br>${tx('사업장 서울특별시 강서구 공항대로 382, 307동 1003호(화곡동)')}<br>${tx('연락처 010-9672-0429 · 이메일 angsy7891@gmail.com')}<br>${tx('통신판매업 신고 진행 중(정식 판매 전)')}`;
@@ -2469,7 +2549,7 @@ const catTabs = (sel, act, first) => [first, ...CATS].map(c => `<button role="ta
 const SORTS = { match: (a, b) => rankVal(b) - rankVal(a), unit: (a, b) => BUY(b) - BUY(a) || a.price / a.ml - b.price / b.ml };
 function sortList(list) { return [...list].sort(SORTS[S.sort]); }
 function tableHtml(list) {
-  return `<div class="in"><div class="tl">${seg([['match', tx('잘 맞는 순')], ['unit', tx('용량당 기준가 순')]], S.sort, k => `data-act="sort" data-id="${k}"`, tx('정렬'))}<ul>${sortList(list).map(p => {
+  return `<div class="in"><div class="tl">${seg([['match', tx(REAL() ? '잘 맞는 순' : '기본순')], ['unit', tx('용량당 기준가 순')]], S.sort, k => `data-act="sort" data-id="${k}"`, tx('정렬'))}<ul>${sortList(list).map(p => {
     const v = verdict(p), good = tags(p).filter(t => t.s === 'ok' || t.s === 'half').slice(0, 2).map(t => tx(t.t)).join('·');
     return `<li><button class="tl-r" data-act="product" data-id="${p.id}">${pimg(p)}<span class="tl-n"><small>${brandOf(p.brand)}</small><b lang="ko">${baseName(p)}</b><span class="bds">${fitBd(p)}${good ? bd(good) : ''}${bd(unitPrice(p))}${v.k === 'warn' ? bd(tx('조합 주의'), 'warn') : ''}</span></span></button></li>`; }).join('')}</ul></div></div>`;
 }
@@ -2490,9 +2570,9 @@ const Sheet = {
     root.innerHTML = UI.voice(`<div class="k-scrim" data-act="close-all"></div><section class="k-sheet ${o.size || 'full'} ${first ? 'enter' : ''} ${fresh ? 'fresh' : ''} ${o.cls || ''}" role="dialog" aria-modal="true" aria-label="${esc(label)}" tabindex="-1">
       <div class="k-head" ${modal ? '' : 'data-drag'}><span class="k-grab" aria-hidden="true"></span>${this.stack.length > 1 ? `<button class="k-ib" data-act="close" aria-label="${tx('이전으로')}">${icon('back')}</button>` : '<span class="k-ib"></span>'}<h2>${esc(label)}</h2><button class="k-ib" data-act="close-all" aria-label="${tx('닫기')}">${icon('close')}</button></div>
       <div class="k-body">${val(o.html)}</div>${foot ? `<div class="k-foot">${foot}</div>` : ''}</section>`);
-    root.classList.add('on'); if (modal) { const h = document.documentElement; if (!h.classList.contains('modal-on')) h.classList.toggle('gut', innerWidth > h.clientWidth); h.classList.add('modal-on'); } const s = $('.k-sheet', root), b = $('.k-body', root); b.scrollTop = fresh ? 0 : (o.top || 0);
-    if (fresh) { const top0 = () => { if (document.contains(b) && this.stack[this.stack.length - 1] === o) b.scrollTop = 0; }; requestAnimationFrame(top0); if (!modal) { setTimeout(top0, 90); setTimeout(top0, 360); } }
-    s.focus({ preventScroll: true }); if (!modal) this.drag(s); if (o.after) o.after(s);
+    root.classList.add('on'); if (modal) { const h = document.documentElement; if (!h.classList.contains('modal-on')) h.classList.toggle('gut', innerWidth > h.clientWidth); h.classList.add('modal-on'); } const s = $('.k-sheet', root), b = $('.k-body', root), goal = o.to && $(`[data-sec="${o.to}"]`, b), at = () => goal ? b.scrollTop + goal.getBoundingClientRect().top - b.getBoundingClientRect().top - 8 : 0; b.scrollTop = fresh ? at() : (o.top || 0);
+    if (fresh) { const top0 = () => { if (document.contains(b) && this.stack[this.stack.length - 1] === o) b.scrollTop = at(); }; requestAnimationFrame(top0); if (!modal) { setTimeout(top0, 90); setTimeout(top0, 360); } }
+    ((fresh && goal && $('h3', goal)) || s).focus({ preventScroll: true }); if (!modal) this.drag(s); if (o.after) o.after(s);
   },
   refresh() { if (!this.stack.length) return; const b = $('.k-body', this.root()); this.stack[this.stack.length - 1].top = b ? b.scrollTop : 0; this.draw(false); },
   close() { if (this.stack.length > 1) { const o = this.stack.pop(); if (o.onClose) o.onClose(); this.draw(false); } else this.closeAll(); },
@@ -2522,9 +2602,9 @@ function fitSection(p) {
   return `<section class="k-sec"><h3>${tx('왜 {g}인가요?', { g: tx(FIT[fitGrade(p)]) })}</h3><p class="whyl">${fitWhy(p)}</p><ul class="whyr">${ITEMS.map(k => { const L = ingsFor(p, k); return `<li><span>${tx(k)}</span><small>${tx('챙길 필요')}</small>${needHtml(S.m[k])}<p>${L.length ? L.slice(0, 3).map(i => ingName(i)).join(', ') : tx('이 항목에 쓰이는 성분은 적어요')}</p></li>`; }).join('')}</ul><p class="hint">${tx('들어 있는 성분 기준의 참고 등급이에요. 효과를 보장하지 않아요.')}</p></section>`;
 }
 const scoreSection = p => `<section class="k-sec"><h3>${tx('제품 특징')}</h3><p class="hint">${tx('성분과 제형으로 나눈 참고 등급이에요.')}</p><ul class="axes">${AXES.map(a => { const n = p.scores[a] < 20 ? 0 : grade3(p.scores[a], 74, 48); return `<li class="${n ? '' : 'dim'}"><span>${tx(a)}</span>${n ? needHtml(['', '낮음', '보통', '높음'][n]) : `<b>${tx('해당 없음')}</b>`}</li>`; }).join('')}</ul>
-  <h4>${tx('피부 타입별 등급')}</h4><ul class="types">${TYPES.map(t => { const g = ['', 'warn', 'mid', 'good'][grade3(p.fit[t], 82, 62)]; return `<li class="${t === S.type || (t === '민감성' && S.sens) ? 'me' : ''}"><span>${tx(t)}</span><span class="bd g-${g}">${tx(FIT[g])}</span></li>`; }).join('')}</ul></section>`;
+  <h4>${tx('피부 타입별 등급')}</h4><ul class="types">${TYPES.map(t => { const g = ['', 'warn', 'mid', 'good'][grade3(p.fit[t], 82, 62)]; return `<li class="${t === S.type || (t === '민감성' && S.sens) ? (REAL() ? 'me' : '') : ''}"><span>${tx(t)}</span><span class="bd g-${g}">${tx(FIT[g])}</span></li>`; }).join('')}</ul></section>`;
 const shadeSection = p => p.shades.length || p.tint ? `<section class="k-sec"><h3>${p.tint ? tx('보정 색') : tx('호수와 톤 매칭')}</h3>${shadeHtml(p, true)}${p.shades.length ? `<p class="hint">${shadeEst() ? tx('예상 호수 {r} 기준이에요. {n}.', { r: rangeText(shadeEst()), n: tx(shadeEst().note) }) : tx('사진으로 체크하거나 평소 호수를 고르면 가까운 색을 표시해 드려요.')}</p><button class="k-link" data-act="go-color">${tx('호수와 바탕 톤 보기')}</button>` : ''}</section>` : '';
-const ingSection = p => `<section class="k-sec"><h3>${tx('핵심 성분')}</h3><ul class="inglist">${p.ing.map(ingById).map(i => `<li><button data-act="ing" data-id="${i.id}"><span><b>${ingName(i)}</b><small>${ingSub(i)}</small></span>${bd(tx(i.role))}${bd(tx(STATE[ingFit(i)]), 's-' + ingFit(i))}</button></li>`).join('')}</ul>
+const ingSection = p => `<section class="k-sec" id="sec-ing" data-sec="ing"><h3 tabindex="-1">${tx('왜 이 성분인가 · 성분과 근거')}</h3><ul class="inglist">${p.ing.map(ingById).map(i => `<li><button data-act="ing" data-id="${i.id}"><span><b>${ingName(i)}</b><small>${ingSub(i)}</small><small class="ir">${roleLine(i)}</small></span>${REAL() ? bd(tx(STATE[ingFit(i)]), 's-' + ingFit(i)) : ''}${icon('back', 'fwd')}</button></li>`).join('')}</ul><p class="hint">${tx('성분을 누르면 식약처·국내 논문·PubMed 원문 링크를 볼 수 있어요.')}</p>
   <h4>${tx('전성분')} <small>${tx('주요 성분 정리')}</small></h4><p class="ifull" lang="ko">${p.full.map(f => FULL_LINK[f] ? `<button data-act="ing" data-id="${FULL_LINK[f]}">${f}</button>` : f).join(', ')}</p><p class="hint">${tx('실제 표기와 다를 수 있어요. 알레르기가 있으면 제품 용기의 전성분을 꼭 확인하세요.')}</p></section>`;
 function routineSection(p) {
   const v = verdict(p), slot = v.slot, others = S.routine[slot].filter(i => i !== p.id && (byId(i).cat !== p.cat || p.cat === 'serum')), res = judge([...others, p.id], slot).filter(r => r.ids.includes(p.id));
@@ -2537,14 +2617,15 @@ function altSection(p) {
   const side = (h, b, n, w, vol, u, win) => `<div class="${win ? 'win' : ''}"><small>${h}</small><b>${brandOf(b)}</b><span lang="ko">${n}</span><p>${w}</p><em>${vol} · ${u}</em></div>`;
   return `<section class="k-sec"><h3>${tx('비슷한 제품과 비교')}</h3><div class="vs">${side(tx('지금 제품'), p.brand, baseName(p), won(p.price), p.vol, tx('{u}당 {w}', { u: x.unit, w: won(x.u) }), false)}${side(tx('비슷한 제품'), x.a.brand, x.a.name, won(x.a.price), x.a.vol, tx('{u}당 {w}', { u: x.unit, w: won(x.v) }), false)}</div>
     <dl class="dl"><div><dt>${tx('같은 성분')}</dt><dd>${nm(x.common)}</dd></div><div><dt>${tx('빠지는 성분')}</dt><dd>${nm(x.miss)}</dd></div><div><dt>${tx('더해지는 성분')}</dt><dd>${nm(x.plus)}</dd></div></dl>
-    <p class="eq">${x.line}. ${pd(p, 'w')}.</p><p class="hint">${x.estimate ? unverified() : tx('두 제품의 2026.12.31 검색 기준가를 용량으로 나눠 비교했어요. 판매처와 시점에 따라 달라질 수 있어요.')}</p>${x.a.id ? `<button class="k-link" data-act="product" data-id="${x.a.id}">${tx('비슷한 제품 자세히 보기')}</button>` : ''}</section>`;
+    <p class="eq">${x.line}. ${pd(p, 'w')}.</p><p class="hint">${x.estimate ? unverified() : tx('두 제품의 가격을 용량으로 나눠 비교했어요.') + ' ' + PRICE_LINE()}</p>${x.a.id ? `<button class="k-link" data-act="product" data-id="${x.a.id}">${tx('비슷한 제품 자세히 보기')}</button>` : ''}</section>`;
 }
-function openProduct(id) {
+/* to: 'ing'이면 성분·근거 자리로 바로 내려갑니다 */
+function openProduct(id, to = '') {
   const p = byId(id);
   Coach.scene(verdict(p).k === 'warn' ? 'conflict' : MAKEUP.includes(p.cat) ? 'shade' : 'product', p);
   Sheet.open({
-    label: () => tx(catById(p.cat).name), cls: 'product',
-    html: () => `${UI.hero(p)}<div class="k-secs">${shadeSection(p)}${fitSection(p)}${routineSection(p)}${altSection(p)}${ingSection(p)}${scoreSection(p)}
+    label: () => tx(catById(p.cat).name), cls: 'product', to,
+    html: () => `${UI.hero(p)}<div class="k-secs">${REAL() ? fitSection(p) : ''}${ingSection(p)}${shadeSection(p)}${routineSection(p)}${altSection(p)}${scoreSection(p)}
       <section class="k-sec"><h3>${tx('사용법')}</h3><p>${pd(p, 'u')}</p></section></div><div class="k-fine"><p>${p.chk ? DEMO_NOTE() : unverified()}</p><p>${MED_NOTE()}</p></div>`,
     foot: () => { const has = inRoutine(p.id); return `<div class="k-cta"><button class="k-btn sub" data-act="${has ? 'remove' : 'add'}" data-id="${p.id}">${has ? tx('루틴에서 빼기') : tx('루틴에 넣기')}</button>${BUY(p) ? `<a class="k-btn main cp-go" href="${p.coupang}" target="_blank" rel="sponsored noopener">${tx('쿠팡에서 확인')}${icon('back', 'fwd')}</a>` : ''}</div><p class="k-ad">${BUY(p) ? AFFILIATE_NOTE() : tx('구매 링크 없이 성분과 정보만 보여 드리는 제품이에요.')}</p>`; }
   });
@@ -2617,8 +2698,9 @@ function dictResult() {
 const dictList = () => dictResult().ings;
 /* v8.3: 3중 출처(식약처·국내·해외 논문) — 실측 JSON(ING_SRC) 그대로, 없는 칸은 정직하게 미확인 */
 const srcFor = i => ING_SRC.ing[i.id];
-const srcCount = i => { const s = srcFor(i); return (s.m.e.length ? 1 : 0) + (s.k.v ? 1 : 0) + (s.p.v ? 1 : 0); };
-const srcBds = i => `${bd(tx('근거 {n}건', { n: srcCount(i) }), 'src')}${srcFor(i).m.f ? bd(tx('식약처 기능성'), 'src') : ''}`;
+/* 목록에서는 건수 대신 성분이 하는 일 한 줄만 적습니다. 어느 출처를 확인했는지는 상세에 이름으로 적습니다 */
+const roleLine = i => ingWhy(i) + (srcFor(i).m.f ? ' · ' + tx('식약처 기능성') : '');
+const srcNames = i => { const s = srcFor(i); return [s.m.e.length && tx('식약처'), s.k.v && tx('국내 논문'), s.p.v && 'PubMed'].filter(Boolean).join(' · '); };
 function srcSection(i) {
   const s = srcFor(i), M = ING_SRC.meta, k = s.k, p = s.p, fn = s.m.f;
   const line = o => [o.j, o.y, o.vol ? o.vol + (o.is ? '(' + o.is + ')' : '') : '', o.pg].filter(Boolean).join(' · ');
@@ -2649,7 +2731,7 @@ function srcSection(i) {
         <span class="srci-l">${tx('PubMed에서 보기')}${icon('back', 'fwd')}</span></a>`
     : `<div class="srcnone"><b>${tx('해외 논문 미확인')}</b></div>`;
   return `<section class="k-sec srcsec"><h3>${tx('검증된 근거 · 출처')}</h3>
-    <p class="srcsum">${srcBds(i)}<small>${tx('성분 근거 3중 검증')}</small></p>
+    <p class="srcsum">${s.m.f ? bd(tx('식약처 기능성'), 'src') : ''}<small>${tx('확인한 출처: {s}', { s: srcNames(i) })}</small></p>
     <div class="srccard"><h4><span class="n">1</span>${tx('식약처 / 공식 원료')}</h4><p class="srchint">${tx('대한화장품협회 화장품 성분사전(식약처 표준 성분명) · 2027-01-02 확인')}</p>${mfdsItems}${fnBox}</div>
     <div class="srccard"><h4><span class="n">2</span>${tx('국내 논문 (KCI · KoreaScience)')}</h4>${kr}</div>
     <div class="srccard"><h4><span class="n">3</span>${tx('해외 논문 (PubMed)')}</h4>${pm}</div>
@@ -2660,8 +2742,8 @@ function openIng(id) {
   Coach.scene('ing', i);
   Sheet.open({
     label: () => tx('성분 사전'), cls: 'ingredient',
-    html: () => { const f = ingFit(i); return `<header class="ihead card"><h3>${ingName(i)}</h3><p>${ingSub(i)}</p><div class="bds">${bd(tx(i.role), 'ok')}${i.types.map(t => bd(tx(t), t === S.type ? 'dark' : '')).join('')}</div><p class="lead">${id1(i, 'd')}</p></header>
-      <section class="k-sec"><h3>${tx('내 피부에는')}</h3><p class="mefit">${bd(tx({ ok: '잘 맞는 편', half: '부분적으로 맞음', no: '우선순위 낮음', warn: '천천히 시작' }[f]), 's-' + f)}<span>${tx('{t} 기준', { t: typeNow() })}</span></p></section>
+    html: () => { const f = ingFit(i); return `<header class="ihead card"><h3>${ingName(i)}</h3><p>${ingSub(i)}</p><div class="bds">${bd(tx(i.role), 'ok')}${i.types.map(t => bd(tx(t), REAL() && t === S.type ? 'dark' : '')).join('')}</div><p class="lead">${id1(i, 'd')}</p></header>
+      ${REAL() ? `<section class="k-sec"><h3>${tx('내 피부에는')}</h3><p class="mefit">${bd(tx({ ok: '잘 맞는 편', half: '부분적으로 맞음', no: '우선순위 낮음', warn: '천천히 시작' }[f]), 's-' + f)}<span>${tx('{t} 기준', { t: typeNow() })}</span></p></section>` : ''}
       <section class="k-sec"><h3>${tx('병용 주의와 조합')}</h3>${noteHtml(i.bad.length ? 'warn' : 'good', id1(i, 'n'))}${i.good.length ? `<h4>${tx('함께 쓰면 좋은 성분')}</h4><div class="minis">${nm(i.good)}</div>` : ''}${i.bad.length ? `<h4>${tx('시간을 나눠 쓸 성분')}</h4><div class="minis">${nm(i.bad)}</div>` : ''}</section>
       ${srcSection(i)}<section class="k-sec"><h3>${tx('대표 제품')}</h3><ul class="reps">${repProducts(i).slice(0, 6).map(p => `<li>${prow(p)}</li>`).join('') || `<li class="none">${tx('담긴 제품이 없어요.')}</li>`}</ul></section><div class="k-fine"><p>${MED_NOTE()}</p></div>`; }
   });
@@ -2702,6 +2784,73 @@ const VOICES = {
 const Coach = { who: () => COACHES[S.coach.g], scene(k, ctx = null) { S.coach.scene = k; S.coach.ctx = ctx; }, settings() {} };
 
 /* ==========================================================================
+   7-2. 내 기록과 ♡ 저장: 이 기기의 localStorage에만 둡니다. 서버로 보내지 않고, 사진·얼굴 이미지·피부색 값은 담지 않습니다
+   toneid-log = [{ d 날짜, b 기준, type, sens, g 네 항목 등급, concern, finish, own, am, pm, shade }]  최신이 앞, 최대 10개
+   toneid-fav = [제품 id]
+   ========================================================================== */
+const LOG_KEY = 'toneid-log', FAV_KEY = 'toneid-fav', LOG_MAX = 10;
+const Store = {
+  get(k) { try { const v = JSON.parse(localStorage.getItem(k)); return Array.isArray(v) ? v : []; } catch (e) { return []; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+const isoDay = (d = new Date()) => [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
+const dayPlus = (iso, n) => { const [y, m, d] = iso.split('-').map(Number); return isoDay(new Date(y, m - 1, d + n)); };
+const LOG_BASIS = ['내 사진', '내 답변', '고민 선택'];
+const quizText = (k, v) => { const q = QUIZ.find(x => x.k === k).o.find(o => o[0] === v); return q ? q[1] : ''; };
+const logWords = () => new Set(['', ...['concern', 'finish'].flatMap(k => QUIZ.find(q => q.k === k).o.map(o => o[1])), '홍조', '트러블', '번들거림', '속건조']);
+/* 읽은 값은 아는 낱말인지 확인한 것만 화면에 씁니다 */
+const okLog = r => !!r && /^\d{4}-\d{2}-\d{2}$/.test(r.d) && LOG_BASIS.includes(r.b) && TYPES.includes(r.type) && !!r.g && ITEMS.every(k => LEVEL[r.g[k]]) && [r.concern, r.finish].every(w => logWords().has(w)) && (r.shade === null || Array.isArray(r.shade) && r.shade.length === 2 && r.shade.every(Number.isFinite));
+const readLog = () => Store.get(LOG_KEY).filter(okLog).slice(0, LOG_MAX), readFav = () => [...new Set(Store.get(FAV_KEY))].filter(byId);
+let LOG = readLog(), FAV = readFav();
+function snapCheck() {
+  const quick = S.basis === '고민 선택', e = shadeEst();
+  return { d: isoDay(), b: S.basis, type: S.type, sens: !!S.sens, g: Object.fromEntries(ITEMS.map(k => [k, needOf(S.m[k])])), concern: quick ? S.quick || '' : quizText('concern', S.q.concern), finish: quick ? '' : quizText('finish', S.finish),
+    own: { cats: [...S.own.cats], ids: [...S.own.ids] }, am: [...S.routine.am], pm: [...S.routine.pm], shade: e ? [e.a, e.b] : null };
+}
+/* 결과가 완성되는 곳(사진·질문·고민 선택)에서 모두 이 함수 하나를 부릅니다. 예시 결과는 저장하지 않습니다 */
+function saveCheck() {
+  S.logged = false; if (!REAL()) return;
+  const r = snapCheck(); if (JSON.stringify(LOG[0]) !== JSON.stringify(r)) LOG = [r, ...LOG].slice(0, LOG_MAX);
+  S.logged = true; Store.set(LOG_KEY, LOG);
+}
+/* 결과를 본 뒤 피부 타입·보유 제품·루틴을 고치면 방금 남긴 기록만 맞춰 고칩니다 */
+function syncCheck() {
+  if (!S.logged || !REAL() || !LOG[0]) return;
+  const r = { ...snapCheck(), d: LOG[0].d }; if (JSON.stringify(r) === JSON.stringify(LOG[0])) return;
+  LOG[0] = r; Store.set(LOG_KEY, LOG);
+}
+window.addEventListener('storage', e => { if (e.key === LOG_KEY || e.key === null) { LOG = readLog(); S.logged = false; paintRec(); } if (e.key === FAV_KEY || e.key === null) { FAV = readFav(); paintFav(); } });
+const paintFav = () => { $$('[data-act="fav"]').forEach(b => b.setAttribute('aria-pressed', FAV.includes(b.dataset.id))); paintRec(); };
+const paintRec = () => { const r = $('#rec'), h = recCard(); if (r) r.outerHTML = h || '<div id="rec" hidden></div>'; };
+const logType = r => tx(r.type) + (r.sens ? ', ' + tx('민감성') : '');
+const logBasis = r => tx(r.b === '고민 선택' ? '고른 고민' : r.b);
+/* 홈과 결과 화면의 요약 카드 */
+function recCard() {
+  const r = LOG[0]; if (!r && !FAV.length) return '<div id="rec" hidden></div>';
+  const due = r && dayPlus(r.d, 14), fav = FAV.length ? `<button type="button" class="chip" data-act="fav-list">${icon('heart')}${tx('저장한 제품 {n}개', { n: FAV.length })}</button>` : '';
+  return `<section class="card rec" id="rec">${r ? `<h2>${tx('내 최근 체크 · {d}', { d: r.d })}</h2><p>${tx('{b} 기준 · {t} 추정', { b: logBasis(r), t: logType(r) })}</p><ul aria-label="${tx('네 항목, 챙길 필요')}">${ITEMS.map(k => `<li><span>${tx(k)}</span>${needHtml(r.g[k])}</li>`).join('')}</ul>` : `<h2>${tx('내 저장')}</h2>`}<div class="chipwrap">${r ? `<button type="button" class="chip" data-act="rec-cmp">${tx('이전 결과 비교')}</button><button type="button" class="chip" data-act="rec-again">${tx('2주 뒤 다시 체크')}<small>${due}</small></button>` : ''}${fav}</div><p class="rec-f"><span>${icon('lock')}${tx('내 기기에만 저장돼요 (서버 전송 0)')}</span><button type="button" data-act="rec-clear">${tx('기록 지우기')}</button></p></section>`;
+}
+function openRecCompare() {
+  Sheet.open({ label: () => tx('이전 결과 비교'), size: 'auto', cls: 'reccmp', html: () => {
+    const [b, a] = LOG; if (!a) return `<div class="card"><p>${tx('첫 기록이에요. 2주 뒤에 다시 체크하면 달라진 점을 보여 드려요.')}</p></div>`;
+    const none = tx('없음'), sh = r => r.shade ? rangeText({ a: r.shade[0], b: r.shade[1] }) : none, w = v => v ? tx(v) : none;
+    const rows = [[tx('피부 타입'), logType(a), logType(b)], ...ITEMS.map(k => [tx(k), tx(a.g[k]), tx(b.g[k])]), [tx('고민'), w(a.concern), w(b.concern)], [tx('마무리'), w(a.finish), w(b.finish)], [tx('예상 호수'), sh(a), sh(b)]].filter(r => r[1] !== none && r[2] !== none), diff = rows.filter(r => r[1] !== r[2]), same = rows.filter(r => r[1] === r[2]);
+    return `<p class="k-lead">${a.d} (${logBasis(a)}) → ${b.d} (${logBasis(b)})</p><div class="card"><h3 class="rc-h">${diff.length ? tx('달라진 항목 {n}개', { n: diff.length }) : tx('달라진 항목이 없어요')}</h3>${diff.length ? `<ul class="rc">${diff.map(r => `<li><b>${r[0]}</b><span>${r[1]} <i aria-hidden="true">→</i><em class="sr">${tx('에서')}</em> <strong>${r[2]}</strong></span></li>`).join('')}</ul>` : ''}${same.length ? `<p class="hint">${tx('그대로인 항목')}: ${same.map(r => `${r[0]} ${r[1]}`).join(' · ')}</p>` : ''}</div>
+      ${a.b !== b.b ? `<p class="hint">${tx('두 기록의 기준이 달라요 ({a} → {b}). 차이가 실제 피부 변화가 아닐 수 있어요.', { a: logBasis(a), b: logBasis(b) })}</p>` : ''}<p class="hint">${tx('측정이 아닌 참고 등급이에요. 조명이나 각도, 답변에 따라 달라질 수 있어요.')}</p>`; } });
+}
+function openRecAgain() {
+  const due = dayPlus(LOG[0].d, 14), now = isoDay() >= due;
+  Sheet.open({ label: () => tx('2주 뒤 다시 체크'), size: 'auto', cls: 'recagain', html: () => `<div class="card"><p class="rc-d">${tx('{d} 다시 체크', { d: due })}</p><p class="hint">${tx(now ? '다시 체크할 날이 지났어요. 지금 체크하면 지난 결과와 비교할 수 있어요.' : '알림은 보내지 않아요. 날짜만 알려 드리고, 원하면 지금 바로 체크해도 돼요.')}</p></div>`,
+    foot: () => `<button class="k-btn main" data-act="rec-go" data-id="shoot">${tx('사진 찍기')}</button><button class="k-btn sub" data-act="rec-go" data-id="quiz">${tx('사진 없이 질문 7개로 체크')}</button>` });
+}
+function openRecClear() {
+  Sheet.open({ label: () => tx('기록 지우기'), size: 'auto', cls: 'recclear', html: () => `<div class="card"><p>${tx('이 기기에 남은 체크 기록 {n}개와 저장한 제품 {m}개를 지울까요? 되돌릴 수 없어요.', { n: LOG.length, m: FAV.length })}</p></div>`,
+    foot: () => `<div class="k-cta"><button class="k-btn sub" data-act="close-all">${tx('취소')}</button><button class="k-btn main" data-act="rec-wipe">${tx('지우기')}</button></div>` });
+}
+const openFavList = () => Sheet.open({ label: () => tx('저장한 제품 {n}개', { n: FAV.length }), size: 'auto', cls: 'favlist', html: () => `<div class="card"><ul class="reps">${FAV.map(byId).map(p => `<li>${prow(p)}</li>`).join('')}</ul></div>` });
+
+/* ==========================================================================
    8. 동작 연결
    ========================================================================== */
 const moveOut = id => ['am', 'pm'].forEach(k => (S.routine[k] = S.routine[k].filter(i => i !== id)));
@@ -2718,7 +2867,7 @@ const ACT = {
     Sheet.refresh(); const b = $(`.qz [data-k="${k}"][data-id="${d.id}"]`); if (b) b.focus({ preventScroll: true });
   },
   'qz-done': () => { if (quizReady()) applyQuiz(); },
-  usual: d => { S.q.shade = d.id; if (S.basis !== '내 사진') { S.known = false; if (isExample()) S.basis = '내 답변'; } UI.render(); },
+  usual: d => { S.q.shade = d.id; if (S.basis !== '내 사진') { S.known = false; if (isExample()) { S.basis = '내 답변'; if (S.phase === 'done') { S.phase = 'idle'; S.source = null; } } } UI.render(); },
   own: d => { const p = byId(d.id); if (own(p)) { S.own.cats = S.own.cats.filter(c => c !== p.cat); S.own.ids = S.own.ids.filter(i => i !== p.id); } else S.own.ids.push(p.id); UI.render(); const n = $(`[data-act="own"][data-id="${d.id}"]`); if (n) n.focus({ preventScroll: true }); },
   cap: d => { S.cap = +d.id; buildRoutine(); UI.render(); },
   swapto: d => { ['am', 'pm'].forEach(s => (S.routine[s] = S.routine[s].map(i => i === d.id ? d.to : i))); toast(tx('제품을 바꿨어요.')); UI.render(); },
@@ -2736,18 +2885,25 @@ const ACT = {
     }[d.id];
     if (!P) return;
     S.type = P.type; S.sens = P.sens; S.m = { ...P.m }; S.known = false; S.light = null;
-    S.basis = '고민 선택'; S.answer = null; S.source = null; S.phase = 'done';
-    buildRoutine(); Coach.scene('result'); UI.onAnalyzed(); UI.render(true);
+    S.basis = '고민 선택'; S.quick = { red: '홍조', troub: '트러블', oil: '번들거림', dry: '속건조' }[d.id]; S.answer = null; S.source = null; S.phase = 'done';
+    buildRoutine(); saveCheck(); Coach.scene('result'); UI.onAnalyzed(); UI.render(true);
   },
   go: d => { S.view = d.id; Coach.scene(d.scene); UI.render(true); },
   'go-color': () => { const pc = Sheet.host === 'modal'; Sheet.closeAll(); S.view = 'color'; Coach.scene('color'); UI.render(true); if (pc) window.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' }); },
   cat: d => { S.cat = d.id; UI.render(true); }, slot: d => { S.slot = d.id; Coach.scene('routine'); UI.render(); },
   table: d => { S.table = d.id === '1'; UI.render(); }, sort: d => { S.sort = d.id; UI.render(); },
   type: d => { S.type = d.id; S.q.type = ''; buildRoutine(); UI.render(); }, sens: () => { S.sens = !S.sens; buildRoutine(); UI.render(); },
-  product: (d, b) => { hostFor(b); openProduct(d.id); }, buy: d => openBuy(d.id), guide: (d, b) => { hostFor(b); openGuide(d.id); },
+  product: (d, b) => { hostFor(b); openProduct(d.id); }, evid: (d, b) => { hostFor(b); openProduct(d.id, 'ing'); }, buy: d => openBuy(d.id), guide: (d, b) => { hostFor(b); openGuide(d.id); },
   copy: (d, b) => { toast.pc = inLand(b); copyText(d.text, tx('{t} 복사했어요.', { t: J(d.text, '을/를') })); },
   'copy-ask': (d, b) => { toast.pc = inLand(b); const ask = guideById(d.id).ask; copyText(LANG === 'ko' ? ask[0] : T4(ask) + '\n' + ask[0], tx('미용실에서 보여 줄 문구를 복사했어요.')); },
   ing: (d, b) => { hostFor(b); openIng(d.id); },
+  fav: (d, b) => {
+    FAV = readFav().length ? readFav() : FAV; const on = !FAV.includes(d.id); FAV = on ? [d.id, ...FAV] : FAV.filter(i => i !== d.id);
+    const ok = Store.set(FAV_KEY, FAV); paintFav(); toast.pc = inLand(b); toast(tx(!ok ? '이 브라우저에서는 저장이 막혀 있어요. 화면을 닫으면 사라져요.' : on ? '내 저장에 담았어요' : '내 저장에서 뺐어요'));
+  },
+  'fav-list': () => openFavList(), 'rec-cmp': () => openRecCompare(), 'rec-again': () => openRecAgain(), 'rec-clear': () => openRecClear(),
+  'rec-go': d => { Sheet.closeAll(); if (d.id === 'quiz') ACT.quiz(); else window.TONEID_CALL.live(); },
+  'rec-wipe': () => { Store.del(LOG_KEY); Store.del(FAV_KEY); LOG = []; FAV = []; S.logged = false; Sheet.closeAll(); paintFav(); UI.render(); toast(tx('기록을 지웠어요')); },
   add: d => { const p = byId(d.id), slot = d.to || verdict(p).slot; addToRoutine(p.id, slot); toast(tx('{s} 루틴에 넣었어요.', { s: slotName(slot) })); Sheet.refresh(); UI.render(); },
   remove: d => { moveOut(d.id); toast(tx('루틴에서 뺐어요.')); Sheet.refresh(); UI.render(); },
   fix: d => {
@@ -2825,14 +2981,21 @@ const Kit = {
   typeSel: () => `${seg(['건성', '지성', '복합성', '중성'].map(t => [t, tx(t)]), S.type, t => `data-act="type" data-id="${t}"`, tx('피부 타입'))}<label class="switch card"><span>${tx('민감성 피부예요')}</span><input type="checkbox" data-act="sens" ${S.sens ? 'checked' : ''}><i></i></label>`,
   top: btn => `<div class="top"><b class="brand">${tx('톤아이디')}</b><div>${langSeg()}${btn}</div></div>`
 };
-/* 모든 제품 카드가 같은 가격 표기를 씁니다. 2026.12.31 검색 기준가이고 실제 가격은 판매처에서 확인합니다 */
+/* 모든 화면이 같은 가격 표기를 씁니다. 날짜는 PRICE_ASOF 하나이고 실제 가격은 판매처에서 확인합니다 */
 const cpnOff = p => (p.list && p.list > p.price) ? Math.round((p.list - p.price) / p.list * 100) : 0;
 const priceText = p => BUY(p) ? tx('쿠팡 {w}', { w: won(p.price) }) : tx(p.chk ? '기준가 {w}' : '참고값 {w}', { w: won(p.price) });
 const priceHtml = p => BUY(p)
   ? `<b class="cpv">${priceText(p)}</b>${cpnOff(p) ? `<s class="oldp">${won(p.list)}</s><em class="offp">-${cpnOff(p)}%</em>` : ''}`
   : `<b>${priceText(p)}</b>`;
+/* 실제 할인율: 쿠팡에서 실측한 제품만. 링크가 없는 제품의 정가 차이는 할인으로 적지 않습니다 */
+const offOf = p => BUY(p) ? cpnOff(p) : 0;
+/* 용량당 가격: ml은 100ml, g은 10g 단위로 맞춰 적습니다 */
+const unitOf = p => /g/.test(p.vol) && !/ml/.test(p.vol) ? 'g' : 'ml';
+const unitLine = p => { if (!p.ml) return ''; const u = unitOf(p), n = u === 'g' ? 10 : 100; return tx('{u}당 {w}', { u: n + u, w: won(Math.round(p.price / p.ml * n)) }); };
+/* 가격 블록: 1행 할인율과 가격, 2행 정가·용량·용량당 가격 */
+const priceBlock = p => `<div class="pb"><p class="pb1">${offOf(p) ? `<em class="pb-off">-${offOf(p)}%</em>` : ''}<span class="pb-w">${tx(BUY(p) ? '쿠팡 {w}' : p.chk ? '기준가 {w}' : '참고값 {w}', { w: `<b>${won(p.price)}</b>` })}</span></p><p class="pb2">${[offOf(p) ? `<s>${won(p.list)}</s>` : '', `<span>${p.vol}</span>`, unitLine(p) ? `<span>${unitLine(p)}</span>` : ''].filter(Boolean).join(' ')}</p></div>`;
 const priceBd = p => BUY(p) ? bd(tx('쿠팡 보기'), 'src') : bd(tx('제휴 링크 준비 중'), 'muted');
-const PRICE_LINE = () => tx('쿠팡가는 2027-01-01 실측 기준이고, 나머지는 2026-12-31 검색 기준가예요. 판매처와 시점에 따라 달라질 수 있어요.');
+const PRICE_LINE = () => tx('쿠팡가는 {d} 실측 기준이고, 나머지는 검색 기준가예요. 판매처와 시점에 따라 달라질 수 있어요.', { d: PRICE_ASOF });
 function toneName(t = toneResult()) { return tx(t.season + ' ' + t.sub); }
 
 function vScan() {
@@ -2846,7 +3009,7 @@ const exSection = () => `<section class="in sect ex" id="ex-home" data-ex="home"
 function vHome() {
   if (S.phase === 'scanning' || S.phase === 'camera') return vScan();
   const coachBtn = `<button class="pill ico" data-act="coach-set" aria-label="${tx('코치 설정')}">${icon('tune')}</button>`;
-  if (S.phase !== 'done') return `<div class="in">${Kit.top(coachBtn)}
+  if (S.phase !== 'done') return `<div class="in">${Kit.top(coachBtn)}${recCard()}
       <section class="hcard card"><h1>${tx('번들거리는데<br>속은 당긴다면')}</h1><p class="subt">${tx('사진 한 장과 질문으로 피부 타입을 추정하고, 오늘 바를 제품과 맞는 호수를 골라 드려요.')}</p><p class="hcard-trust">${icon('check')}<span>${tx('단순 AI 추천이 아니에요. 식약처·국내·해외 논문 98개 출처로 검증한 성분 데이터로 골라요.')}</span></p>
         <button class="btn act" data-act="shoot">${tx('사진 찍기')}</button><div class="two"><button class="btn sub" data-act="album">${tx('앨범에서 고르기')}</button><button class="btn sub call-again" type="button">${tx('실시간 카메라로 체크')}</button></div><button class="btn sub wide" data-act="quiz">${tx('사진 없이 질문 7개로 체크')}</button>
         <ul class="four" aria-label="${tx('결과로 보여 드리는 네 항목')}">${ITEMS.map(k => `<li>${tx(k)}</li>`).join('')}</ul><p class="hint">${tx('네 항목을 챙길 필요가 높음·보통·낮음으로 보여 드려요. 측정이 아닌 참고 등급이에요.')}</p></section>
@@ -2857,8 +3020,8 @@ function vHome() {
   return `<div class="in">${Kit.top(`<button class="pill" data-act="rescan">${tx('다시 체크')}</button>`)}${exBadge()}
       <section class="r131-hero ${face ? 'has-face' : 'card plain'}">${face ? `<canvas data-face width="720" height="920" role="img" aria-label="${tx(isExample() ? '예시 얼굴(AI 가상 인물)' : '분석에 쓴 얼굴')}"></canvas>` : ''}<div class="b-head"><p>${tx('{b} 기준 · {t} 추정', { b: Kit.basis(), t: Kit.type() })}</p><h1>${tx(HEAD[low])}</h1></div></section>${Kit.light()}
       <section class="card score"><h2>${tx('네 항목, 챙길 필요')}</h2><ul>${ITEMS.map(k => `<li><div><b>${tx(k)}</b>${k !== low ? '' : bd(tx('먼저 챙기기'), 'ok')}${needHtml(S.m[k])}</div><p>${why(k)}</p></li>`).join('')}</ul><p class="hint">${tx('측정이 아닌 참고 등급이에요. 조명이나 각도, 답변에 따라 달라질 수 있어요.')}</p></section>
-      <section class="card refine"><p><b>${tx(S.q.done && !isExample() ? '답변이 결과에 반영돼 있어요' : isExample() ? '내 결과가 궁금하다면' : '질문에 답하면 결과가 달라져요')}</b><span>${tx('피부 타입, 고민, 민감도, 마무리, 호수, 보유 제품, 예산을 등급과 루틴에 반영해요.')}</span></p><button class="btn sub" data-act="quiz">${tx(S.q.done && !isExample() ? '답변 바꾸기' : '질문 7개 답하기')}</button></section></div>
-    ${picks.every(Boolean) ? `<section class="in sect"><h2 class="sec">${tx('오늘 바를 3개')}</h2>${adHtml()}<div class="card steps">${picks.map((p, i) => `<button class="r131-step" data-act="product" data-id="${p.id}">${pimg(p)}<span><small>${tx('{n}단계', { n: i + 1 })} ${tx(Kit.role[i])}</small><b lang="ko">${baseName(p)}</b><small>${fitWhy(p)}</small></span>${fitBd(p)}</button>`).join('')}</div><button class="btn sub wide" data-act="go" data-id="routine" data-scene="routine">${tx('내 루틴과 예산 보기')}</button></section>` : ''}
+      <section class="card refine"><p><b>${tx(S.q.done && !isExample() ? '답변이 결과에 반영돼 있어요' : isExample() ? '내 결과가 궁금하다면' : '질문에 답하면 결과가 달라져요')}</b><span>${tx('피부 타입, 고민, 민감도, 마무리, 호수, 보유 제품, 예산을 등급과 루틴에 반영해요.')}</span></p><button class="btn sub" data-act="quiz">${tx(S.q.done && !isExample() ? '답변 바꾸기' : '질문 7개 답하기')}</button></section>${REAL() ? recCard() : ''}</div>
+    ${picks.every(Boolean) ? `<section class="in sect"><h2 class="sec">${tx('오늘 바를 3개')}</h2>${adHtml()}<div class="card steps">${picks.map((p, i) => `<button class="r131-step" data-act="product" data-id="${p.id}">${pimg(p)}<span><small>${tx('{n}단계', { n: i + 1 })} ${tx(Kit.role[i])}</small><b lang="ko">${baseName(p)}</b><small>${whyLine(p)}</small></span>${fitBd(p)}</button>`).join('')}</div><button class="btn sub wide" data-act="go" data-id="routine" data-scene="routine">${tx('내 루틴과 예산 보기')}</button></section>` : ''}
     <section class="in sect"><h2 class="sec">${tx('내 톤과 맞는 호수')}</h2><div class="card r131-lock">${Kit.shadeCard()}<button class="btn" data-act="go-color">${tx('호수와 바탕 톤 보기')}</button></div></section>
     <section class="in sect b-type"><h2 class="sec">${tx('피부 타입 바꾸기')}</h2><p class="subt">${tx('추정이 다르면 직접 고쳐 주세요.')}</p>${Kit.typeSel()}</section>${exSection()}${footHtml()}`;
 }
@@ -2867,23 +3030,23 @@ function vHome() {
 function row(p, step = 0) {
   const g = fitGrade(p), mine = own(p), tog = step ? `<button type="button" class="own ${mine ? 'on' : ''}" data-act="own" data-id="${p.id}" aria-pressed="${mine}"><i>${icon('check')}</i><span>${tx('이미 있어요')}</span></button>` : '';
   if (mine && step) return `<article class="pi card mine"><div class="minel"><b><span class="step">${tx('{n}단계', { n: step })}</span>${tx(catById(p.cat).name)}</b><span>${tx('집에 있는 제품을 쓰고 합계에서 뺐어요')}</span></div>${tog}</article>`;
-  return `<article class="pi card"><button class="pt" data-act="product" data-id="${p.id}" aria-label="${esc(tx('{p}, {w}, {g}, 자세히 보기', { p: brandOf(p.brand) + ' ' + p.name, w: priceText(p), g: tx(FIT[g]) }))}">${pimg(p)}<span class="pt-t"><span class="by">${step ? `<span class="step">${tx('{n}단계', { n: step })}</span>` : ''}${brandOf(p.brand)}</span><h3 lang="ko">${p.name}</h3><span class="pr">${priceHtml(p)}<small>${unitPrice(p)}</small>${priceBd(p)}</span><span class="sp">${p.vol} · ${tx(p.form)}</span><span class="fit">${fitBd(p)}</span></span></button>
-    <p class="whyl">${fitWhy(p)}</p>${shadeHtml(p)}${chipHtml(p, true)}${alertHtml(p)}${altHtml(p)}
+  return `<article class="pi card"><button class="pt" data-act="product" data-id="${p.id}" aria-label="${esc(tx(REAL() ? '{p}, {w}, {g}, 자세히 보기' : '{p}, {w}, 자세히 보기', { p: brandOf(p.brand) + ' ' + p.name, w: priceText(p), g: tx(FIT[g]) }))}">${pimg(p)}<span class="pt-t"><span class="by">${step ? `<span class="step">${tx('{n}단계', { n: step })}</span>` : ''}${brandOf(p.brand)}</span><h3 lang="ko">${p.name}</h3><span class="pr">${priceHtml(p)}<small>${unitPrice(p)}</small>${priceBd(p)}</span><span class="sp">${p.vol} · ${tx(p.form)}</span><span class="fit">${fitBd(p)}</span></span></button>
+    <p class="whyl">${whyLine(p)}</p>${shadeHtml(p)}${chipHtml(p, true)}${alertHtml(p)}${altHtml(p)}
     <div class="pi-b">${tog}<button class="btn sub buy" data-act="${BUY(p) ? 'buy' : 'product'}" data-id="${p.id}">${BUY(p) ? tx('쿠팡에서 보기') : tx('성분·정보 보기')}</button></div></article>`;
 }
 const tblBtn = () => `<button class="pill" data-act="table" data-id="${S.table ? 0 : 1}">${S.table ? tx('카드로 보기') : tx('표로 보기')}</button>`;
-const skinBase = () => tx(isExample() ? '예시 피부' : '내 피부');
+const skinBase = () => tx(REAL() ? '내 피부' : '예시 피부');
 /* 구매 링크가 없는 제품은 접어서 뒤에 둡니다 */
 const infoOnly = (L, body) => L.length ? `<details class="more"><summary>${tx('성분 정보만 보는 제품 {n}개', { n: L.length })}</summary><p class="hint">${tx('구매 링크가 없는 제품이에요. 사진은 예시 이미지예요.')}</p>${body}</details>` : '';
 const CAPS = [[30000, '3만 원'], [50000, '5만 원'], [0, '제한 없음']];
 function vRoutine() {
   const top = `<div class="stick"><h1 class="in">${tx('루틴')}</h1><div class="strip" data-keep="cat-cat" role="tablist" aria-label="${tx('카테고리')}">${catTabs(S.cat, 'cat', { id: 'mine', name: '내 루틴' })}</div></div>`;
-  if (S.cat !== 'mine') { const L = sortList(ranked(S.cat)), A = L.filter(BUY), B = L.filter(p => !BUY(p)), c = catById(S.cat); return top + `<div class="in">${exBadge()}<h2 class="sr">${tx(c.name)}</h2>${adHtml()}<div class="bar2"><span class="cnt"><b>${tx('{b} 기준 {n}개', { b: skinBase(), n: A.length })}</b><small>${tx('성분 기준 참고 등급')}</small></span>${tblBtn()}</div></div>${S.table ? tableHtml(A) : A.map(p => row(p)).join('')}<div class="in">${infoOnly(B, B.map(p => prow(p)).join(''))}</div>${footHtml()}`; }
+  if (S.cat !== 'mine') { const L = sortList(ranked(S.cat)), A = L.filter(BUY), B = L.filter(p => !BUY(p)), c = catById(S.cat); return top + `<div class="in"><h2 class="sr">${tx(c.name)}</h2>${adHtml()}<div class="bar2"><span class="cnt"><b>${tx('{b} 기준 {n}개', { b: skinBase(), n: A.length })}</b><small>${tx(REAL() ? '성분 기준 참고 등급' : '예시 피부 기준이에요. 체크하면 내 피부로 바뀌어요')}</small></span>${tblBtn()}</div></div>${S.table ? tableHtml(A) : A.map(p => row(p)).join('')}<div class="in">${infoOnly(B, B.map(p => prow(p)).join(''))}</div>${footHtml()}`; }
   const L = S.routine[S.slot].map(byId), T = routineTotals(), R = judge(S.routine[S.slot], S.slot);
-  return top + `<div class="in">${exBadge()}${seg([['am', tx('아침')], ['pm', tx('저녁')]], S.slot, k => `data-act="slot" data-id="${k}"`, tx('시간대'), 'big')}
+  return top + `<div class="in">${seg([['am', tx('아침')], ['pm', tx('저녁')]], S.slot, k => `data-act="slot" data-id="${k}"`, tx('시간대'), 'big')}
     <section class="card total"><p class="lab">${tx('새로 살 제품 {n}개 · 아침과 저녁 합계', { n: T.need.length })}</p><p class="big">${won(T.now)}</p><p class="tsub">${[T.owned ? tx('집에 있는 {n}개는 뺐어요', { n: T.owned }) : tx('집에 있는 제품은 ‘이미 있어요’를 눌러 빼세요'), T.over > 0 ? tx('예산보다 {w} 많아요', { w: won(T.over) }) : ''].filter(Boolean).join(' · ')}</p>
-      <p class="lab capl">${tx('예산')}</p>${seg(CAPS.map(([v, t]) => [v, tx(t)]), S.cap, v => `data-act="cap" data-id="${v}"`, tx('예산'), 'cap')}${S.skipped.length ? `<p class="tsub">${tx('예산에 맞춰 {c} 단계는 뺐어요. 꼭 다 살 필요는 없어요.', { c: S.skipped.map(c => tx(catById(c).name)).join(', ') })}</p>` : ''}<p class="hint">${T.need.some(p => !p.chk) ? unverified() : tx('2026.12.31 검색 기준가로 더한 값이에요. 실제 가격은 쿠팡에서 확인하세요.')}</p></section>${adHtml()}
-    <div class="bar2"><span class="cnt"><b>${tx('바르는 순서')}</b><small>${tx('성분 기준 참고 등급')}</small></span>${tblBtn()}</div></div>${S.table ? tableHtml(L) : L.map((p, i) => row(p, i + 1)).join('')}
+      <p class="lab capl">${tx('예산')}</p>${seg(CAPS.map(([v, t]) => [v, tx(t)]), S.cap, v => `data-act="cap" data-id="${v}"`, tx('예산'), 'cap')}${S.skipped.length ? `<p class="tsub">${tx('예산에 맞춰 {c} 단계는 뺐어요. 꼭 다 살 필요는 없어요.', { c: S.skipped.map(c => tx(catById(c).name)).join(', ') })}</p>` : ''}<p class="hint">${T.need.some(p => !p.chk) ? unverified() : T.need.every(BUY) ? tx('쿠팡 실측가로 더한 값이에요 (가격 기준 {d} · 변동 가능). 실제 가격은 쿠팡에서 확인하세요.', { d: PRICE_ASOF }) : PRICE_LINE()}</p></section>${adHtml()}
+    <div class="bar2"><span class="cnt"><b>${tx('바르는 순서')}</b><small>${tx(REAL() ? '성분 기준 참고 등급' : '예시 피부 기준이에요. 체크하면 내 피부로 바뀌어요')}</small></span>${tblBtn()}</div></div>${S.table ? tableHtml(L) : L.map((p, i) => row(p, i + 1)).join('')}
     ${T.swaps.length ? `<section class="in sect"><h2 class="sec">${tx('기준가가 더 낮은 제품')}</h2><div class="card rows">${T.swaps.map(s => `<div><span><b lang="ko">${brandOf(s.a.brand)} ${s.a.name}</b><small>${tx('{p} 대신', { p: shortName(s.p) })}, ${tx('기준가 {w} 낮음', { w: won(s.save) })}</small></span><button class="pill" data-act="swapto" data-id="${s.p.id}" data-to="${s.a.id}">${tx('바꾸기')}</button></div>`).join('')}</div></section>` : ''}
     <section class="in sect"><h2 class="sec">${tx('같이 쓸 때 참고 가이드')}</h2><div class="card al">${R.map(j => `<div>${noteHtml(j.k, j.t)}${j.fix ? `<button class="pill" data-act="fix" data-fix="${j.fix.act}" data-id="${j.fix.id || ''}" data-to="${j.fix.to || ''}">${j.fix.label}</button>` : ''}</div>`).join('') || `<div>${noteHtml('none', tx('시간을 나눠 쓰라고 안내하는 조합은 없어요.'))}</div>`}</div></section>
     <section class="in sect"><h2 class="sec">${tx('세럼 더하기')}</h2>${suggestions(S.slot).map(({ p, v, at }) => `<div class="card sgc">${prow(p)}${noteHtml(v.k, v.t)}<button class="btn sub" data-act="add" data-id="${p.id}" data-to="${at}">${tx('{s}에 넣기', { s: slotName(at) })}</button></div>`).join('')}</section>${footHtml()}`;
@@ -2911,11 +3074,12 @@ function rowsDict() {
   const comboHint = combo && !L.length && R.prods.length ? `<p class="hint">${tx('두 조건을 다 가진 성분은 없지만, 둘 다 챙기는 제품은 있어요.')}</p>` : '';
   const split = R.prods.length ? prodGroups(R.prods, concernOf(q)) : '';
   const prods = split ? `<section class="rel"><h2>${tx(!q && R.formHint ? '다른 제형의 제품' : '관련 제품')}</h2>${adHtml()}${split}</section>` : '';
-  const guides = R.guides.length ? `<section class="rel"><h2>${tx('관련 가이드 {n}개', { n: R.guides.length })}</h2><div class="hs" data-keep="rel-g">${R.guides.map(g => gcard(g)).join('')}</div></section>` : '';
+  const guides = R.guides.length ? `<section class="rel"><h2>${tx('관련 가이드 {n}개', { n: R.guides.length })}</h2><div class="hs" data-keep="rel-g">${R.guides.map(g => gcard(g)).join('')}</div>${hairAI(R.guides) ? `<p class="ex-note">${hairAI(R.guides)}</p>` : ''}</section>` : '';
   if (!any) return `<div class="in">${emptyHtml('dtag', q)}</div>`;
   const note = q && R.note ? `<p class="hint">${tx(R.note)}</p>` : '';
-  return `<div class="in">${hint}${combo}${comboHint}${fb}${note}${q ? concernCard(concernOf(q)) : ''}${L.length ? `<div class="bar2"><span class="cnt"><b>${tx('성분 {n}개', { n: L.length })}</b></span>${seg([['ko', tx(q ? '관련순' : '이름순')], ['fit', tx('내 피부')], ['count', tx('제품 많은 순')]], S.dict.sort, k => `data-act="dsort" data-id="${k}"`, tx('정렬'), 'sm')}</div>
-    <div class="card trows">${L.map(i => { const f = ingFit(i), on = S.dict.cmp.includes(i.id); return `<div class="trow"><button data-act="ing" data-id="${i.id}"><span><b>${ingName(i)}</b><small>${ingSub(i)}</small></span><span class="bds">${srcBds(i)}${bd(tx(i.role))}${f === 'no' ? '' : bd(f === 'half' ? tx('일부 맞음') : tx(STATE[f]), 's-' + f)}<small>${tx('제품 {n}', { n: repProducts(i).length })}</small></span></button><button class="pk" data-act="cmp" data-id="${i.id}" aria-pressed="${on}" aria-label="${esc(tx('{i} 비교에 담기', { i: ingName(i) }))}"><i>${icon(on ? 'check' : 'plus')}</i></button></div>`; }).join('')}</div>` : ''}${prods}${guides}</div>${basket}`;
+  const exHint = S.dict.role === '내 피부' && !REAL() ? `<p class="hint">${tx('체크 전이라 예시 피부({t}) 기준으로 골랐어요.', { t: typeNow() })}</p>` : '';
+  return `<div class="in">${exHint}${hint}${combo}${comboHint}${fb}${note}${q ? concernCard(concernOf(q)) : ''}${L.length ? `<div class="bar2"><span class="cnt"><b>${tx('성분 {n}개', { n: L.length })}</b></span>${seg([['ko', tx(q ? '관련순' : '이름순')], ['fit', tx('내 피부')], ['count', tx('제품 많은 순')]], S.dict.sort, k => `data-act="dsort" data-id="${k}"`, tx('정렬'), 'sm')}</div>
+    <div class="card trows">${L.map(i => { const f = ingFit(i), on = S.dict.cmp.includes(i.id); return `<div class="trow"><button data-act="ing" data-id="${i.id}"><span><b>${ingName(i)}</b><small>${ingSub(i)}</small><small class="ir">${roleLine(i)}</small></span><span class="bds">${f === 'no' || !REAL() ? '' : bd(f === 'half' ? tx('일부 맞음') : tx(STATE[f]), 's-' + f)}<small>${tx('제품 {n}', { n: repProducts(i).length })}</small></span></button><button class="pk" data-act="cmp" data-id="${i.id}" aria-pressed="${on}" aria-label="${esc(tx('{i} 비교에 담기', { i: ingName(i) }))}"><i>${icon(on ? 'check' : 'plus')}</i></button></div>`; }).join('')}</div>` : ''}${prods}${guides}</div>${basket}`;
 }
 UI.renderDict = () => { const e = $('#dict'); if (!e) return; swap(e, rowsDict() + footHtml()); const t = $('#dict-tags'); if (t) { const x = t.scrollLeft; t.innerHTML = quickTags('dtag', S.dict.q); t.scrollLeft = x; } const c = $('#page .find .x'); if (c) c.hidden = !S.dict.q; };
 function vDict() {
@@ -2926,7 +3090,7 @@ function openCompare() {
   const none = tx('없음'), names = a => a.map(b => ingName(ingById(b))).join(', ') || none;
   Sheet.open({
     label: () => tx('성분 비교'), cls: 'compare', html: () => { const L = S.dict.cmp.map(ingById), r = (h, f) => `<section class="card cmpx"><h3>${h}</h3><div style="--n:${L.length}">${L.map(i => `<p>${f(i)}</p>`).join('')}</div></section>`;
-      return `<div class="cmph" style="--n:${L.length}">${L.map(i => `<b>${ingName(i)}</b>`).join('')}</div>${r(tx('역할'), i => tx(i.role))}${r(tx('내 피부'), i => bd(tx(STATE[ingFit(i)]), 's-' + ingFit(i)))}${r(tx('적합 피부'), i => i.types.map(t => tx(t)).join(', '))}${r(tx('설명'), i => id1(i, 'd'))}${r(tx('시간을 나눠 쓸 성분'), i => names(i.bad))}${r(tx('함께 쓰면 좋은 성분'), i => names(i.good))}${r(tx('제품'), i => tx('{n}개', { n: repProducts(i).length }))}<p class="hint">${MED_NOTE()}</p>`; },
+      return `<div class="cmph" style="--n:${L.length}">${L.map(i => `<b>${ingName(i)}</b>`).join('')}</div>${r(tx('역할'), i => tx(i.role))}${REAL() ? r(tx('내 피부'), i => bd(tx(STATE[ingFit(i)]), 's-' + ingFit(i))) : ''}${r(tx('적합 피부'), i => i.types.map(t => tx(t)).join(', '))}${r(tx('설명'), i => id1(i, 'd'))}${r(tx('시간을 나눠 쓸 성분'), i => names(i.bad))}${r(tx('함께 쓰면 좋은 성분'), i => names(i.good))}${r(tx('제품'), i => tx('{n}개', { n: repProducts(i).length }))}<p class="hint">${MED_NOTE()}</p>`; },
     foot: () => `<div class="k-cta"><button class="k-btn sub" data-act="c-clear">${tx('비교 비우기')}</button><button class="k-btn main" data-act="close-all">${tx('확인')}</button></div>`
   });
 }
@@ -2940,10 +3104,10 @@ const DRAPES = ['#E2D2BF', '#C9CDD6', '#D9B7AE', '#C5D1C3'];
 const drapeBtn = (h, in12, i = 0) => `<button type="button" data-act="c-drape" data-id="${h}" class="${C.drape === h ? 'on' : ''}" style="background:${h};--i:${i}" aria-label="${tx('천 색 {h} 대 보기', { h })}" aria-pressed="${C.drape === h}"></button>`;
 function vColor() {
   const t = toneResult(), I = t.info, e = shadeEst(), pos = clamp((S.stat.temp - 0.105) / 0.15, 0.04, 0.96) * 100;      /* 눈금 3등분이 쿨·뉴트럴·웜 기준값(0.155, 0.205)과 같습니다 */
-  const shadeRowHtml = p => { const s = e && recShade(p); return `<button data-act="product" data-id="${p.id}">${pimg(p)}<span><small>${brandOf(p.brand)}</small><b lang="ko">${baseName(p)}</b><small>${fitWhy(p)}</small></span>${s ? `<span class="code"><i style="background:${s.swatch}"></i>${tx(s.code)}</span>` : fitBd(p)}</button>`; };
+  const shadeRowHtml = p => { const s = e && recShade(p); return `<button data-act="product" data-id="${p.id}">${pimg(p)}<span><small>${brandOf(p.brand)}</small><b lang="ko">${baseName(p)}</b><small>${whyLine(p)}</small></span>${s ? `<span class="code"><i style="background:${s.swatch}"></i>${tx(s.code)}</span>` : fitBd(p)}</button>`; };
   const list = `<div class="card sh">${ranked('cushion', BUY).map(shadeRowHtml).join('')}</div>${infoOnly(['cushion', 'bb'].flatMap(c => ranked(c, p => !BUY(p))), `<div class="card sh">${['cushion', 'bb'].flatMap(c => ranked(c, p => !BUY(p))).map(shadeRowHtml).join('')}</div>`)}`;
   const fc = S.source ? `<div class="cface photo"><canvas id="drape" width="720" height="920" role="img" aria-label="${tx('색 천을 댄 내 사진')}"></canvas></div>` : muse('a', C.drape || '#C9CDD6', tx('색 천을 댄 예시 모델(AI 가상 인물)'));
-  if (!S.unlocked) return `<div class="in"><h1>${e ? (e.tone ? tx('{u}톤', { u: tx(UNDER[t.under]) }) + ' · ' : '') + rangeText(e) : tx('호수와 바탕 톤')}</h1>${exBadge()}<p class="subt">${e ? tx('{b} 기준 추정이에요.', { b: Kit.basis() }) + ' ' + confText(e) : tx('사진으로 체크하면 바탕 톤과 호수 범위를 추정해 드려요.')}</p>${Kit.light()}<section class="card cwrap">${fc}<div class="cf-try" role="group" aria-label="${tx('드레이핑 천 색 대 보기')}">${DRAPES.map(h => drapeBtn(h)).join('')}<span>${tx('천 색 대 보기')}</span></div>${S.known ? `<div class="ax"><div class="ln"><i style="left:${pos}%;--me:${S.skinHex}"></i></div><p>${[['C', '쿨톤'], ['N', '뉴트럴톤'], ['W', '웜톤']].map(([k, n]) => `<span class="${t.under === k ? 'hot' : ''}">${tx(n)}</span>`).join('')}</p></div>` : ''}</section></div>
+  if (!S.unlocked) return `<div class="in"><h1>${e ? (e.tone ? tx('{u}톤', { u: tx(UNDER[t.under]) }) + ' · ' : '') + rangeText(e) : tx('호수와 바탕 톤')}</h1><p class="subt">${e ? tx('{b} 기준 추정이에요.', { b: Kit.basis() }) + ' ' + confText(e) : tx('사진으로 체크하면 바탕 톤과 호수 범위를 추정해 드려요.')}</p>${Kit.light()}<section class="card cwrap">${fc}<div class="cf-try" role="group" aria-label="${tx('드레이핑 천 색 대 보기')}">${DRAPES.map(h => drapeBtn(h)).join('')}<span>${tx('천 색 대 보기')}</span></div>${S.known ? `<div class="ax"><div class="ln"><i style="left:${pos}%;--me:${S.skinHex}"></i></div><p>${[['C', '쿨톤'], ['N', '뉴트럴톤'], ['W', '웜톤']].map(([k, n]) => `<span class="${t.under === k ? 'hot' : ''}">${tx(n)}</span>`).join('')}</p></div>` : ''}</section></div>
     <section class="in sect"><h2 class="sec">${tx('예상 호수')}</h2><div class="card r131-lock">${Kit.shadeCard()}</div></section>
     <section class="in sect"><h2 class="sec">${tx('이 호수대가 있는 쿠션')}</h2>${adHtml()}${list}<p class="hint">${tx('추정 범위예요. 매장에서 턱선에 발라 보고 고르면 가장 좋아요.')}</p></section>
     <section class="in sect"><h2 class="sec">${tx('어울리는 색 미리보기')}</h2><div class="card wear">${S.known ? [['립', I.lip], ['치크', I.cheek], ['상의', I.top]].map(([n, v]) => `<button data-act="c-drape" data-id="${v[1]}" class="${C.drape === v[1] ? 'on' : ''}"><i style="background:${v[1]}"></i><b>${tx(v[0])}</b><small>${tx(n)}</small></button>`).join('') : `<p class="subt">${tx('바탕 톤을 알아야 보여 드릴 수 있어요. 사진으로 먼저 체크해 주세요.')}</p>`}</div><p class="hint">${tx('유료 전체 결과는 결제 연결 후 열 예정이에요 — 지금은 무료 미리보기')}</p></section>${S.known && !isExample() ? '' : `<div class="in"><button class="btn act wide" data-act="live">${tx('내 얼굴로 체크하기')}</button></div>`}${footHtml()}`;
@@ -2952,14 +3116,15 @@ function vColor() {
     <section class="in sect"><h2 class="sec">${tx('립·치크·상의 추천 색')}</h2><div class="card wear">${[['립', I.lip], ['치크', I.cheek], ['상의', I.top]].map(([n, v]) => `<button data-act="c-drape" data-id="${v[1]}"><i style="background:${v[1]}"></i><b>${tx(v[0])}</b><small>${tx(n)}</small></button>`).join('')}</div></section>
     <section class="in sect"><h2 class="sec">${tx('안 어울리는 색')}</h2><div class="card no4">${I.avoid.map(h => `<span style="background:${h}"></span>`).join('')}</div></section>${footHtml()}`;
 }
-/* 상세 첫 화면: 사진, 이름, 가격 한 줄, 등급과 이유, 핵심 성분 */
+/* 상세 첫 화면: 사진 → 브랜드 → 이름 → 가격 블록 → (체크 뒤에만) 등급과 이유 → 핵심 성분 */
 const ring = (v, c = '') => `<span class="rg ${c}" style="--v:${v}"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="30"/><circle class="rg-v" cx="36" cy="36" r="30" pathLength="100"/></svg></span>`;
-UI.hero = p => `<div class="hero">${pimg(p)}<div class="herob card"><p class="by">${brandOf(p.brand)}</p><h3 lang="ko">${p.name}</h3><p class="price">${priceHtml(p)}${priceBd(p)}<small>${[p.vol, priceNote(p)].join(' · ')}</small></p>
-    <div class="fitbox"><p><span>${tx(isExample() ? '예시 피부와의 등급' : '내 피부와의 등급')}</span>${fitBd(p)}</p><p class="whyl">${fitWhy(p)}</p></div>
+UI.hero = p => `<div class="hero">${pimg(p)}<div class="herob card"><p class="by">${brandOf(p.brand)}</p><h3 lang="ko">${p.name}</h3><div class="hprice">${priceBlock(p)}<p class="pnote">${BUY(p) ? '' : tx('제휴 링크 준비 중') + ' · '}${priceNote(p)}</p></div>
+    ${REAL() ? `<div class="fitbox"><p><span>${tx('내 피부와의 등급')}</span>${fitBd(p)}</p><p class="whyl">${fitWhy(p)}</p></div>` : `<p class="nofit">${tx('내 피부 등급은 체크 후에 나와요')}</p>`}
     <p class="desc">${pd(p, 'd')}</p>${chipHtml(p)}</div></div>`;
 
 /* 그리기 */
 UI.render = moved => {
+  syncCheck();
   const key = S.view + S.phase + S.cat; app.dataset.view = S.view; app.dataset.phase = S.phase;
   if (S.view === 'color' && !C.drape) C.drape = S.unlocked ? toneResult().palette[0] : '#C9CDD6';
   const y = page.scrollTop, scanning = S.view === 'home' && S.phase === 'scanning';
@@ -3146,8 +3311,9 @@ const PARTS = [
 const partOf = id => PARTS.find(p => p.id === id);
 const NEEDS = [['all', '전체', '전체'], ['모공', '모공', '모공'], ['블랙헤드', '블랙헤드', '블랙헤드'], ['여드름', '여드름', '여드름·트러블'], ['홍조', '홍조/진정', '홍조·진정'], ['속건조', '속건조', '속건조·보습'], ['미백', '미백', '미백·톤'], ['장벽', '장벽', '장벽·저자극']];
 const MEN = { skin: ['m3', 'u3', 's1', 'u2'], tone: ['b3', 'b1', 'p4', 'b2'] };
-const EX0 = { part: 'all', need: 'all', q: '', hall: '', more: false, face: '', tone: '', men: '', mood: '', kind: '' };
-const EX = { home: { ...EX0 }, pc: { ...EX0 } };
+/* needs: 고른 고민 이름들(빈 배열 = 전체, 둘 이상이면 모두 해당하는 제품만) · sort: 정렬('' = 기본순) · fitOnly: 잘 맞음만(체크를 마쳤을 때만) · men: 헤어 성별 '' | 'f' | 'm' */
+const ex0 = () => ({ part: 'all', needs: [], sort: '', fitOnly: false, q: '', hall: '', more: false, face: '', tone: '', men: '', mood: '', kind: '' });
+const EX0 = ex0(), EX = { home: ex0(), pc: ex0() };
 
 /* 고민 설명: 제품보다 먼저 어떤 성분이 무슨 일을 하는지 알려 줍니다 */
 const CARE = {
@@ -3166,16 +3332,39 @@ function concernCard(c) {
 }
 /* 제품 묶음: 세안·토너·세럼 → 크림·선크림 → 커버용 메이크업. 구매 링크가 없는 제품은 맨 아래에 접어 둡니다 */
 const MAKE = ['bb', 'cushion', 'toneup'];
-function prodGroups(ps, c, i0 = 0) {
-  const A = ps.filter(BUY), B = ps.filter(p => !BUY(p)), grid = (L, h) => L.length ? `${h ? `<h3 class="ghead">${tx(h)}</h3>` : ''}${L.map((p, i) => pcard(p, i0 + i)).join('')}` : '', only = !A.length;
-  const body = careOf(c) ? grid(A.filter(p => ['cleanser', 'toner', 'serum'].includes(p.cat)), '스킨케어 먼저: 세안·토너·세럼') + grid(A.filter(p => ['cream', 'sun'].includes(p.cat)), '크림·선크림') : grid(A, ''), mk = careOf(c) ? A.filter(p => MAKE.includes(p.cat)) : [];
-  return `${body ? `<div class="grid">${body}</div>` : ''}${infoOnly(B, `<div class="grid">${B.map(pcard).join('')}</div>`).replace('<details class="more">', `<details class="more" ${only ? 'open' : ''}>`)}${mk.length ? `<details class="more mkup" ${body ? '' : 'open'}><summary>${tx('커버용 메이크업 (가리는 용도예요)')} · ${mk.length}</summary><div class="grid">${mk.map(pcard).join('')}</div></details>` : ''}`;
+function prodGroups(ps, c, o = {}) {
+  const cs = o.cs || (c ? [c] : []), cards = L => L.map((p, i) => pcard(p, i, cs)).join('');
+  const A = ps.filter(BUY), B = ps.filter(p => !BUY(p)), grid = (L, h) => L.length ? `${h ? `<h3 class="ghead">${tx(h)}</h3>` : ''}${cards(L)}` : '', only = !A.length;
+  /* 정렬을 고르면 스킨케어를 한 줄로 이어 정렬하고, 가리는 용도의 메이크업만 따로 접어 둡니다 */
+  const mk = careOf(c) ? A.filter(p => MAKE.includes(p.cat)) : [], body = !careOf(c) ? grid(A, '') : o.flat ? grid(A.filter(p => !MAKE.includes(p.cat)), '') : grid(A.filter(p => ['cleanser', 'toner', 'serum'].includes(p.cat)), '스킨케어 먼저: 세안·토너·세럼') + grid(A.filter(p => ['cream', 'sun'].includes(p.cat)), '크림·선크림');
+  return `${body ? `<div class="grid">${body}</div>` : ''}${infoOnly(B, `<div class="grid">${cards(B)}</div>`).replace('<details class="more">', `<details class="more" ${only ? 'open' : ''}>`)}${mk.length ? `<details class="more mkup" ${body ? '' : 'open'}><summary>${tx('커버용 메이크업 (가리는 용도예요)')} · ${mk.length}</summary><div class="grid">${cards(mk)}</div></details>` : ''}`;
+}
+/* 정렬: 이름마다 무엇으로 줄을 세웠는지 드러납니다. [열쇠, 이름, 목록 위에 적는 기준 한 줄] */
+const EX_SORTS = [
+  ['', '기본순', () => REAL() ? '기준: 구매 링크가 있는 제품 먼저, 그다음 내 피부 참고 등급' : '기준: 구매 링크가 있는 제품 먼저, 그다음 예시 피부 참고 등급'],
+  ['off', '할인율 높은 순', () => '기준: 할인율(정가 대비 쿠팡 실측가) · {d}'],
+  ['price', '쿠팡 실측가 낮은 순', () => '기준: 쿠팡 실측가가 낮은 제품부터 · {d}'],
+  ['unit', '용량당 가격 낮은 순', () => '기준: 100ml당 가격, g 단위 제품은 그 뒤에 10g당 가격 · {d}'],
+  ['ings', '핵심 성분 수 적은 순', () => '기준: 이 화면에 적은 핵심 성분 수 (전성분 수가 아니에요)'],
+  ['fit', '잘 맞음 먼저', () => '기준: 내 피부 참고 등급 (잘 맞음 → 보통 → 주의)'],
+  ['fav', '♡ 저장한 것 먼저', () => '기준: 내가 ♡ 저장한 제품 먼저, 나머지는 기본순']
+];
+const sortOf = e => e.sort === 'fit' && !REAL() ? '' : e.sort, sortName = id => tx(EX_SORTS.find(x => x[0] === id)[1]);
+function sortProds(L, id) {
+  const buy = (a, b) => BUY(b) - BUY(a), unit = p => p.ml ? p.price / p.ml : Infinity, ug = p => unitOf(p) === 'g' ? 1 : 0, G = { good: 0, mid: 1, warn: 2 };
+  const f = { off: (a, b) => offOf(b) - offOf(a), price: (a, b) => buy(a, b) || a.price - b.price, unit: (a, b) => ug(a) - ug(b) || unit(a) - unit(b), ings: (a, b) => a.ing.length - b.ing.length, fit: (a, b) => (G[fitGrade(a)] ?? 1) - (G[fitGrade(b)] ?? 1), fav: (a, b) => FAV.includes(b.id) - FAV.includes(a.id) }[id];
+  return f ? [...L].sort(f) : L;
+}
+/* 고민이 둘 이상이면 모두 해당하는 제품만 남깁니다. 순서는 고민별 순위를 더한 값이고 구매 링크가 있는 제품이 먼저입니다 */
+function prodsAll(cs) {
+  const T = cs.map(c => prodsOf(c).map(p => p.id)), at = p => T.reduce((s, t) => s + t.indexOf(p.id), 0);
+  return T[0].filter(id => T.every(t => t.includes(id))).map(byId).sort((a, b) => BUY(b) - BUY(a) || at(a) - at(b));
 }
 function exData(k) {
-  const e = EX[k], P = partOf(e.part), q = e.q.trim();
-  if (q) { const r = search(q); return { q, prods: r ? r.prods : [], guides: r ? r.guides : [], note: r && r.note, c: r && r.c }; }
-  const c = e.need === 'all' ? null : concern(e.need), base = c ? prodsOf(c) : ranked('all');
-  return { prods: P.cats ? base.filter(p => P.cats.includes(p.cat)) : base, guides: [], all: base.length, c };
+  const e = EX[k], P = partOf(e.part), q = e.q.trim(), done = d => { const fit = e.fitOnly && REAL() ? d.prods.filter(p => fitGrade(p) === 'good') : d.prods; return { ...d, cut: d.prods.length - fit.length, prods: sortProds(fit, sortOf(e)) }; };
+  if (q) { const r = search(q); return done({ q, cs: r && r.c ? [r.c] : [], combo: r && r.combo, prods: r ? r.prods : [], guides: r ? r.guides : [], note: r && r.note, c: r && r.c }); }
+  const cs = e.needs.map(concern), base = !cs.length ? ranked('all') : cs.length === 1 ? prodsOf(cs[0]) : prodsAll(cs);
+  return done({ prods: P.cats ? base.filter(p => P.cats.includes(p.cat)) : base, guides: [], all: base.length, c: cs[0] || null, cs });
 }
 /* 헤어·향수·바디·남자전용관: 기본 화면에서는 접어 두고 "더 보기"를 누르면 열립니다 */
 function hallData(e) {
@@ -3191,53 +3380,96 @@ const exChip = (k, v, now, label) => `<button type="button" class="${now ? 'on' 
 const exRow = (label, k, opts, now) => `<div class="row"><span class="lb">${label}</span><div class="strip" data-keep="ex-${k}" role="group" aria-label="${label}">${[['', '전체'], ...opts.map(o => [o, o])].map(([v, t]) => exChip(k, v, now === v, tx(t))).join('')}</div></div>`;
 function hallFilters(e) {
   const kinds = L => `<div class="strip" data-keep="ex-kind" role="group" aria-label="${tx('종류')}">${['', ...L].map(v => exChip('kind', v, e.kind === v, tx(v || '전체'))).join('')}</div>`;
-  if (e.hall === 'hair') return `<div class="ex-f">${exRow(tx('얼굴형'), 'face', FACES, e.face).replace(/(<div class="strip"[^>]*>)/, `$1${exChip('men', e.men ? '' : '1', !!e.men, tx('남자 헤어'))}`)}${exRow(tx('염색 톤'), 'tone', TONES, e.tone)}</div>`;
+  if (e.hall === 'hair') return `<div class="ex-f"><div class="row"><span class="lb">${tx('성별')}</span><div class="strip" data-keep="ex-men" role="group" aria-label="${tx('성별')}">${[['', '전체'], ['f', '여성|hair'], ['m', '남성|hair']].map(([v, t]) => exChip('men', v, e.men === v, tx(t))).join('')}</div></div>${exRow(tx('얼굴형'), 'face', FACES, e.face)}${exRow(tx('염색 톤'), 'tone', TONES, e.tone)}</div>`;
   if (e.hall === 'scent') return `<div class="ex-f">${exRow(tx('무드'), 'mood', MOODS, e.mood)}${exRow(tx('톤'), 'tone', TONES, e.tone)}</div>`;
   return kinds(e.hall === 'body' ? BODY_KINDS : ['올인원', '수분·선크림', '비비·톤업', '남자 헤어', '남자 향수', '쉐이빙·그루밍']);
 }
-function hallsHtml(e) {
-  const H = e.hall, D = H && hallData(e), list = (ps, gs) => ps.map(pcard).join('') + gs.map((g, i) => gcard(g, i, e)).join('');
+function hallsHtml(e, ad = false) {
+  const H = e.hall, D = H && hallData(e), list = (ps, gs) => ps.map((p, i) => pcard(p, i)).join('') + gs.map((g, i) => gcard(g, i, e)).join('');
   const note = { hair: '얼굴형과 톤 매칭은 참고용 제안이에요. 모질에 따라 결과가 달라질 수 있어요.', scent: '톤과 무드 매칭은 참고용 제안이에요. 가격대는 2026년 온라인 판매가를 본 참고 범위예요.', body: '구매 링크 없이 고르는 법만 안내하는 가이드예요.', men: '제품 카드는 28개 목록에서 골랐고, 가이드에는 구매 링크가 없어요.' }[H];
-  return `<details class="more halls-more" data-more ${H || e.more ? 'open' : ''}><summary>${tx('더 보기: 헤어·향수·바디·남자전용관')}</summary><div class="halls" role="group" aria-label="${tx('전용관')}">${PARTS.filter(p => p.hall).map(p => `<button type="button" class="hall ${H === p.id ? 'on' : ''}" aria-pressed="${H === p.id}" data-act="ex-hall" data-id="${p.id}"><i>${icon(p.id)}</i><span><b>${soft(tx(p.name))}</b><small>${soft(tx(p.sub))}</small></span></button>`).join('')}</div>${H ? `<h3 class="sec">${tx(partOf(H).name)}</h3>${hallFilters(e)}${H === 'hair' ? comboHtml(e) : ''}${D.groups ? `<div class="grid">${D.groups.map(g => `<h3 class="ghead">${tx(g[0])}</h3>${list(g[1], g[2])}`).join('')}</div>` : D.guides.length ? `<div class="grid">${list(D.prods, D.guides)}</div>` : `<p class="hint">${tx('이 조건에 맞는 가이드가 없어요. 조건을 하나 풀어 보세요.')}</p>`}<p class="ex-note">${tx(note)}</p>` : ''}</details>`;
+  return `<details class="more halls-more" data-more ${H || e.more ? 'open' : ''}><summary>${tx('더 보기: 헤어·향수·바디·남자전용관')}</summary><div class="halls" role="group" aria-label="${tx('전용관')}">${PARTS.filter(p => p.hall).map(p => `<button type="button" class="hall ${H === p.id ? 'on' : ''}" aria-pressed="${H === p.id}" data-act="ex-hall" data-id="${p.id}"><i>${icon(p.id)}</i><span><b>${soft(tx(p.name))}</b><small>${soft(tx(p.sub))}</small></span></button>`).join('')}</div>${H ? `<h3 class="sec">${tx(partOf(H).name)}</h3>${hallFilters(e)}${H === 'hair' ? comboHtml(e) : ''}${ad && H === 'men' ? adHtml() : ''}${D.groups ? `<div class="grid">${D.groups.map(g => `<h3 class="ghead">${tx(g[0])}</h3>${list(g[1], g[2])}`).join('')}</div>` : D.guides.length ? `<div class="grid">${list(D.prods, D.guides)}</div>` : `<p class="hint">${tx('이 조건에 맞는 가이드가 없어요. 조건을 하나 풀어 보세요.')}</p>`}<p class="ex-note">${[hairAI(D.guides), tx(note)].filter(Boolean).join(' ')}</p>` : ''}</details>`;
 }
 function exFilters(e, pc) {
-  return `<div class="strip ex-need" data-keep="ex-need" role="group" aria-label="${tx('피부 고민')}">${NEEDS.map(n => `<button type="button" class="${!e.q.trim() && e.need === n[0] ? 'on' : ''}" aria-pressed="${!e.q.trim() && e.need === n[0]}" data-act="ex-need" data-id="${n[0]}">${tx(n[pc ? 1 : 2])}</button>`).join('')}</div>`;
+  const q = e.q.trim(), on = id => !q && (id === 'all' ? !e.needs.length : e.needs.includes(id));
+  return `<div class="strip ex-need" data-keep="ex-need" role="group" aria-label="${tx('피부 고민 (여러 개 고를 수 있어요)')}">${NEEDS.map(n => `<button type="button" class="${on(n[0]) ? 'on' : ''}" aria-pressed="${on(n[0])}" data-act="ex-need" data-id="${n[0]}">${tx(n[pc ? 1 : 2])}</button>`).join('')}</div>`;
 }
-const exDirty = e => Object.keys(EX0).some(k => e[k] !== EX0[k]);
+const exDirty = e => Object.keys(EX0).some(k => k !== 'more' && String(e[k]) !== String(EX0[k]));
+/* 고른 조건으로 실제 계산한 결과 요약. 결과가 없으면 만들지 않습니다 */
+function exBanner(e, D, np) {
+  if (!D.prods.length) return '';
+  const q = e.q.trim(), P = partOf(e.part), part = !q && e.part !== 'all', conds = q ? [D.combo || (D.c ? tx(D.c.k) : esc(q))] : e.needs.map(n => tx(n)), ni = D.prods.length - np;
+  const box = (t, b, s) => `<section class="xsec"><small>${tx(t)}</small><p><b>${b}</b></p>${s ? `<p class="xs">${s}</p>` : ''}</section>`;
+  if (!conds.length && !part) { const B = D.prods.filter(BUY); return box('지금 목록', tx('쿠팡 실측 {n}개 · 할인 중 {m}개 · {d} 기준', { n: B.length, m: B.filter(p => offOf(p)).length, d: PRICE_ASOF }), ''); }
+  const has = i => D.prods.filter(p => p.ing.includes(i.id)).length, L = D.cs.map(ingsOf), names = A => A.slice(0, 3).map(ingName).join(', ');
+  const both = L.length > 1 ? L[0].filter(i => L.every(x => x.includes(i)) && has(i)) : [], any = [...new Set(L.flat())].filter(has).sort((a, b) => has(b) - has(a));
+  return box(D.combo || conds.length + part > 1 ? '오늘의 교집합' : '지금 고른 조건', [conds.join(' × '), np ? tx('{p} {n}개', { p: tx(part ? P.name : '제품'), n: np }) : '', ni ? tx('정보만 {n}개', { n: ni }) : ''].filter(Boolean).join(' · '),
+    both.length ? tx('같이 쓰는 성분 {i}', { i: names(both) }) : any.length ? tx('이 제품들에 든 성분 {i}', { i: names(any) }) : '');
+}
+const exRail = (key, title, sub, L, cs) => L.length ? `<section class="xrail"><h3>${tx(title)}</h3><p>${sub}</p><div class="rail" data-keep="${key}" role="group" aria-label="${tx(title)}">${L.map((p, i) => pcard(p, i, cs)).join('')}</div></section>` : '';
+/* 순서: 파트 → 고민 → 정렬 바 → 개수와 기준 → 광고 고지 → 교집합 → 가로 목록 → 전체 제품 → 안내·전용관 */
 function exHtml(k) {
-  const e = EX[k], pc = k === 'pc', q = e.q.trim(), P = partOf(e.part), D = exData(k), np = D.prods.filter(BUY).length, ng = D.guides.length, any = D.prods.length + ng;
+  const e = EX[k], pc = k === 'pc', q = e.q.trim(), P = partOf(e.part), D = exData(k), np = D.prods.filter(BUY).length, ng = D.guides.length, any = D.prods.length + ng, srt = sortOf(e), only = e.fitOnly && REAL();
   const chips = `<div class="strip ex-part" data-keep="ex-part" role="tablist" aria-label="${tx('제품 파트')}">${PARTS.filter(p => !p.hall).map(p => `<button type="button" role="tab" aria-selected="${!q && e.part === p.id}" class="${!q && e.part === p.id ? 'on' : ''}" data-act="ex-part" data-id="${p.id}">${tx(pc && p.id === 'base' ? '비비/쿠션' : p.name)}</button>`).join('')}</div>`;
-  const count = [np || !ng ? tx('<b>제품 {n}개</b>', { n: np }) : '', ng ? tx('<b>가이드 {n}개</b>', { n: ng }) : ''].filter(Boolean).join(' · ');
-  const bar = `<div class="ex-bar"><p role="status">${count}</p>${exDirty({ ...e, more: false }) ? `<button type="button" class="pill" data-act="ex-reset">${tx('초기화')}</button>` : ''}</div>`;
+  const count = [np || !ng ? tx('<b>제품 {n}개</b>', { n: np }) : '', !np && D.prods.length ? tx('정보만 {n}개', { n: D.prods.length }) : '', ng ? tx('<b>가이드 {n}개</b>', { n: ng }) : ''].filter(Boolean).join(' · ');
+  const bar = `<div class="ex-sort" role="group" aria-label="${tx('정렬')}"><button type="button" class="sortb" data-act="ex-sort" data-id="${k}" aria-haspopup="dialog" aria-label="${esc(tx('정렬 바꾸기, 지금 {s}', { s: sortName(srt) }))}">${sortName(srt)}${icon('down')}</button>${REAL() ? chip(tx('잘 맞음만'), e.fitOnly, 'data-act="ex-fit"') : ''}${exDirty(e) ? `<button type="button" class="pill" data-act="ex-reset">${tx('초기화')}</button>` : ''}</div>`;
+  const cnt = `<div class="ex-cnt"><p role="status">${count}</p>${D.prods.length ? `<small>${tx(EX_SORTS.find(x => x[0] === srt)[2](), { d: PRICE_ASOF })}</small>` : ''}</div>`;
   let body;
-  if (!any) body = !q && D.all ? `<div class="card empty"><p><b>${tx('{p}에는 이 고민에 맞는 제품이 없어요', { p: tx(P.name) })}</b>${tx('다른 파트에는 {n}개 있어요.', { n: D.all })}</p><button type="button" class="btn sub wide" data-act="ex-part" data-id="all">${tx('전체 파트에서 보기')}</button></div>` : emptyHtml('ex-tag', q);
-  else body = `${D.note ? `<p class="hint">${tx(D.note)}</p>` : ''}${concernCard(D.c)}${D.prods.length ? adHtml() + prodGroups(D.prods, D.c) + `<p class="hint pricehint">${PRICE_LINE()}</p>` : ''}${ng ? `<div class="grid"><h3 class="ghead">${tx('관련 가이드 {n}개', { n: ng })}</h3>${D.guides.map((g, i) => gcard(g, i)).join('')}</div>` : ''}`;
-  return `${pc ? '' : `<h2 class="sec">${tx('제품 둘러보기')}</h2>`}${chips}${exFilters(e, pc)}${bar}${body}${q ? '' : hallsHtml(e)}`;
+  if (!any && only && D.cut) body = `<div class="card empty"><p><b>${tx('이 조건에는 잘 맞음 등급인 제품이 없어요')}</b>${tx('등급을 가리지 않으면 {n}개 있어요.', { n: D.cut })}</p><button type="button" class="btn sub wide" data-act="ex-fit">${tx('모든 등급 보기')}</button></div>`;
+  else if (!any && !q && D.cs.length > 1 && !D.all) body = `<div class="card dzero"><p class="zt">${tx('{x} 같이 잡는 성분·제품 {n}건', { x: e.needs.map(n => tx(n)).join(' × '), n: 0 })}</p><p class="zm">${tx(D.cs.length > 2 ? '모두 되는 항목은 지금 목록에 없어요' : '둘 다 되는 항목은 지금 목록에 없어요')}</p><p class="hint">${tx('고른 고민을 한 번에 챙기는 제품이 없어서, 고민마다 따로 나눴어요.')}</p></div><section class="rel dPairs"><h2>${tx('따로 챙기기 좋은 짝')}</h2>${adHtml()}${D.cs.map((c, i) => pairCard(String(i + 1), tx('{k}에 좋은 성분·제품', { k: tx(c.k) }), ingsOf(c).slice(0, 5), prodsOf(c).slice(0, 3))).join('')}</section>`;
+  else if (!any) body = !q && D.all ? `<div class="card empty"><p><b>${tx('{p}에는 이 고민에 맞는 제품이 없어요', { p: tx(P.name) })}</b>${tx('다른 파트에는 {n}개 있어요.', { n: D.all })}</p><button type="button" class="btn sub wide" data-act="ex-part" data-id="all">${tx('전체 파트에서 보기')}</button></div>` : emptyHtml('ex-tag', q);
+  else {
+    /* 가로 목록은 기본순일 때만: 정렬을 고른 사람에게는 정렬한 목록이 바로 보이게 합니다 */
+    const rails = q || srt ? '' : exRail('rail-off', '실측가 내려간 순', tx('정가 대비 할인율이 큰 제품부터예요 · {d} 실측', { d: PRICE_ASOF }), D.prods.filter(p => offOf(p)).sort((a, b) => offOf(b) - offOf(a) || a.price - b.price).slice(0, 8), D.cs)
+      + (REAL() && !e.fitOnly ? exRail('rail-fit', '내 피부에 잘 맞음', tx('{b} 기준 추정이고 성분으로 본 참고 등급이에요', { b: tx(S.basis === '고민 선택' ? '고른 고민' : S.basis) }), D.prods.filter(p => BUY(p) && fitGrade(p) === 'good').slice(0, 5), D.cs) : '');
+    body = `${np ? adHtml() : ''}${D.note ? `<p class="hint">${tx(D.note)}</p>` : ''}${exBanner(e, D, np)}${D.cs.length === 1 ? concernCard(D.c) : ''}${rails}${np && !q ? `<h3 class="xall">${tx('전체 제품 ({n})', { n: np })}</h3>` : ''}${D.prods.length ? prodGroups(D.prods, D.c, { cs: D.cs, flat: !!srt }) + `<p class="hint pricehint">${PRICE_LINE()}</p>` : ''}${ng ? `<div class="grid"><h3 class="ghead">${tx('관련 가이드 {n}개', { n: ng })}</h3>${D.guides.map((g, i) => gcard(g, i)).join('')}</div>${hairAI(D.guides) ? `<p class="ex-note">${hairAI(D.guides)}</p>` : ''}` : ''}`;
+  }
+  return `${pc ? '' : `<h2 class="sec">${tx('제품 둘러보기')}</h2>`}<div class="ex-stick">${chips}${exFilters(e, pc)}${bar}</div>${cnt}${body}${q ? '' : hallsHtml(e, !np)}`;
+}
+/* 정렬 시트: 모바일은 바텀시트, PC 목록에서는 가운데 모달 */
+function openSort(k) {
+  Sheet.open({ label: () => tx('정렬'), size: 'auto', cls: 'sortset', html: () => `<div class="card sortl" role="group" aria-label="${tx('정렬')}">${EX_SORTS.filter(x => x[0] !== 'fit' || REAL()).map(x => { const on = sortOf(EX[k]) === x[0]; return `<button type="button" data-act="ex-sortpick" data-k="${k}" data-id="${x[0]}" aria-pressed="${on}"><i aria-hidden="true"></i><span>${tx(x[1])}${x[0] ? '' : `<small>${tx('구매 링크 있는 제품 먼저')}</small>`}</span></button>`; }).join('')}</div><p class="hint">${PRICE_LINE()}</p>` });
 }
 /* 카드. 깨진 사진 자리는 용기 그림으로 바뀝니다 */
-const pcard = (p, i = 0) => BUY(p) ? pcardBuy(p, i) : pcardInfo(p, i);
-const pcardInfo = (p, i) => `<button type="button" class="pcard info" style="--i:${i}" data-act="product" data-id="${p.id}">${pimg(p)}<span class="pc-t"><small>${brandOf(p.brand)}</small><b lang="ko">${baseName(p)}</b><span class="pc-p">${priceHtml(p)}<span class="pv">${p.vol}</span></span><span class="bds">${priceBd(p)}</span><span class="bds">${bd(tx('성분·정보 보기'))}</span></span></button>`;
-const pcardBuy = (p, i) => `<button type="button" class="pcard" style="--i:${i}" data-act="product" data-id="${p.id}">${pimg(p)}<span class="pc-t"><small>${brandOf(p.brand)}</small><b lang="ko">${baseName(p)}</b><span class="pc-p">${priceHtml(p)}<span class="pv">${p.vol}</span></span><span class="bds">${fitBd(p)}${priceBd(p)}</span></span></button>`;
+/* 카드 본체(사진+이름)와 ♡·성분·쿠팡 단추는 서로 겹치지 않는 형제입니다. 단추 안에 단추를 넣지 않습니다 */
+const favBtn = p => `<button type="button" class="favb" data-act="fav" data-id="${p.id}" aria-pressed="${FAV.includes(p.id)}" aria-label="${esc(tx('{p} 저장', { p: brandOf(p.brand) + ' ' + baseName(p) }))}">${icon('heart')}</button>`;
+function pcard(p, i = 0, cs = null) {
+  const buy = BUY(p), nm = esc(brandOf(p.brand) + ' ' + baseName(p)), g = fitBd(p), go = tx('쿠팡 보기'), ev = tx(buy ? '성분·근거' : '성분·정보');
+  return `<article class="pcard${buy ? '' : ' info'}" style="--i:${i}"><button type="button" class="pc-main" data-act="product" data-id="${p.id}"><span class="pc-img">${pimg(p)}${g ? `<span class="ov tl">${g}</span>` : ''}<span class="ov bl">${bd(tx(buy ? '쿠팡 실측가' : p.chk ? '기준가' : '참고값'), buy ? 'src' : '')}</span></span><span class="pc-t"><small>${brandOf(p.brand)} · ${tx(catById(p.cat).name)}</small><b lang="ko">${baseName(p)}</b></span></button>${favBtn(p)}
+    <div class="pc-b">${priceBlock(p)}<p class="pc-w">${whyLine(p, cs)}</p>${buy ? '' : `<p class="pc-n">${tx('제휴 링크 준비 중')}</p>`}</div>
+    <div class="pc-a"><button type="button" class="pc-btn" data-act="evid" data-id="${p.id}" aria-label="${nm} ${ev}">${ev}</button>${buy ? `<a class="pc-btn go" href="${p.coupang}" target="_blank" rel="sponsored noopener" aria-label="${nm} ${go}">${go}</a>` : ''}</div></article>`;
+}
 const renderEx = k => { const r = $(k === 'pc' ? '#ex-pc' : '#ex-home'); if (r) swap(r, exHtml(k)); if (k === 'pc') { const c = $('#sec-products .x'), i = $('#ex-q'); if (c) c.hidden = !EX.pc.q; if (i && i.value !== EX.pc.q) i.value = EX.pc.q; } };
 document.addEventListener('toggle', ev => { const t = ev.target; if (t.matches && t.matches('[data-more]') && t.isConnected) EX[exKey(t)].more = t.open; }, true);
-const exKey = b => b.closest('[data-ex]').dataset.ex;
-const exFocus = (k, b) => { const sel = `[data-act="${b.dataset.act}"][data-id="${CSS.escape(b.dataset.id || '')}"]` + (b.dataset.k ? `[data-k="${b.dataset.k}"]` : ''); return () => { const n = $(sel, $(`[data-ex="${k}"]`)); if (n) n.focus({ preventScroll: true }); }; };
+const exKey = b => b.closest('[data-ex]').dataset.ex, exRoot = k => $(k === 'pc' ? '#ex-pc' : '#ex-home');
+const exFocus = (k, b) => { const sel = `[data-act="${b.dataset.act}"][data-id="${CSS.escape(b.dataset.id || '')}"]` + (b.dataset.k ? `[data-k="${b.dataset.k}"]` : ''); return () => { const n = $(sel, exRoot(k)); if (n) n.focus({ preventScroll: true }); }; };
 const exDo = (b, f) => { const k = exKey(b), back = exFocus(k, b), kb = document.activeElement === b; f(EX[k]); renderEx(k); if (kb) back(); };
+/* 정렬 바가 위에 붙은 채 조건을 바꾸면 목록 첫머리로 되돌립니다 */
+const exTop = k => { const r = exRoot(k), c = r && $('.ex-cnt', r), st = r && $(k === 'pc' ? '.ex-stick' : '.ex-sort', r); if (!c) return; const gap = c.getBoundingClientRect().top - st.getBoundingClientRect().bottom - (k === 'pc' ? 14 : 0); if (gap < -1) (k === 'pc' ? window : page).scrollBy({ top: k === 'pc' ? gap : gap / (page.getBoundingClientRect().width / page.offsetWidth || 1), behavior: 'instant' }); };
+const exGo = (b, f) => { const k = exKey(b); exDo(b, f); exTop(k); };
+const exClear = (e, q = '') => Object.assign(e, ex0(), { q });
 Object.assign(ACT, {
-  'ex-part': (d, b) => exDo(b, e => { e.q = ''; e.part = d.id; }),
-  'ex-need': (d, b) => exDo(b, e => { e.q = ''; e.need = d.id; }),
+  'ex-part': (d, b) => exGo(b, e => { e.q = ''; e.part = d.id; }),
+  'ex-need': (d, b) => exGo(b, e => { e.q = ''; e.needs = d.id === 'all' ? [] : e.needs.includes(d.id) ? e.needs.filter(n => n !== d.id) : [...e.needs, d.id]; }),
+  'ex-fit': (d, b) => exGo(b, e => { e.fitOnly = !e.fitOnly; }),
+  'ex-sort': (d, b) => { hostFor(b); openSort(d.id); },
+  'ex-sortpick': d => { EX[d.k].sort = d.id; renderEx(d.k); Sheet.last = $('[data-act="ex-sort"]', exRoot(d.k)); Sheet.closeAll(); exTop(d.k); },
   'ex-hall': (d, b) => exDo(b, e => { const on = e.hall === d.id; Object.assign(e, { face: '', tone: '', men: '', mood: '', kind: '', hall: on ? '' : d.id, more: true }); }),
   'ex-f': (d, b) => exDo(b, e => { e[d.k] = d.id; }),
-  'ex-tag': (d, b) => exDo(b, e => { const k = exKey(b); if (k === 'pc') e.q = d.id; else { Object.assign(e, EX0); e.q = d.id; } }),
-  'ex-reset': (d, b) => exDo(b, e => Object.assign(e, EX0)),
+  'ex-tag': (d, b) => exDo(b, e => { const k = exKey(b); if (k === 'pc') e.q = d.id; else exClear(e, d.id); }),
+  'ex-reset': (d, b) => exGo(b, e => exClear(e)),
   'ex-clear': () => { EX.pc.q = ''; renderEx('pc'); $('#ex-q').focus({ preventScroll: true }); }
 });
+/* 체크를 마치거나 피부 타입을 고치면 PC 목록의 등급과 이유도 다시 그립니다 */
+{
+  const r = UI.render, sig = () => JSON.stringify(REAL() ? [S.type, S.sens, S.m, S.basis, S.quick] : 0); let was = sig();
+  UI.render = function () { const v = r.apply(this, arguments), now = sig(); if (now !== was) { was = now; if ($('#ex-pc') && $('#ex-pc').firstChild) renderEx('pc'); } return v; };
+}
 
 /* ==========================================================================
    헤어 · 향수 · 바디/립/그루밍 가이드
    - 판매 링크가 없는 정보 카드입니다. 지어낸 링크나 확정 가격은 넣지 않습니다
    - 향수의 노트와 가격대는 2026년에 공개된 판매 페이지를 보고 적은 참고 범위입니다
-   - 글은 [한국어, English, 日本語, 中文] 순서, 그림은 모두 인라인 SVG입니다
+   - 글은 [한국어, English, 日本語, 中文] 순서, 헤어는 assets/hair 사진이고 향수·바디 그림은 인라인 SVG입니다
    ========================================================================== */
 const T4 = a => a[{ ko: 0, en: 1, ja: 2, zh: 3 }[LANG]];
 const FACES = ['둥근', '계란', '각진', '긴형'], TONES = ['웜', '쿨', '뉴트럴'], MOODS = ['청순', '시크', '포근', '상큼', '중성·우디'], BODY_KINDS = ['바디로션', '핸드크림', '립케어', '올인원', '쉐이빙'];
@@ -3385,17 +3617,17 @@ function guidePick(k) {
   return { hair: H, cut: H.filter(g => ['커트', '펌', '스타일링'].includes(g.kind)), color: H.filter(g => ['염색', '케어'].includes(g.kind)), perm: H.filter(g => g.kind === '펌'), 'hair-men': H.filter(g => g.men), scent: F, 'scent-men': F.filter(g => g.men), bodyall: B, body: [guideById('b-lotion'), guideById('b-hand'), guideById('b-lip')], groom: [...B.filter(g => g.men), ...H.filter(g => g.id === 'h-style')], men: [...B.filter(g => g.men), ...H.filter(g => g.men), ...F.filter(g => g.men)] }[k];
 }
 /* 얼굴형을 고르면 커트·펌, 염색 톤을 고르면 색, 둘 다 고르면 둘 다 보여 줍니다 */
-const hairFilter = e => guidePick('hair').filter(g => {
-  const color = g.kind === '염색';
-  if (e.men && !g.men && !(color && e.tone)) return false;
-  if (!e.face && !e.tone) return true;
-  return color ? !!e.tone && g.tone.includes(e.tone) : g.kind !== '케어' && !!e.face && g.face.includes(e.face);
-});
+/* 성별을 고르면 그 성별만, 전체에서는 여성·남성을 번갈아 세웁니다 */
+const hairFilter = e => {
+  const L = guidePick('hair'), W = L.filter(g => !g.men && (!e.face && !e.tone || (g.kind === '염색' ? !!e.tone && g.tone.includes(e.tone) : g.kind !== '케어' && !!e.face && g.face.includes(e.face))));
+  const M = L.filter(g => g.men && (!e.face || g.face.includes(e.face)) && (!e.tone || g.tone.includes(e.tone)) && (e.men || e.face || !e.tone));
+  return e.men === 'f' ? W : e.men === 'm' ? M : [...Array(Math.max(W.length, M.length)).keys()].flatMap(i => [W[i], M[i]]).filter(Boolean);
+};
 const FACE_PICK = { 둥근: ['h-layer', 'h-part'], 계란: ['h-slick', 'h-dandy'], 각진: ['h-layer', 'h-as'], 긴형: ['h-seethru', 'h-dandy'] }, TONE_PICK = { 웜: 'h-milk', 쿨: 'h-blue', 뉴트럴: 'h-ash' };
 function comboHtml(e) {
   if (!e.face || !e.tone) return '';
-  const a = guideById(FACE_PICK[e.face][e.men ? 1 : 0]), b = guideById(TONE_PICK[e.tone]);
-  return `<p class="card combo">${bd(tx('추천 조합'), 'ok')}<span>${tx('{f} 얼굴에 {t} 톤이라면 <b>{a}</b> + <b>{b}</b>', { f: tx(e.face), t: tx(e.tone), a: T4(a.name), b: T4(b.name) })}</span></p>`;
+  const b = guideById(TONE_PICK[e.tone]), line = i => tx('{f} 얼굴에 {t} 톤이라면 <b>{a}</b> + <b>{b}</b>', { f: tx(e.face), t: tx(e.tone), a: T4(guideById(FACE_PICK[e.face][i]).name), b: T4(b.name) });
+  return `<div class="card combo">${bd(tx('추천 조합'), 'ok')}<div>${e.men ? `<p>${line(e.men === 'm' ? 1 : 0)}</p>` : `<p><small>${tx('여성|hair')}</small> ${line(0)}</p><p><small>${tx('남성|hair')}</small> ${line(1)}</p>`}</div></div>`;
 }
 const isGoods = g => g.t !== 'hair';
 const toneHit = g => S.known && !isExample() && g.tone && g.tone.length < 3 && g.tone.includes(UNDER[toneResult().under]);
@@ -3408,6 +3640,8 @@ const guideTags = (g, e) => {
 };
 const gart = g => g.t === 'hair' ? hairArt(g) : g.t === 'scent' ? scentArt(g) : bodyArt(g);
 const gname = g => `<b${isGoods(g) && LANG !== 'ko' ? ' translate="no"' : ''}>${isGoods(g) ? esc(T4(g.name)) : T4(g.name)}</b>`;
+/* 헤어 카드가 보이는 목록에는 AI로 만든 사진임을 함께 적습니다 */
+const hairAI = L => (L || []).some(g => g.t === 'hair') ? tx('헤어 사진은 AI로 만든 가상 인물이에요.') : '';
 function gcard(g, i = 0, e = null) {
   const tags = guideTags(g, e), filtered = !!e && [e.face, e.tone, e.mood].some(x => x && tags.includes(x));
   return `<article class="gcard" style="--i:${i};--gb:${g.bg}"><button type="button" class="g-main" data-act="guide" data-id="${g.id}"><span class="gart">${gart(g)}</span><span class="pc-t"><small>${g.brand ? brandOf(g.brand[0]) : tx(g.men ? '남자 헤어' : '헤어')}</small>${gname(g)}<span class="pc-p">${T4(g.sub)}</span><span class="bds">${tags.slice(0, filtered ? 3 : 2).map(t => bd(tx(t))).join('')}${toneHit(g) ? bd(tx('내 톤 추천'), 'ok') : ''}</span><span class="g-more" style="margin-top:8px">${tx('가이드 보기')}</span></span></button>${isGoods(g) ? `<button type="button" class="pill" data-act="copy" data-text="${esc(T4(g.name))}">${tx('제품명 복사')}</button>` : `<button type="button" class="pill" data-act="copy-ask" data-id="${g.id}">${tx('미용실 문구 복사')}</button>`}</article>`;
@@ -3422,32 +3656,16 @@ function openGuide(id) {
         + row(tx('미용실에서 이렇게 말해 보세요'), `<p class="say-card">${T4(g.ask)}</p>${LANG === 'ko' ? '' : `<p class="hint">${tx('한국 미용실에서는 아래 한국어 문구를 보여 주세요.')}</p><p class="say-card" lang="ko">${g.ask[0]}</p>`}`) + row(tx('집에서 관리하기'), `<p>${T4(g.care)}</p>`)
         : g.t === 'scent' ? row(tx('대표 노트'), `<ul class="pyr">${g.notes.map(n => `<li><b>${tx(NT[n[0]])}</b>${`<ul class="chips">${T4(n.slice(1)).split(/·|, |、/).map((x, i) => `<li style="--i:${i}">${x}</li>`).join('')}</ul>`}</li>`).join('')}</ul>${g.noteHint ? `<p class="hint">${tx('공식 노트 구성은 확인하지 못해, 알려진 향의 인상만 적었어요.')}</p>` : ''}`)
         + row(tx('가격대 참고'), `<p><b>${T4(g.price)}</b></p><p class="hint">${tx('2026년 온라인 판매가를 본 참고 범위예요. 정가가 아니고 판매처마다 달라요.')}</p>`) + row(tx('어울리는 무드와 톤'), `<dl class="gdl"><div><dt>${tx('무드')}</dt><dd>${chipsOf(g.mood)}</dd></div><div><dt>${tx('톤')}</dt><dd>${chipsOf(g.tone)}</dd></div></dl><p class="hint">${tx('향은 피부 온도에 따라 달라져요. 손목에 뿌리고 30분 뒤에 맡아 보세요.')}</p>`)
-        : row(tx('이렇게 써 보세요'), `<p>${T4(g.use)}</p>`) + row(tx('구매 전 확인'), `<p>${tx('용량과 가격은 판매처마다 달라요. 제품명을 복사해 공식몰이나 쓰던 쇼핑몰에서 확인해 주세요.')}</p>`)}</div><div class="k-fine"><p>${tx('그림은 이해를 돕는 예시이고 실제 제품 모습과 달라요.')}</p></div>`,
+        : row(tx('이렇게 써 보세요'), `<p>${T4(g.use)}</p>`) + row(tx('구매 전 확인'), `<p>${tx('용량과 가격은 판매처마다 달라요. 제품명을 복사해 공식몰이나 쓰던 쇼핑몰에서 확인해 주세요.')}</p>`)}</div><div class="k-fine"><p>${tx(g.t === 'hair' ? 'AI로 만든 가상 인물 사진이에요. 스타일 예시이고 모질과 길이에 따라 결과가 달라질 수 있어요.' : '그림은 이해를 돕는 예시이고 실제 제품 모습과 달라요.')}</p></div>`,
     foot: () => `<div class="k-cta"><button class="k-btn sub" data-act="close-all">${tx('닫기')}</button>${isGoods(g) ? `<button class="k-btn main" data-act="copy" data-text="${esc(T4(g.name))}">${icon('copy')}${tx('제품명 복사')}</button>` : `<button class="k-btn main" data-act="copy-ask" data-id="${g.id}">${icon('copy')}${tx('미용실 문구 복사')}</button>`}</div><p class="k-ad">${tx('구매 링크가 없는 가이드예요. 광고나 수수료와 관계없어요.')}</p>`
   });
 }
 
-/* ---------- 가이드 그림: 얼굴은 비우고 머리 모양과 용기 윤곽만 그립니다 ---------- */
+/* ---------- 가이드 그림: 헤어는 사진, 향수·바디는 용기 윤곽 그림 ---------- */
 const mixHex = (h, k) => rgbHex(hexRgb(h).map(v => k > 0 ? v + (255 - v) * k : v * (1 + k)));
 const svgBox = s => `<svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">${s}</svg>`;
-function hairArt(g) {
-  const H = g.hair, D = mixHex(H, -.28), L = mixHex(H, .22), skin = '#EBC8AE', skin2 = '#DDB294', wear = g.men ? '#49515E' : '#FFFFFF', st = (d, c = L, w = 1.6, o = .55) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" opacity="${o}"/>`;
-  if (g.art === 'color') return svgBox(`<g>${[0, 1, 2, 3, 4, 5, 6].map(i => { const x = 22 + i * 24, c = mixHex(H, [-.22, .06, -.1, .2, -.04, .12, -.18][i]); return `<path d="M${x} 24C${x - 18} 74 ${x + 30} 118 ${x + 6} 170s${i % 2 ? 10 : -8} 44 ${i % 2 ? 4 : -2} 62l20-2c6-22-4-40 2-62 14-54-34-92-10-144z" fill="${c}"/>${st(`M${x + 8} 28C${x - 8} 76 ${x + 38} 120 ${x + 14} 172`, mixHex(c, .34), 1.4, .6)}`; }).join('')}<rect x="14" y="14" width="172" height="22" rx="11" fill="#FFF"/><rect x="14" y="26" width="172" height="8" fill="#FFF"/></g>`);
-  if (g.art === 'care') return svgBox(`<path d="M128 40c26 40-8 74 10 118s-6 52 2 72h34c4-26-10-44-2-76 14-54-22-76-14-114z" fill="${H}"/>${st('M140 42c20 42-10 76 8 118s-4 46 0 68', L, 2, .6)}${st('M152 42c18 42-8 76 8 116s-4 46 2 70', D, 2, .5)}<rect x="36" y="96" width="72" height="128" rx="18" fill="#FFF"/><rect x="54" y="70" width="36" height="30" rx="7" fill="#C9D8CF"/><rect x="48" y="136" width="48" height="48" rx="12" fill="#EAF0EC"/><path d="M72 146c7 9 11 14 11 20a11 11 0 0 1-22 0c0-6 4-11 11-20z" fill="#8FB39E"/>`);
-  if (g.art === 'wax') return svgBox(`<ellipse cx="100" cy="208" rx="70" ry="9" fill="#000" opacity=".06"/><rect x="40" y="150" width="82" height="56" rx="15" fill="#3A3F4A"/><rect x="36" y="134" width="90" height="26" rx="10" fill="#565D6B"/><rect x="58" y="172" width="46" height="14" rx="7" fill="#FFF" opacity=".86"/><rect x="134" y="92" width="30" height="114" rx="10" fill="#FFF"/><rect x="138" y="70" width="22" height="26" rx="6" fill="#C7A56B"/><rect x="139" y="124" width="20" height="40" rx="6" fill="#EFE9DF"/><g transform="rotate(-18 74 82)"><rect x="24" y="62" width="100" height="18" rx="8" fill="${H}"/>${[...Array(13)].map((_, i) => `<rect x="${30 + i * 7}" y="76" width="3.600" height="24" rx="1.800" fill="${H}"/>`).join('')}</g>`);
-  const body = `<path d="M22 250c2-42 30-58 62-64h32c32 6 60 22 62 64z" fill="${wear}"/><path d="M84 150h32v34c0 12-32 12-32 0z" fill="${skin2}"/>${g.men ? `<path d="M80 184c10 14 30 14 40 0l8 4c-10 22-46 22-56 0z" fill="#3B424E"/>` : `<path d="M80 184c8 16 32 16 40 0" fill="none" stroke="#E9DFD6" stroke-width="3"/>`}<ellipse cx="66" cy="116" rx="6" ry="10" fill="${skin2}"/><ellipse cx="134" cy="116" rx="6" ry="10" fill="${skin2}"/>`, face = `<path d="M66 100c0-34 14-52 34-52s34 18 34 52c0 36-16 62-34 62s-34-26-34-62z" fill="${skin}"/>`;
-  const A = {
-    layer: [`<path d="M100 32C56 32 46 70 46 108c0 38-8 66-20 92 22 10 42 4 54-14h40c12 18 32 24 54 14-12-26-20-54-20-92 0-38-10-76-54-76z" fill="${D}"/>`, `<path d="M100 42C66 44 56 76 58 108c1 26-4 44-16 62 20-4 30-22 32-46 2-30 12-52 26-82zM100 42c34 2 44 34 42 66-1 26 4 44 16 62-20-4-30-22-32-46-2-30-12-52-26-82z" fill="${H}"/>${st('M88 54c-16 20-22 44-22 70 0 14-4 26-10 36')}${st('M112 54c16 20 22 44 22 70 0 14 4 26 10 36')}${st('M40 190c8-10 12-24 14-40')}${st('M160 190c-8-10-12-24-14-40')}`],
-    seethru: [`<path d="M100 32C58 32 48 68 48 106v96c14 8 28 6 34-2l2-44h32l2 44c6 8 20 10 34 2v-96c0-38-10-74-52-74z" fill="${D}"/>`, `<path d="M100 36C66 36 54 66 54 104v84c8 2 14-2 15-10V108c2-28 14-46 31-50 17 4 29 22 31 50v70c1 8 7 12 15 10v-84c0-38-12-68-46-68z" fill="${H}"/><g fill="${H}">${[[72, 92], [79, 96], [86, 98], [93, 97], [100, 99], [107, 97], [114, 98], [121, 96], [128, 92]].map(([x, y], i) => `<path d="M${100 + (x - 100) * .34} 52C${x - 3} 64 ${x - 2.6} 78 ${x} ${y}c1.600-14 2.600-28 ${3 + (100 - x) * .1}-44z" opacity=".92"/>`).join('')}</g>${st('M62 96v76')}${st('M138 96v76')}`],
-    slick: [`<path d="M100 34C58 34 48 70 48 106l-2 62c12 6 26 4 32-2h44c6 6 20 8 32 2l-2-62c0-36-10-72-52-72z" fill="${D}"/>`, `<path d="M84 44C60 52 54 78 54 104l-3 62c9 4 18 2 21-4 0-40 0-82 32-112-7-5-14-7-20-6z" fill="${H}"/><path d="M84 44c36-14 62 14 62 60l3 62c-9 4-18 2-21-4 2-46-8-82-44-118z" fill="${H}"/>${st('M76 62c-12 26-14 58-15 98')}${st('M112 54c18 26 24 62 26 106')}${st('M122 52c14 24 20 56 21 96', L, 1.4, .4)}`],
-    dandy: ['', `<path d="M62 112c-10-46 8-78 40-78 30 0 46 30 36 78-3-6-5-12-6-20-4 2-8 2-12 0 0 4-1 7-3 9-4-2-7-5-9-9-3 5-7 9-12 11-1-4-1-7 0-11-5 6-11 9-18 10-1-3-1-5 0-8-3 5-7 9-11 10-2 2-3 5-5 8z" fill="${H}"/>${st('M76 52c-6 12-8 24-8 36')}${st('M96 42c-4 16-4 32-2 46')}${st('M116 44c6 14 8 28 8 42')}`],
-    part: ['', `<path d="M92 42c-20-4-36 18-34 52 0 8 2 14 4 20 2-10 6-18 12-24 10-10 18-24 18-48z" fill="${H}"/><path d="M92 42c26-14 54 8 50 52 0 8-2 14-4 20-2-12-7-20-14-27-14-12-28-22-32-45z" fill="${H}"/>${st('M88 50c-4 16-12 28-22 38')}${st('M100 46c8 18 20 28 34 42')}${st('M110 42c12 12 22 24 28 44', L, 1.4, .4)}<path d="M62 114c0-8 1-14 4-20M138 114c0-8-1-14-4-20" stroke="${D}" stroke-width="5" stroke-linecap="round" fill="none"/>`],
-    asperm: ['', `<path d="M60 112c-14-14-10-34-2-42-4-16 12-32 24-30 10-12 30-10 38-2 16-4 28 12 24 28 12 12 10 32-4 46-1-8-4-14-8-18-2 4-5 6-9 7 1-10-6-22-20-30-10 12-18 20-18 32-5-1-8-4-10-8-7 4-12 10-15 17z" fill="${H}"/>${['M70 56c8-6 16-4 18 4-4-2-10 0-12 6', 'M96 44c10-4 18 2 18 10-5-4-12-2-14 4', 'M120 54c10 0 16 8 14 16-3-5-9-6-13-2', 'M62 78c6-8 14-8 18-2-5 0-9 4-9 9', 'M124 80c8-4 14 0 16 8-4-3-9-2-12 2'].map(d => st(d, L, 2, .65)).join('')}`],
-    slickback: ['', `<path d="M62 104C50 60 70 30 102 30c32 0 48 30 36 74-2-10-5-18-10-24-8-10-18-14-28-14s-20 4-28 14c-5 6-8 14-10 24z" fill="${H}"/>${st('M74 74c2-18 10-32 22-40', L, 2)}${st('M88 67c2-14 8-26 16-34', L, 2)}${st('M104 66c0-12 4-22 10-30', L, 2)}${st('M120 70c-1-12 2-20 6-26', L, 2)}<path d="M62 106c-1-8 0-14 2-18M138 106c1-8 0-14-2-18" stroke="${D}" stroke-width="5" stroke-linecap="round" fill="none"/>`],
-    down: ['', `<path d="M64 116c-7-46 8-80 38-80 28 0 42 32 34 80-3-8-4-16-5-24-12 4-20 2-26-6-10 8-22 10-34 6-2 8-4 16-7 24z" fill="${H}"/>${st('M82 50c-4 12-4 24-4 34')}${st('M108 44c2 12 2 24 0 36')}<g stroke="#191F28" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M44 76v34M37 102l7 8 7-8"/><path d="M156 76v34M149 102l7 8 7-8"/></g>`]
-  }[g.art];
-  return svgBox(A[0] + body + face + A[1]);
-}
+/* 헤어는 스타일 예시 사진 13장(480×640). 이름은 카드 글자가 말하므로 대체 글은 비워 둡니다 */
+const hairArt = g => `<img src="assets/hair/${g.id}.webp" width="480" height="640" alt="" loading="lazy" decoding="async" onerror="this.hidden=true">`;
 function scentArt(g) {
   const [k, glass, juice, cap] = g.art, hi = '<path d="M68 104v78" stroke="#FFF" stroke-width="5" stroke-linecap="round" opacity=".6"/>', sh = '<ellipse cx="100" cy="218" rx="58" ry="7" fill="#000" opacity=".07"/>', lb = (x, y, w, h, r = 4, c = '#FFF') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/><path d="M${x + 10} ${y + h / 2 - 4}h${w - 20}M${x + 16} ${y + h / 2 + 5}h${w - 32}" stroke="#3A3F4A" stroke-width="2" stroke-linecap="round" opacity=".5"/>`;
   return svgBox(sh + {
@@ -3514,7 +3732,7 @@ const Companion = (() => {
   const previewSrc = (g, v) => LANG === 'ko' ? COACHES[g].audio[v] : `assets/audio/preview/${LANG}/${g === 'f' ? 'seoa' : 'jian'}-${v}.mp3`;
 
   /* ---------- 화면 조각 ---------- */
-  const chip = document.createElement('button'); chip.type = 'button'; chip.id = 'pet'; chip.className = 'pet-chip'; chip.setAttribute('aria-expanded', 'false'); chip.setAttribute('aria-controls', 'coach-strip');
+  const chip = document.createElement('button'); chip.type = 'button'; chip.id = 'pet'; chip.className = 'pet-chip'; chip.setAttribute('aria-haspopup', 'dialog');
   const strip = document.createElement('section'); strip.id = 'coach-strip'; strip.className = 'coach-strip'; strip.hidden = true;
   strip.innerHTML = `<span class="cs-fig" aria-hidden="true"></span><div class="cs-t"><b></b><p role="status" aria-live="polite"></p></div><button type="button" class="cs-x" data-cs="close">${icon('close')}</button><div class="cs-b"><button type="button" data-cs="next"></button><button type="button" data-cs="set"></button></div>`;
   app.append(strip, chip);
@@ -3522,16 +3740,17 @@ const Companion = (() => {
   const log = [];                                          // 검수용 기록
   const note = (kind, data) => { log.push({ at: Math.round(performance.now()), kind, ...data }); if (log.length > 400) log.shift(); };
   const inCall = () => app.classList.contains('call');
+  const chipName = () => chip.setAttribute('aria-label', tx(st.open ? '코치 안내 닫기' : '코치 설정'));
   function dress() {
-    const w = Coach.who(), g = S.coach.g; chip.innerHTML = `<span>${PetArt.svg(g)}</span>`; $('.cs-fig', strip).innerHTML = PetArt.svg(g); $('.cs-t b', strip).textContent = tx('{n} 코치', { n: tx(w.name) });
-    chip.setAttribute('aria-label', tx('{n} 코치 안내 열기', { n: tx(w.name) })); strip.setAttribute('aria-label', tx('코치 안내'));
+    const w = Coach.who(), g = S.coach.g; chip.innerHTML = icon('voice'); $('.cs-fig', strip).innerHTML = PetArt.svg(g); $('.cs-t b', strip).textContent = tx('{n} 코치', { n: tx(w.name) });
+    chipName(); strip.setAttribute('aria-label', tx('코치 안내'));
     $('[data-cs="next"]', strip).textContent = tx('다음 안내'); $('[data-cs="set"]', strip).textContent = tx('코치 설정'); $('[data-cs="close"]', strip).setAttribute('aria-label', tx('안내 닫기'));
     $$('[data-pet-art]').forEach(e => { if (!e.firstChild) e.innerHTML = PetArt.svg(e.dataset.petArt); });
   }
 
   /* ---------- 나레이션 ---------- */
   let audio = null, vt = 0;
-  function hush() { vt++; if (audio) { try { audio.pause(); } catch (e) {} audio = null; } }
+  function hush() { vt++; S.coach.speaking = false; if (audio) { try { audio.pause(); } catch (e) {} audio = null; } }
   /* 돌려주는 값: { kind, over(), part() }  part = 읽은 비율 */
   function speak(text, mp3) {
     hush(); const id = vt, v = { kind: 'none', ended: true, t0: performance.now(), dur: text.replace(/\s/g, '').length * 150 + 300 };
@@ -3571,12 +3790,18 @@ const Companion = (() => {
     const L = SCRIPT[screenKey()] ? SCRIPT[screenKey()]() : []; if (!L.length) { stop(); return; }
     st.step = (i + L.length) % L.length; const s = L[st.step], t = tx(s.say), p = $('.cs-t p', strip); p.textContent = t; p.classList.toggle('sr', !S.coach.caption); $('[data-cs="next"]', strip).hidden = L.length < 2; clearHl(); fit();
     const el = s.el && $(s.el, page); if (el) { el.classList.add('coach-hl'); el.scrollIntoView({ block: 'center', behavior: reduced() ? 'auto' : 'smooth' }); }
-    speak(t, s.id ? lineMp3(s.id) : null); note('say', { key: screenKey(), step: st.step, text: t });
+    const v = speak(t, s.id ? lineMp3(s.id) : null); S.coach.speaking = !v.ended; foldLater(v, t); note('say', { key: screenKey(), step: st.step, text: t });
   }
-  function open() { st.open = true; st.key = screenKey(); strip.hidden = false; app.classList.add('coach-on'); chip.setAttribute('aria-expanded', 'true'); chip.setAttribute('aria-label', tx('코치 안내 닫기')); say(0); }
-  function stop() { hush(); clearHl(); st.open = false; strip.hidden = true; app.classList.remove('coach-on'); chip.setAttribute('aria-expanded', 'false'); chip.setAttribute('aria-label', tx('{n} 코치 안내 열기', { n: tx(Coach.who().name) })); fit(); }
+  function open() { st.open = true; st.key = screenKey(); strip.hidden = false; app.classList.add('coach-on'); chipName(); say(0); }
+  function stop() { hush(); clearHl(); clearInterval(fold); st.open = false; strip.hidden = true; app.classList.remove('coach-on'); chipName(); fit(); }
+  /* 목소리(없으면 읽을 시간)가 끝나고 조금 뒤에 띠를 접습니다. 마우스를 올리거나 키보드로 머무는 동안은 접지 않습니다 */
+  let fold = 0;
+  function foldLater(v, text) {
+    clearInterval(fold); let left = Math.max(6000, text.length * 90);
+    fold = setInterval(() => { S.coach.speaking = !v.ended; if (v.ended && !document.hidden && !strip.matches(':hover') && !$(':focus-visible', strip)) left -= 400; if (left <= 0) stop(); }, 400);
+  }
   const tour = () => { st.unlocked = true; open(); };
-  chip.addEventListener('click', () => { st.unlocked = true; st.open ? stop() : open(); });
+  chip.addEventListener('click', () => { st.unlocked = true; st.open ? stop() : openPanel(); });
   strip.addEventListener('click', e => { const b = e.target.closest('[data-cs]'); if (!b) return; if (b.dataset.cs === 'next') say(st.step + 1); else if (b.dataset.cs === 'set') openPanel(); else { stop(); chip.focus({ preventScroll: true }); } });
   strip.addEventListener('keydown', e => { if (e.key === 'Escape') { stop(); chip.focus({ preventScroll: true }); } });
   /* 화면이 바뀌면 접습니다 */
@@ -3685,7 +3910,8 @@ paintStatic(); UI.render();
   const TIP = { '': '타원에 얼굴을 맞추고 정면을 봐 주세요', ok: '좋아요. 그대로 촬영을 눌러 주세요', noface: '타원에 얼굴을 맞추고 정면을 봐 주세요', light: '조명이 너무 어둡거나 밝아요', cast: '조명 색이 강해요. 흰 조명이 좋아요', wait: '카메라 권한을 허용해 주세요' };
   /* 화면 글자. 언어가 바뀌면 다시 씁니다 */
   function label() {
-    const on = !!C.stream; call.dataset.mode = on ? 'live' : camWanted ? 'wait' : 'demo'; oval.dataset.tip = tx(TIP[on ? C.tip : 'wait']); srcEl.textContent = tx('예시 화면입니다 (실제 측정 아님)'); capTxt.textContent = tx(on ? '촬영' : '카메라 켜기');
+    const on = !!C.stream; call.dataset.mode = on ? 'live' : camWanted ? 'wait' : 'demo'; call.classList.toggle('is-demo', !on && !camWanted);      /* 데모에서는 종료·전환을 숨기고 홈 단추만 남깁니다 */
+    oval.dataset.tip = tx(TIP[on ? C.tip : 'wait']); srcEl.textContent = tx('예시 화면입니다 (실제 측정 아님)'); capTxt.textContent = tx(on ? '촬영' : '카메라 켜기');
     call.querySelector('[data-call="capture"]').setAttribute('aria-label', tx(on ? '체크용 사진 촬영' : '카메라 켜기'));
   }
   function stopStream() { clearInterval(C.check); C.tip = ''; if (C.stream) { try { C.stream.getTracks().forEach(t => t.stop()); } catch (e) {} C.stream = null; } }
@@ -3754,7 +3980,7 @@ paintStatic(); UI.render();
       if (muteTxt) muteTxt.textContent = tx(C.muted ? '소리 켜기' : '소리 끄기');
       S.coach.mute = C.muted;
     }
-    else if (k === 'end') endCall();
+    else if (k === 'end' || k === 'home') endCall();
   });
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.call-again'); if (b) live(); });
   window.TONEID_CALL = { live, isLive: () => !!C.stream, demo: () => { C.on = true; camWanted = false; S.phase = 'idle'; S.source = null; S.view = HOME; UI.render(true); sync(); } };
@@ -3777,7 +4003,7 @@ paintStatic(); UI.render();
   });
 
   /* 가로 목록: 마우스는 끌어서, 휠은 옆으로 */
-  const STRIP = '.strip,.hs,.qtags';
+  const STRIP = '.strip,.hs,.qtags,.rail';
   let d = null, block = false;
   root.addEventListener('pointerdown', e => {
     block = false;
@@ -3830,7 +4056,7 @@ window.Landing = (() => {
   let pal = 0, built = false;
 
   const palsHtml = () => PALETTES.map((p, i) => `<button type="button" class="${i === pal ? 'on' : ''}" aria-pressed="${i === pal}" data-pal="${i}"><span>${p.dots.map(h => `<i style="background:${h}"></i>`).join('')}</span>${tx(p.name)}</button>`).join('');
-  const gaugesHtml = () => `<p class="exb">${tx('예시 화면입니다 (실제 측정 아님)')}</p><ul class="gz">${SHOW.map(([k, g, w], i) => `<li class="lcard" data-rv style="--d:${i}"><span class="nm">${tx(k)}</span><small>${tx('챙길 필요')}</small>${needHtml(g)}<p>${tx(w)}</p></li>`).join('')}</ul><p class="lcap">${tx('측정이 아닌 참고 등급이에요. 팔레트를 누르면 색만 바뀌어요.')}</p>`;
+  const gaugesHtml = () => `<ul class="gz">${SHOW.map(([k, g, w], i) => `<li class="lcard" data-rv style="--d:${i}"><span class="nm">${tx(k)}</span><small>${tx('챙길 필요')}</small>${needHtml(g)}<p>${tx(w)}</p></li>`).join('')}</ul><p class="lcap">${tx('예시로 보여 드리는 등급이고 실제 측정이 아니에요. 팔레트를 누르면 색만 바뀌어요.')}</p>`;
   const stepsHtml = () => {
     const scenes = [
       `<div class="scene s1" aria-hidden="true"><div class="vf"><img src="assets/muse/model.webp" alt="" loading="lazy"><span class="ov"></span><span class="sb"><i></i></span></div></div>`,
@@ -3867,12 +4093,12 @@ window.Landing = (() => {
   function build() { if (built || !wide.matches) return; built = true; draw(); renderEx('pc'); frame(); }
 
   /* ---------- 스크롤: 시차와 상단 메뉴 표시. 한 프레임에 한 번만 계산합니다 ---------- */
-  const title = $('.b-title'), bottle = $('.b-bottle'), links = $$('.lhead nav a'), secs = links.map(a => $(a.getAttribute('href')));
+  const title = $('.b-title'), links = $$('.lhead nav a'), secs = links.map(a => $(a.getAttribute('href')));
   let ticking = false;
   function frame() {
     ticking = false; if (!wide.matches) return;
     const y = window.scrollY, h = window.innerHeight;
-    if (!reduced() && y < h * 1.1) { title.style.transform = `translate3d(0,${(y * .24).toFixed(1)}px,0)`; bottle.style.transform = `translate3d(0,${(y * .12).toFixed(1)}px,0)`; }
+    if (!reduced() && y < h * 1.1) title.style.transform = `translate3d(0,${(y * .24).toFixed(1)}px,0)`;
     if (!reduced()) $$('.mstage .cface', land).forEach(e => { const r = e.parentElement.getBoundingClientRect(); if (r.bottom > 0 && r.top < h) e.style.transform = `translate3d(0,${((r.top + r.height / 2 - h / 2) * -.05).toFixed(1)}px,0)`; });
     const at = secs.map(s => { const r = s.getBoundingClientRect(); return r.top < h * .45 && r.bottom > h * .45; }).lastIndexOf(true);
     links.forEach((a, i) => i === at ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
