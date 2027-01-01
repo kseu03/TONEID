@@ -1644,12 +1644,13 @@ const Sheet = {
     s.focus({ preventScroll: true }); this.drag(s); if (o.after) o.after(s);
   },
   refresh() { if (!this.stack.length) return; const b = $('.k-body'); this.stack[this.stack.length - 1].top = b ? b.scrollTop : 0; this.draw(false); },
-  close() { if (this.stack.length > 1) { this.stack.pop(); this.draw(false); } else this.closeAll(); },
+  close() { if (this.stack.length > 1) { const o = this.stack.pop(); if (o.onClose) o.onClose(); this.draw(false); } else this.closeAll(); },
   closeAll() {
-    const root = $('#sheet-root'), s = $('.k-sheet', root); if (!s) return; this.stack = [];
+    const root = $('#sheet-root'), s = $('.k-sheet', root); if (!s) return; const gone = this.stack; this.stack = []; gone.forEach(o => o.onClose && o.onClose());      /* ESC·스크림·끌어내리기 어느 길로 닫아도 정리합니다 */
     s.classList.add('leave'); root.classList.remove('on');
     setTimeout(() => { if (!this.stack.length) root.innerHTML = ''; }, reduced() ? 0 : 240);
-    if (this.last && document.contains(this.last)) this.last.focus({ preventScroll: true });
+    const back = () => { if (!this.stack.length && this.last && document.contains(this.last)) this.last.focus({ preventScroll: true }); };
+    back(); if (this.last && document.activeElement !== this.last) requestAnimationFrame(back);      /* 펫은 시트가 닫힌 다음 프레임에 다시 보입니다 */
   },
   drag(s) {
     const h = $('[data-drag]', s); let y0 = null, dy = 0;
@@ -1911,7 +1912,11 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-act]
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && Sheet.stack.length) Sheet.close();
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role="button"][data-act]')) { e.preventDefault(); e.target.click(); }
-  if (e.key === 'Tab' && Sheet.stack.length) { const f = $$('.k-sheet button, .k-sheet input'); if (!f.length) return; const a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+  if (e.key === 'Tab' && Sheet.stack.length) {
+    const s = $('.k-sheet'), f = $$('button,a[href],input', s).filter(n => !n.disabled && n.tabIndex >= 0 && n.getClientRects().length), i = f.indexOf(document.activeElement);
+    if (!f.length) { e.preventDefault(); return; }
+    if (e.shiftKey ? i <= 0 : i < 0 || i === f.length - 1) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
+  }
 });
 document.addEventListener('change', e => { if (e.target.dataset.change === 'caption') { S.coach.caption = e.target.checked; Coach.paint(); } if (e.target.id === 'pick-album' || e.target.id === 'pick-camera') onPick(e.target); });
 document.addEventListener('input', e => { if (e.target.dataset.input === 'dict') { S.dict.q = e.target.value; UI.renderDict(); } });
@@ -1997,13 +2002,17 @@ function openCompare() {
   const L = S.dict.cmp.map(ingById), r = (h, f) => `<tr><th>${h}</th>${L.map(i => `<td>${f(i)}</td>`).join('')}</tr>`;
   Sheet.open({ label: '성분 비교', html: `<table class="cmp cmpi"><thead><tr><th></th>${L.map(i => `<th>${i.ko}</th>`).join('')}</tr></thead><tbody>${r('역할', i => i.role)}${r('내 피부', i => STATE[ingFit(i)])}${r('적합 피부', i => i.types.join(', '))}${r('설명', i => i.desc)}${r('따로 쓰기', i => i.bad.map(b => ingById(b).ko).join(', ') || '없음')}${r('같이 쓰기', i => i.good.map(b => ingById(b).ko).join(', ') || '없음')}${r('제품', i => repProducts(i).length + '개')}</tbody></table><p class="hint">${MED_NOTE}</p>`, foot: '<button class="k-btn sub" data-act="c-clear">비교 비우기</button><button class="k-btn main" data-act="close-all">확인</button>' });
 }
+/* 어깨에 두른 색 천. 모양과 주름은 고정이고 fill(--drape)만 바뀝니다 */
+const CLOTH = `<svg class="cf-cloth" viewBox="0 0 480 100" aria-hidden="true" focusable="false"><defs><filter id="cf-b" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4.5"/></filter><linearGradient id="cf-g" x1="0" y1="0" x2="0" y2="1"><stop offset=".2" stop-color="#1E120C" stop-opacity=".03"/><stop offset="1" stop-color="#1E120C" stop-opacity=".13"/></linearGradient><clipPath id="cf-c"><path d="M0 62C54 50 98 38 134 25c10-4 17-7 23-9 8-2 12 0 15 7 10 28 36 45 68 45s58-17 68-45c3-7 7-9 15-7 6 2 13 5 23 9 36 13 80 25 134 37v40H0z"/></clipPath></defs>
+  <path class="cf-fill" d="M0 62C54 50 98 38 134 25c10-4 17-7 23-9 8-2 12 0 15 7 10 28 36 45 68 45s58-17 68-45c3-7 7-9 15-7 6 2 13 5 23 9 36 13 80 25 134 37v40H0z"/><path fill="url(#cf-g)" d="M0 62C54 50 98 38 134 25c10-4 17-7 23-9 8-2 12 0 15 7 10 28 36 45 68 45s58-17 68-45c3-7 7-9 15-7 6 2 13 5 23 9 36 13 80 25 134 37v40H0z"/>
+  <g clip-path="url(#cf-c)"><g filter="url(#cf-b)"><path fill="#1E120C" fill-opacity=".17" d="M150 20c10 34 34 62 78 84h-30c-30-20-46-48-48-84zM112 34c0 26 10 48 30 70h-18c-14-20-16-44-12-70zM334 22c-6 30-22 58-52 82h24c24-26 32-52 28-82zM386 46c4 22 0 40-14 58h18c8-18 8-36-4-58z"/><path fill="#fff" fill-opacity=".26" d="M164 22c10 30 32 54 70 72-24-4-62-28-70-72zM124 30c2 24 14 48 34 68-26-16-38-42-34-68zM320 22c-6 30-24 54-56 72 34-12 54-38 56-72zM360 36c2 24-8 46-26 64 26-16 34-40 26-64z"/></g></g></svg>`;
 function vColor() {
   const t = toneResult(), I = t.info, pos = clamp((S.stat.temp - 0.08) / 0.24, 0.04, 0.96) * 100;
   const list = ['cushion', 'bb'].flatMap(c => ranked(c).slice(0, 2)).map(p => { const s = recShade(p); return `<button data-act="product" data-id="${p.id}">${pimg(p)}<span><small>${p.brand} · 궁합도 ${match(p)}%</small><b>${p.name.replace(/ SPF.*/, '')}</b></span><span class="code"><i style="background:${s.swatch}"></i>${s.code}</span></button>`; }).join('');
   /* 예시 피부일 때는 3D 인형 그림 대신 뮤즈(Muse) 실사 모델 사진 위에 드레이핑 색 천만 바꿔 끼웁니다. 내 사진이 있으면 내 사진을 그대로 씁니다 */
   const fc = S.source
     ? `<div class="cface photo"><canvas id="drape" width="720" height="920" role="img" aria-label="색 천을 댄 내 사진"></canvas></div>`
-    : `<div class="cface model" style="--drape:${C.drape || '#C9CDD6'}"><img class="cf-model" src="assets/muse/model.webp" alt="퍼스널컬러 진단 예시 모델" draggable="false"><i class="cf-cloth" aria-hidden="true"></i></div>`;
+    : `<div class="cface model" style="--drape:${C.drape || '#C9CDD6'}"><img class="cf-model cf-base" src="assets/muse/model.webp" alt="" aria-hidden="true" draggable="false"><img class="cf-model" src="assets/muse/model.webp" alt="퍼스널컬러 진단 예시 모델" draggable="false">${CLOTH}</div>`;
   if (!S.unlocked) return `<div class="in"><h1>${UNDER[t.under]}톤 ${t.depth}호대</h1><p class="subt">${S.basis === '내 사진' ? '내 사진' : '예시 피부'} 기준이에요.</p>${fc}<div class="cf-try" role="group" aria-label="드레이핑 천 색 대 보기">${['#E2D2BF','#C9CDD6','#D9B7AE','#C5D1C3'].map(h => `<button type="button" data-act="c-drape" data-id="${h}" class="${(C.drape || '#C9CDD6') === h ? 'on' : ''}" style="background:${h}" aria-label="천 색 ${h} 대 보기" aria-pressed="${(C.drape || '#C9CDD6') === h}"></button>`).join('')}<span>천 색 대 보기</span></div><div class="ax"><div class="ln"><i style="left:${pos}%;--me:${S.skinHex}"></i></div><p><span class="${t.warm ? '' : 'hot'}">쿨톤</span><span class="${t.warm ? 'hot' : ''}">웜톤</span></p></div>${S.yellow ? '<p class="hint">조명이 노란 편이라 실제보다 따뜻하게 나올 수 있어요.</p>' : ''}</div>
     <div class="band"></div><div class="in"><h2 class="sec">어울리는 색 12가지</h2><div class="g12">${t.palette.map(h => `<span style="background:${grayHex(h)}"></span>`).join('')}</div><p class="hint">정식 오픈 뒤 결제하면 계절 타입과 12가지 색을 볼 수 있어요.</p></div><div class="band"></div><div class="in"><h2 class="sec">예상 호수</h2><div class="sh">${list}</div><p class="hint">사진 색으로 고른 예상이에요. 추천 호수 확정은 유료 결과에서 준비 중이에요.</p></div><div class="payfix"><button class="btn" data-act="pay">전체 결과 보기 4,900원 · 준비 중</button></div>${footHtml()}`;
   return `<div class="in"><h1>${t.name}</h1><p class="subt">${I.word} 색이 잘 받아요. 눌러서 대 보세요.</p>${fc}<div class="g12 ${C.pop ? 'pop' : ''}" style="margin-top:14px">${t.palette.map((h, i) => `<button data-act="c-drape" data-id="${h}" class="${C.drape === h ? 'on' : ''}" style="background:${h};--i:${i}" aria-label="${h} 색 대 보기"></button>`).join('')}</div></div>
@@ -2036,7 +2045,14 @@ const baseIng = ACT.ing;
 Object.assign(ACT, {
   'c-tab': d => { S.view = d.id; pip.classList.remove('open'); Coach.scene(d.id === 'home' && S.phase === 'done' ? 'result' : d.id === 'color' && S.unlocked ? 'unlocked' : d.scene); UI.render(true); },
   'c-cat': d => { S.view = 'routine'; S.cat = d.id; Coach.scene('routine'); UI.render(true); },
-  'c-drape': d => { C.drape = d.id; const f = $('.cface.model'); if (f) f.style.setProperty('--drape', d.id); const cv = $('#drape'); if (cv) drapeCloth(cv, d.id); $$('.g12 button,.wear button').forEach(b => { if (b.dataset.act === 'c-drape') b.classList.toggle('on', b.dataset.id === d.id); }); if (!f && !cv) UI.render(); page.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' }); },
+  'c-drape': d => {
+    C.drape = d.id; const f = $('.cface.model'), cv = $('#drape'), face = $('.cface', page);
+    if (f) f.style.setProperty('--drape', d.id); if (cv) drapeCloth(cv, d.id);
+    $$('.g12 button,.wear button,.cf-try button').forEach(b => { if (b.dataset.act !== 'c-drape') return; const on = b.dataset.id === d.id; b.classList.toggle('on', on); if (b.hasAttribute('aria-pressed')) b.setAttribute('aria-pressed', on); });
+    if (!f && !cv) UI.render();
+    /* 얼굴이 화면 위로 많이 지나간 경우에만 올려 줍니다 */
+    if (face) { const r = face.getBoundingClientRect(); if (r.top + r.height * .35 < page.getBoundingClientRect().top) page.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' }); }
+  },
   'c-compare': () => openCompare(), 'c-clear': () => { S.dict.cmp = []; Sheet.closeAll(); UI.render(); },
   ing: d => { C.recent = [d.id, ...C.recent.filter(i => i !== d.id)].slice(0, 6); baseIng(d); }
 });
@@ -2155,8 +2171,8 @@ const PetArt = (() => {
   const ART = { f: SEOA, m: JIAN };
   /* halo: 같은 그림을 흰 테두리로 한 번 더. 움직임 클래스가 같아서 테두리도 함께 움직입니다 */
   /* 뮤즈(Muse)에서 뽑은 실사풍 미니어처 스티커(투명 배경). 원래 지휘봉 그룹(.pp-aim)은 스티커가 대상 쪽으로 살짝 기우는 움직임으로 이어받습니다 */
-  const MUSE = { f: 'assets/muse/seoa-cut.webp', m: 'assets/muse/jian-cut.webp' };
-  const svg = (g, c = '') => `<svg class="pet-svg pet-${g} muse ${c}" viewBox="0 0 120 150" aria-hidden="true" focusable="false"><g class="pp-all"><g class="pp-art muse-aim"><image href="${MUSE[g]}" x="6" y="2" width="108" height="148" preserveAspectRatio="xMidYMid meet"/></g><g data-tip><circle class="c-tip" r="0" fill="none" stroke="none"/></g></g></svg>`;
+  const MUSE = { f: 'assets/muse/seoa-cut.webp', m: 'assets/muse/jian-cut.webp' }, AT = { f: [14, -1], m: [-3, 2] };      // 파일 안에서 인물이 치우친 만큼 되돌려 가운데와 발바닥 선을 맞춥니다
+  const svg = (g, c = '') => `<svg class="pet-svg pet-${g} muse ${c}" viewBox="0 0 120 150" aria-hidden="true" focusable="false"><g class="pp-all"><g class="pp-art muse-aim"><image href="${MUSE[g]}" x="${AT[g][0]}" y="${AT[g][1]}" width="108" height="148" preserveAspectRatio="xMidYMid meet"/></g><g data-tip><circle class="c-tip" r="0" fill="none" stroke="none"/></g></g></svg>`;
   return { svg };
 })();
 /* ==========================================================================
@@ -2492,7 +2508,7 @@ const Companion = (() => {
   say.addEventListener('click', e => { if (e.target.closest('.pet-x')) { stop(); goHome(); return; } if (e.target.closest('.pet-on')) { unlock(); return; } if (st.edge) { st.edge(); return; } st.skip = true; hush(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && st.touring && !Sheet.stack.length) { stop(); goHome(); } });
   window.addEventListener('resize', () => { if (!st.ready) return; if (st.touring) { const k = st.tour; stop(); tour(k); } else jumpHome(); });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) hush(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { hush(); if (pv) { stopPreview(); syncPanel(); } } });
 
   /* ---------- 쉬는 동안: 눈 깜빡임, 두리번, 가끔 산책 ---------- */
   (function blink() { setTimeout(() => { [pet, ...$$('[data-pet-art]')].forEach(e => { e.classList.add('blink'); setTimeout(() => e.classList.remove('blink'), 130); }); blink(); }, 2200 + Math.random() * 2600); })();
@@ -2519,8 +2535,8 @@ const Companion = (() => {
     return `<div class="cpn"><div class="cpn-who" role="group" aria-label="코치 고르기">${G.map(k => `<button type="button" data-act="coach-g" data-id="${k}" aria-pressed="${g === k}" class="${g === k ? 'on' : ''}"><span class="cpn-fig" data-mood="${g === k ? 'happy' : 'smile'}" style="--aim:-46deg">${PetArt.svg(k)}</span><b>${COACHES[k].name}</b><small>${COACHES[k].label}</small><i class="cpn-chk" aria-hidden="true">${icon('check')}</i></button>`).join('')}</div>
     <h4 id="cpn-v" class="cpn-lb">목소리 톤</h4>
     <div class="cpn-tone">
-      <div class="cpn-seg" role="radiogroup" aria-labelledby="cpn-v">${VK.map(k => `<button type="button" role="radio" aria-checked="${v === k}" class="${v === k ? 'on' : ''}" data-act="voice-tone" data-v="${k}">${VSHORT[k]}</button>`).join('')}</div>
-      <button type="button" class="cpn-play${play ? ' playing' : ''}" data-act="voice-play" data-g="${g}" data-v="${v}" aria-pressed="${play}" aria-label="${nm} ${play ? '멈추기' : '들어보기'}">${icon(play ? 'stop' : 'play')}<span>${play ? '멈추기' : '들어보기'}</span></button>
+      <div class="cpn-seg" role="radiogroup" aria-labelledby="cpn-v" style="--i:${VK.indexOf(v)}">${VK.map(k => `<button type="button" role="radio" aria-checked="${v === k}" tabindex="${v === k ? 0 : -1}" class="${v === k ? 'on' : ''}" data-act="voice-tone" data-v="${k}">${VSHORT[k]}</button>`).join('')}</div>
+      <button type="button" class="cpn-play${play ? ' playing' : ''}" data-act="voice-play" data-g="${g}" data-v="${v}" aria-label="${nm} ${play ? '멈추기' : '들어보기'}">${icon(play ? 'stop' : 'play')}<span>${play ? '멈추기' : '들어보기'}</span></button>
     </div>
     <p class="cpn-cap" aria-live="polite">${pv ? esc(RECORDED[pv.g][pv.v].t.join(' ')) : VOICES[v].note}</p>
     ${S.coach.note ? `<p class="cpn-memo">${S.coach.note}</p>` : ''}
@@ -2530,26 +2546,41 @@ const Companion = (() => {
     </div>
   </div>`;
   };
-  function openPanel() { stop(); stopPreview(); Coach.stop(); Sheet.open({ label: '코치 설정', size: 'auto', cls: 'coachset', html: panelHtml, foot: '<button class="k-btn main" type="button" data-act="pet-again">다시 안내받기</button><p class="cpn-fine">서아·지안은 가상 캐릭터예요. 의료 진단이 아니에요.</p>' }); }
+  function openPanel() { stop(); stopPreview(); Coach.stop(); Sheet.open({ label: '코치 설정', size: 'auto', cls: 'coachset', html: panelHtml, foot: '<button class="k-btn main" type="button" data-act="pet-again">다시 안내받기</button><p class="cpn-fine">서아·지안은 가상 캐릭터예요. 의료 진단이 아니에요.</p>', onClose: stopPreview }); }
+  /* 고를 때마다 시트를 새로 그리지 않고 바뀐 곳만 고칩니다. 포커스·스크롤·전환 효과가 그대로 이어집니다 */
+  function syncPanel() {
+    const c = $('.k-sheet.coachset:not(.leave) .cpn'); if (!c) return;
+    const n = document.createElement('div'); n.innerHTML = panelHtml();
+    const same = (sel, attrs) => { const to = $$(sel, n); $$(sel, c).forEach((e, i) => attrs.forEach(a => { const v = to[i].getAttribute(a); if (v !== null && v !== e.getAttribute(a)) e.setAttribute(a, v); })); };
+    same('.cpn-who button', ['class', 'aria-pressed']); same('.cpn-fig', ['data-mood']); same('.cpn-seg', ['style']); same('.cpn-seg button', ['class', 'aria-checked', 'tabindex']); same('.cpn-play', ['class', 'data-g', 'data-v', 'aria-label']);
+    ['.cpn-play', '.cpn-cap'].forEach(sel => { const a = $(sel, c), b = $(sel, n); if (a.innerHTML !== b.innerHTML) a.innerHTML = b.innerHTML; });
+    $('[data-change="caption"]', c).checked = S.coach.caption; $('[data-change="sound"]', c).checked = !S.coach.mute;
+  }
   function stopPreview() { if (pv) { try { pv.a.pause(); } catch (e) {} pv = null; } }
   function preview(g, v) {
-    const same = pv && pv.id === g + v; stopPreview(); if (same) { Sheet.refresh(); return; }
-    const src = COACHES[g].audio[v], a = new Audio(src), me = (pv = { id: g + v, g, v, a }); a.onended = () => { if (pv === me) { pv = null; Sheet.refresh(); } }; a.onplaying = () => note('voice', { how: 'mp3', src, text: RECORDED[g][v].t.join(' '), panel: true });
-    a.play().catch(() => { if (pv === me) { pv = null; Sheet.refresh(); toast('이 기기에서 목소리를 재생하지 못했어요.'); } }); Sheet.refresh();
+    const same = pv && pv.id === g + v; stopPreview(); if (same) { syncPanel(); return; }
+    const src = COACHES[g].audio[v], a = new Audio(src), me = (pv = { id: g + v, g, v, a }); a.onended = () => { if (pv === me) { pv = null; syncPanel(); } }; a.onplaying = () => note('voice', { how: 'mp3', src, text: RECORDED[g][v].t.join(' '), panel: true });
+    a.play().catch(() => { if (pv === me) { pv = null; syncPanel(); toast('이 기기에서 목소리를 재생하지 못했어요.'); } }); syncPanel();
   }
   const muteUi = () => { const b = $('[data-call="mute"]'), t = $('[data-call-mute]'); if (b) { b.classList.toggle('muted', !!S.coach.mute); b.setAttribute('aria-pressed', !!S.coach.mute); } if (t) t.textContent = S.coach.mute ? '소리 켜기' : '소리 끄기'; };
   Object.assign(ACT, {
     'coach-set': () => openPanel(),
-    'coach-g': d => { stopPreview(); S.coach.g = d.id; dress(); Coach.compose(); Sheet.refresh(); },
-    'voice-pick': d => { stopPreview(); const g = S.coach.g; S.coach.g = d.g; S.coach.voice = d.v; if (g !== d.g) dress(); Coach.compose(); Sheet.refresh(); },
-    'voice-tone': d => { stopPreview(); S.coach.voice = d.v; Coach.compose(); Sheet.refresh(); },
+    'coach-g': d => { stopPreview(); S.coach.g = d.id; dress(); Coach.compose(); syncPanel(); },
+    'voice-pick': d => { stopPreview(); const g = S.coach.g; S.coach.g = d.g; S.coach.voice = d.v; if (g !== d.g) dress(); Coach.compose(); syncPanel(); },
+    'voice-tone': d => { stopPreview(); S.coach.voice = d.v; Coach.compose(); syncPanel(); },
     'voice-play': d => preview(d.g, d.v),
     'close-all': () => { stopPreview(); Sheet.closeAll(); },
     'pet-again': () => { const k = screenKey(); Sheet.closeAll(); stopPreview(); seen[k] = true; setTimeout(() => tour(k), reduced() ? 60 : 320); }
   });
   Coach.settings = openPanel;
   Coach.say = k => { if (SCRIPT[k]) tour(k); };
-  document.addEventListener('change', e => { if (e.target.dataset.change === 'sound') { S.coach.mute = !e.target.checked; muteUi(); if (S.coach.mute) { hush(); stopPreview(); Sheet.refresh(); } } if (e.target.dataset.change === 'caption' && !S.coach.caption) hideSay(); });
+  /* 목소리 톤: 라디오 그룹 방향키 */
+  document.addEventListener('keydown', e => {
+    const r = e.target.closest && e.target.closest('.cpn-seg [role="radio"]'); if (!r) return;
+    const at = VK.indexOf(r.dataset.v), to = { ArrowRight: at + 1, ArrowDown: at + 1, ArrowLeft: at - 1, ArrowUp: at - 1, Home: 0, End: VK.length - 1 }[e.key]; if (to === undefined) return;
+    e.preventDefault(); const k = VK[(to + VK.length) % VK.length]; ACT['voice-tone']({ v: k }); const b = $(`.cpn-seg [data-v="${k}"]`); if (b) b.focus();
+  });
+  document.addEventListener('change', e => { if (e.target.dataset.change === 'sound') { S.coach.mute = !e.target.checked; muteUi(); if (S.coach.mute) { hush(); stopPreview(); syncPanel(); } } if (e.target.dataset.change === 'caption' && !S.coach.caption) hideSay(); });
   /* 영통 소리 끄기 버튼: 원래 동작(S.coach.mute) 뒤에 하던 나레이션도 멈춥니다 */
   $('#call').addEventListener('click', e => { if (e.target.closest('[data-call="mute"]')) setTimeout(() => { if (S.coach.mute) hush(); }, 0); });
 
@@ -2694,7 +2725,7 @@ Coach.compose(); UI.renderCoach(); UI.render();
     if (k === 'capture') capture();
     else if (k === 'flip') { C.flip = !C.flip; if (window.matchMedia('(min-width:900px)').matches) { camWanted = true; openCam(); } else if (C.stream) openCam(); else setDemo(); }
     else if (k === 'mute') {
-      C.muted = !C.muted; b.classList.toggle('muted', C.muted); b.setAttribute('aria-pressed', C.muted);
+      C.muted = !S.coach.mute; b.classList.toggle('muted', C.muted); b.setAttribute('aria-pressed', C.muted);
       if (muteTxt) muteTxt.textContent = C.muted ? '소리 켜기' : '소리 끄기';
       S.coach.mute = C.muted; if (C.muted) { try { Coach.stop(); } catch (e) {} }
     }
@@ -2791,75 +2822,102 @@ a.cp-go{border-radius:14px!important}
 </style>
 
 <style id="coachsheet-css">
-/* ═══ 코치 설정 시트 · Apple iOS Settings × Toss 미니멀 (쿨 그레이 / 화이트 / 차콜) ═══ */
-.k-sheet.coachset{background:#F5F6F8;border-radius:28px 28px 0 0;overflow:hidden;box-shadow:0 -18px 44px -26px rgba(17,24,39,.30)}
-.k-sheet.coachset .k-head{grid-template-columns:1fr 44px;padding:18px 12px 8px 22px}
-.k-sheet.coachset .k-grab{top:8px;width:36px;height:4px;margin-left:-18px;border-radius:99px;background:#D5D9DE}
-.k-sheet.coachset .k-head .k-grab+.k-ib{display:none}
-.k-sheet.coachset .k-head h2{text-align:left;font-size:20px;line-height:26px;font-weight:700;letter-spacing:-.03em;color:#191F28}
-.k-sheet.coachset .k-head .k-ib[data-act="close-all"]{position:relative;justify-self:end;width:40px;height:40px;color:#191F28}
-.k-sheet.coachset .k-head .k-ib[data-act="close-all"]::before{content:'';position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#E5E8EB}
-.k-sheet.coachset .k-head .k-ib[data-act="close-all"] .ic{position:relative;width:15px;height:15px;stroke-width:2.4}
-.k-sheet.coachset .k-body{padding:6px 20px 16px;overflow-anchor:none;scroll-behavior:auto}
-.k-sheet.coachset .k-foot{flex-direction:column;align-items:stretch;gap:10px;border-top:0;background:#F5F6F8;padding:6px 20px calc(12px + env(safe-area-inset-bottom))}
-.k-sheet.coachset .k-foot .k-btn.main{flex:none;width:100%;min-height:50px;height:50px;border-radius:14px!important;background:#191F28;color:#fff;font-size:16px;font-weight:700;letter-spacing:-.02em}
-.k-sheet.coachset .k-foot .k-btn.main:active{background:#2F3845}
-@media (min-width:900px){.k-sheet.coachset .k-foot{padding-bottom:26px}}
+/* ═══ 코치 설정 시트 · Apple iOS Settings × Toss 미니멀 ═══
+   색: 바탕 #F5F6F8 / 카드 #FFF / 글자 #191F28 · 보조 #4E5968 / 면 #E5E8EB. 그림자와 장식 없이 면의 밝기 차로만 나눕니다
+   활자: 20 제목 · 16 이름과 버튼 · 15 본문 · 13 보조 · 12 각주.  좌우 정렬선은 모두 20px */
+.k-sheet.coachset{--focus:#191F28;background:#F5F6F8;border-radius:28px 28px 0 0;overflow:hidden}
+.k-sheet.coachset .k-head{grid-template-columns:1fr 44px;padding:20px 13px 8px 20px}
+.k-sheet.coachset .k-grab{top:8px;width:36px;height:4px;margin-left:-18px;border-radius:99px;background:#D1D6DB}
+.k-sheet.coachset .k-head .k-grab+span.k-ib{display:none}
+.k-sheet.coachset .k-head:has([data-act="close"]){grid-template-columns:44px 1fr 44px;padding-left:8px}
+.k-sheet.coachset .k-head h2{text-align:left;font-size:20px;line-height:28px;font-weight:700;letter-spacing:-.03em;color:#191F28}
+.k-sheet.coachset .k-head .k-ib[data-act="close-all"]{position:relative;color:#4E5968}
+.k-sheet.coachset .k-head .k-ib[data-act="close-all"]::before{content:'';position:absolute;inset:7px;border-radius:50%;background:#E5E8EB}
+.k-sheet.coachset .k-head .k-ib[data-act="close-all"] .ic{position:relative;width:14px;height:14px;stroke-width:2.6}
+.k-sheet.coachset .k-body{padding:4px 20px 20px;overflow-anchor:none;scroll-behavior:auto}
+.k-sheet.coachset .k-foot{flex-direction:column;align-items:stretch;gap:10px;border-top:0;background:#F5F6F8;padding:4px 20px calc(16px + env(safe-area-inset-bottom))}
+.k-sheet.coachset .k-foot .k-btn.main{flex:none;width:100%;min-height:50px;height:50px;border-radius:14px!important;background:#191F28;color:#fff;font-size:16px;font-weight:700;letter-spacing:-.02em;transition:background-color .15s ease}
+.k-sheet.coachset .k-foot .k-btn.main:active{background:#333D4B}
+@media (min-width:900px){.k-sheet.coachset .k-foot{padding-bottom:30px}}
 .coachset button{-webkit-tap-highlight-color:transparent}
 
-/* ② 코치 선택 — 테두리 없는 화이트 카드, 선택 시 차콜 2px 링 + 검정 체크 */
-.coachset .cpn-who{grid-template-columns:1fr 1fr;gap:10px;margin-top:0}
-.coachset .cpn-who button{position:relative;padding:14px 10px 15px;border:0;border-radius:18px;background:#fff;box-shadow:0 1px 2px rgba(17,24,39,.04);transition:box-shadow .2s ease,transform .2s ease}
-.coachset .cpn-who button:active{transform:scale(.985)}
+/* ① 코치: 흰 카드. 고른 쪽만 차콜 2px 링과 검정 체크 */
+.coachset .cpn-who{grid-template-columns:1fr 1fr;gap:10px;margin:0}
+.coachset .cpn-who button{position:relative;align-content:center;padding:16px 10px 14px;border:0;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 2px transparent;transition:box-shadow .2s ease}
 .coachset .cpn-who button.on{box-shadow:inset 0 0 0 2px #191F28}
-.coachset .cpn-fig{display:flex;justify-content:center;width:88px;padding-top:4px;margin:0 0 6px;transform:translateX(-4px);overflow:visible}
-.coachset .cpn-fig svg{display:block;width:100%;height:auto;overflow:visible}
+.coachset .cpn-fig{width:84px;margin:0 0 8px;transform:none}
 .coachset .cpn-who b{font-size:16px;line-height:22px;font-weight:700;letter-spacing:-.02em;color:#191F28}
-.coachset .cpn-who small{font-size:12.5px;line-height:17px;color:#6B7684}
-.cpn-chk{position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#191F28;color:#fff;opacity:0;transform:scale(.5);transition:opacity .18s ease,transform .22s cubic-bezier(.34,1.56,.64,1)}
+.coachset .cpn-who small{font-size:13px;line-height:18px;color:#4E5968}
+.cpn-chk{position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#191F28;color:#fff;opacity:0;transform:scale(.6);transition:opacity .16s ease,transform .2s ease}
 .cpn-who button.on .cpn-chk{opacity:1;transform:none}
 .cpn-chk .ic{width:13px;height:13px;stroke-width:2.8}
 
-/* ③ 목소리 톤 — iOS 세그먼트 컨트롤 + 미리듣기 알약 */
-.coachset .cpn h4.cpn-lb{font-size:13px;line-height:18px;font-weight:600;letter-spacing:-.01em;color:#6B7684;margin:20px 2px 8px}
+/* ② 목소리 톤: 흰 손잡이가 미끄러지는 iOS 세그먼트 + 들어보기 알약 */
+.coachset .cpn h4.cpn-lb{font-size:13px;line-height:18px;font-weight:600;letter-spacing:-.01em;color:#4E5968;margin:24px 0 8px}
 .coachset .cpn-tone{display:flex;align-items:center;gap:8px}
-.coachset .cpn-seg{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:2px;border-radius:11px;background:#E5E8EB}
-.coachset .cpn-seg button{height:36px;border-radius:9px;font-size:14px;font-weight:600;letter-spacing:-.02em;color:#6B7684;transition:background-color .18s ease,color .18s ease,box-shadow .18s ease}
-.coachset .cpn-seg button.on{background:#fff;color:#191F28;font-weight:700;box-shadow:0 1px 3px rgba(17,24,39,.12),0 0 0 .5px rgba(17,24,39,.04)}
-.coachset .cpn-play{display:inline-flex;align-items:center;justify-content:center;gap:3px;width:auto;height:40px;padding:0 14px 0 10px;border-radius:999px;background:#fff;color:#191F28;font-size:13.5px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;box-shadow:0 1px 2px rgba(17,24,39,.06);transition:background-color .18s ease,color .18s ease,transform .18s ease}
+.coachset .cpn-seg{position:relative;flex:1;min-width:0;display:grid;grid-template-columns:repeat(3,1fr);padding:0 2px;border-radius:12px;background:#E5E8EB}
+.coachset .cpn-seg::before{content:'';position:absolute;left:2px;top:2px;bottom:2px;width:calc((100% - 4px)/3);border-radius:10px;background:#fff;box-shadow:0 1px 2px rgba(25,31,40,.1);transform:translateX(calc(var(--i,0)*100%));transition:transform .26s cubic-bezier(.32,.72,0,1)}
+.coachset .cpn-seg button{position:relative;min-width:0;height:44px;border-radius:12px;text-align:center;font-size:15px;font-weight:500;letter-spacing:-.02em;color:#4E5968;transition:color .2s ease}
+.coachset .cpn-seg button.on{color:#191F28;font-weight:700}
+.coachset .cpn-seg button:focus-visible{outline-offset:-4px}
+.coachset .cpn-play{display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:none;width:98px;height:44px;border-radius:22px;background:#fff;color:#191F28;font-size:15px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;transition:background-color .18s ease,color .18s ease}
 .coachset .cpn-play .ic{width:14px;height:14px}
-.coachset .cpn-play:active{transform:scale(.96)}
+.coachset .cpn-play:active{background:#E5E8EB}
 .coachset .cpn-play.playing{background:#191F28;color:#fff}
-.coachset .cpn-cap{margin:9px 2px 0;min-height:17px;font-size:12px;line-height:17px;font-weight:500;letter-spacing:-.01em;color:#8B95A1}
-.coachset .cpn-cap:empty{display:none}
-.coachset .cpn-memo{margin:4px 2px 0;font-size:12px;line-height:17px;color:#8B95A1}
+/* 미리듣기 자막이 두 줄이 되어도 시트 높이가 흔들리지 않게 두 줄 자리를 잡아 둡니다 */
+.coachset .cpn-cap{margin:8px 0 0;min-height:36px;font-size:13px;line-height:18px;font-weight:500;letter-spacing:-.02em;color:#4E5968;text-wrap:pretty}
+.coachset .cpn-memo{margin:4px 0 0;font-size:13px;line-height:18px;color:#4E5968}
 
-/* ④ 옵션 그룹 — 단일 화이트 라운드 카드 + 알약 토글 */
-.coachset .cpn-tog{margin-top:20px;background:#fff;border:0;border-radius:16px;padding:0 16px;box-shadow:0 1px 2px rgba(17,24,39,.04)}
-.coachset .cpn-tog .switch{min-height:54px;margin:0;font-size:15px;font-weight:600;letter-spacing:-.02em;color:#191F28;user-select:none;-webkit-user-select:none}
-.coachset .cpn-tog .switch+.switch::before{content:'';position:absolute;left:0;right:0;top:0;height:1px;background:#E5E8EB;transform:scaleY(.5);transform-origin:50% 0}
-.coachset .switch input{right:0;width:46px;height:28px}
-.coachset .switch i{flex:none;width:46px;height:28px;border-radius:999px;background:#E5E8EB;transition:background-color .22s ease}
-.coachset .switch i::after{left:2px;top:2px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(17,24,39,.18),0 0 0 .5px rgba(17,24,39,.04);transition:transform .22s cubic-bezier(.4,0,.2,1),background-color .22s ease}
+/* ③ 옵션: 흰 카드 하나, 글자 시작점에서 오른쪽 끝까지 가는 iOS 구분선, 46×28 알약 토글 */
+.coachset .cpn-tog{margin-top:8px;padding:0 16px;border-radius:16px;background:#fff;overflow:hidden}
+.coachset .cpn-tog .switch{min-height:54px;margin:0;font-size:16px;font-weight:500;letter-spacing:-.02em;color:#191F28;user-select:none;-webkit-user-select:none}
+.coachset .cpn-tog .switch+.switch::before{content:'';position:absolute;left:0;right:-16px;top:0;height:1px;background:#D1D6DB;transform:scaleY(.5);transform-origin:50% 0}
+.coachset .switch input{right:0;width:46px;height:28px;cursor:pointer}
+.coachset .switch i{flex:none;width:46px;height:28px;border-radius:999px;background:#D1D6DB;transition:background-color .22s ease}
+.coachset .switch i::after{left:2px;top:2px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(25,31,40,.16);transition:transform .22s cubic-bezier(.32,.72,0,1)}
 .coachset .switch input:checked+i{background:#191F28}
 .coachset .switch input:checked+i::after{transform:translateX(18px);background:#fff}
 
-/* ⑤ 각주 */
-.coachset .cpn-fine{margin:0;padding:0 4px;text-align:center;font-size:11px;line-height:16px;letter-spacing:-.01em;color:#A0A8B3}
+/* ④ 각주 */
+.coachset .cpn-fine{margin:0;text-align:center;font-size:12px;line-height:16px;letter-spacing:-.01em;color:#626C7A}
+
+/* 낮은 화면(아이폰 SE 등): 코치 카드를 가로로 눕혀 토글까지 스크롤 없이 보이게 */
+@media (max-width:899px) and (max-height:720px){
+  .k-sheet.coachset .k-head{padding-top:14px;padding-bottom:0}
+  .k-sheet.coachset .k-body{padding-bottom:12px}.k-sheet.coachset .k-foot{gap:8px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+  .coachset .cpn-who button{grid-template-columns:44px 1fr;grid-template-rows:auto auto;gap:0 10px;justify-items:start;padding:10px 12px;text-align:left}
+  .coachset .cpn-fig{grid-row:1/3;width:44px;margin:0}.coachset .cpn-who b{align-self:end;line-height:20px}.coachset .cpn-who small{align-self:start}
+  .cpn-chk{top:8px;right:8px;width:18px;height:18px}.cpn-chk .ic{width:11px;height:11px}
+  .coachset .cpn h4.cpn-lb{margin:14px 0 6px}.coachset .cpn-cap{margin-top:6px}.coachset .cpn-tog{margin-top:6px}.coachset .cpn-tog .switch{min-height:48px}
+}
+/* PC 프레임: 스크롤한 채 시트를 열면 상태바가 투명해져 본문 글자와 시계가 겹치던 문제. 스크림을 얹은 바탕색으로 막되, 꽉 찬 시트의 윗변(44px)은 덮지 않습니다 */
+@media (min-width:900px){.pcl-bezel:has(#sheet-root.on):has(.app[data-scrolled]:not(.call)) .pcl-ip-top{background:#918382;clip-path:inset(0 0 8px)}}
 </style>
 <style id="muse-fix-css">
 /* ═══ 뮤즈(Muse) 실사 모델 드레이핑 + 미니어처 스티커 ═══ */
 .pet-svg.muse .muse-aim{transform-origin:60px 147px;transform:rotate(var(--tilt,0deg));transition:transform .34s cubic-bezier(.34,1.5,.64,1)}
 .pet-svg.muse image{filter:drop-shadow(0 2px 2px rgba(43,20,32,.14))}
+.coachset .pet-svg.muse image{filter:none}
 .pet.poke .pet-svg.muse .muse-aim,.pet.wave .pet-svg.muse .muse-aim{animation:petWave .62s ease-in-out infinite}
 .pet.hop .pet-svg.muse .muse-aim{transform:rotate(calc(var(--tilt,0deg) + 5deg))}
-/* 퍼스널컬러: 인형 얼굴 삭제 → 실사 모델 + 드레이핑 컬러 (배경·하단 천 색만 부드럽게 바뀜) */
-.cface.model{background-color:var(--drape,#C9CDD6);transition:background-color .45s ease;border-radius:0!important;margin-left:calc(var(--pad)*-1);margin-right:calc(var(--pad)*-1);height:360px!important;margin-top:14px;overflow:hidden;position:relative}
-.cface.model::before{content:'';position:absolute;inset:0;background:radial-gradient(120% 78% at 50% 18%,rgba(255,255,255,.42),rgba(255,255,255,0) 62%);pointer-events:none;z-index:1}
-.cface.model .cf-model{position:absolute;left:50%;bottom:-32%;height:132%;width:auto;max-width:none;transform:translateX(-50%);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%);user-select:none;-webkit-user-drag:none;z-index:0}
-.cface.model .cf-cloth{position:absolute;left:-14%;right:-14%;bottom:-2px;height:19%;z-index:2;background:var(--drape,#C9CDD6);border-radius:50% 50% 0 0/46% 46% 0 0;box-shadow:0 -12px 18px -10px rgba(20,16,12,.38),inset 0 12px 16px -8px rgba(255,255,255,.34),inset 0 -26px 34px -18px rgba(0,0,0,.24);transition:background-color .45s ease}
-.cface.model .cf-cloth::after{content:'';position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(100deg,rgba(255,255,255,0) 0 16px,rgba(0,0,0,.06) 16px 21px,rgba(255,255,255,.08) 21px 30px);mix-blend-mode:soft-light;opacity:.65;pointer-events:none}
-.cf-try{display:flex;align-items:center;gap:9px;margin-top:12px;padding:0 2px}.cf-try button{width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(20,16,12,.08),0 1px 2px rgba(20,16,12,.10);transition:box-shadow .2s ease,transform .2s ease}.cf-try button:active{transform:scale(.94)}.cf-try button.on{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--ink)}.cf-try span{margin-left:2px;font-size:12.5px;font-weight:600;color:var(--ink3);letter-spacing:-.01em}
+/* 퍼스널컬러: 배경색과 어깨의 색 천만 바뀌고 얼굴색은 그대로입니다.
+   사진 한 장을 두 겹으로 씁니다. 아래(.cf-base)는 곱하기로 깔아 스튜디오 배경이 천 색을 받고, 위는 인물만 남기는 마스크로 피부와 머리색을 지킵니다 */
+.cface.model{--cf-h:374px;isolation:isolate;background-color:var(--drape,#C9CDD6);transition:background-color .45s ease;border-radius:0!important;margin-left:calc(var(--pad)*-1);margin-right:calc(var(--pad)*-1);height:360px!important;margin-top:14px;overflow:hidden;position:relative}
+.cface.model::before{content:'';position:absolute;inset:0;background:radial-gradient(90% 74% at 50% 34%,rgba(255,255,255,.34),rgba(255,255,255,0) 72%);pointer-events:none}
+.cface.model .cf-model{position:absolute;left:50%;top:8px;width:calc(var(--cf-h)*.75);height:var(--cf-h);max-width:none;transform:translateX(-50%);user-select:none;-webkit-user-select:none;-webkit-user-drag:none;-webkit-mask:url("data:image/webp;base64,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XN4CyTeuy5WzX7f/vq5Adj26UsLKgncjEy2982AJx6rORzUFnWjJ1WvTFTztYCLCFISiJgu7jyKNVr2Y1ZmCU0Lp1bOWJexp/1fPGx9IjTs3pogHq1Wd7w1rCmYJeYtuPjvBturV+WxEU5CLGkrPvj64H7e0bve9py6f+B+ShbWz25b1gSHr1bI+0RPRup5oeMjMru1Vblst6x1ptW6r+8WJTErXFEJE1ULJdGF2bX2v4smtZ98rzk+MZ1Jhbz45omnhcCqdyWQK49lMJpWKhHXPQpWo2jvCFDLlP//5P08oAFZQOCBkAQAAsCgAnQEqUAHAAT9xuNlltK8rpyAIApAuCWkKFsi2W/IAnsA99snIe+2ThUQyIiIiGREREQ5xEQiIiIhkREREOcREIiIiIZERERDnERCIiIiGREREQ5xEQiIiIhkREREOcREIiIiIZERERDnERCIiIiGREREQ5xEQiIiIhkREREOcREIiIiIZERERDnERCIiIiGREREQ5xEQiIiIhkREREOcREIiIiIZERERDnERCIiIiGREREQ5xEQiIiIhkREREOcREIiIiIZERERDnERCIiIiGREREQ5xEQiIiIhkREREOcREIiIiIZERERDnERCIiIiGREREQ5xEQiIiIhkREREOcREIiIiIZERERDnERCIiIiGREREQ5xEQiIiIhkREREOcREIiIiIZERERDnERCIiIiGREREQ5xEQiIiIhkREREOcREIiIiIZERERDIAAD+/g74AAAAAAAAAAAAAAAAAAAAAAA=") 0 0/100% 100% no-repeat;mask:url("data:image/webp;base64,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XN4CyTeuy5WzX7f/vq5Adj26UsLKgncjEy2982AJx6rORzUFnWjJ1WvTFTztYCLCFISiJgu7jyKNVr2Y1ZmCU0Lp1bOWJexp/1fPGx9IjTs3pogHq1Wd7w1rCmYJeYtuPjvBturV+WxEU5CLGkrPvj64H7e0bve9py6f+B+ShbWz25b1gSHr1bI+0RPRup5oeMjMru1Vblst6x1ptW6r+8WJTErXFEJE1ULJdGF2bX2v4smtZ98rzk+MZ1Jhbz45omnhcCqdyWQK49lMJpWKhHXPQpWo2jvCFDLlP//5P08oAFZQOCBkAQAAsCgAnQEqUAHAAT9xuNlltK8rpyAIApAuCWkKFsi2W/IAnsA99snIe+2ThUQyIiIiGREREQ5xEQiIiIhkREREOcREIiIiIZERERDnERCIiIiGREREQ5xEQiIiIhkREREOcREIiIiIZERERDnERCIiIiGREREQ5xEQiIiIhkREREOcREIiIiIZERERDnERCIiIiGREREQ5xEQiIiIhkREREOcREIiIiIZERERDnERCIiIiGREREQ5xEQiIiIhkREREOcREIiIiIZERERDnERCIiIiGREREQ5xEQiIiIhkREREOcREIiIiIZERERDnERCIiIiGREREQ5xEQiIiIhkREREOcREIiIiIZERERDnERCIiIiGREREQ5xEQiIiIhkREREOcREIiIiIZERERDnERCIiIiGREREQ5xEQiIiIhkREREOcREIiIiIZERERDIAAD+/g74AAAAAAAAAAAAAAAAAAAAAAA=") 0 0/100% 100% no-repeat}
+.cface.model .cf-base{mix-blend-mode:multiply;filter:grayscale(1) brightness(1.3);-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 6%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 6%);mask-composite:intersect}
+.cface.model .cf-cloth{position:absolute;left:50%;bottom:0;width:480px;height:100px;margin-left:-240px;overflow:visible;filter:drop-shadow(0 -2px 4px rgba(30,18,12,.2))}
+.cface.model .cf-fill{fill:var(--drape,#C9CDD6);transition:fill .45s ease}
+/* 천 색 대 보기: 보이는 원은 34px 그대로, 누르는 자리는 44px */
+.cf-try{display:flex;align-items:center;gap:2px;margin:10px 0 0 -5px}
+.cf-try button{position:relative;flex:none;width:44px;height:44px;border:5px solid transparent;border-radius:50%;background-clip:padding-box!important;transition:transform .2s ease}
+.cf-try button::before,.cf-try button::after{content:'';position:absolute;border-radius:50%;pointer-events:none}
+.cf-try button::before{inset:0;box-shadow:inset 0 0 0 1px rgba(20,16,12,.12)}
+.cf-try button::after{inset:-4px;border:2px solid var(--ink);opacity:0;transition:opacity .2s ease}
+.cf-try button.on::after{opacity:1}
+.cf-try button:active{transform:scale(.94)}
+.cf-try button:focus-visible{outline-offset:1px}
+.cf-try span{margin-left:6px;font-size:13px;line-height:18px;font-weight:600;color:var(--ink3);letter-spacing:-.01em}
 </style>
 </body>
 </html>
