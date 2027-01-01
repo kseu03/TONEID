@@ -302,9 +302,9 @@ h1{font-size:26px;line-height:35px;font-weight:var(--h-fw);letter-spacing:-.035e
   body{display:block;min-height:0;background:var(--desk)}
   .pcl{--s:1;display:grid;position:relative;width:100%;min-height:100vh;color:var(--ink)}.lp{display:block;min-width:0}
   .pcl-stage{display:grid;place-items:center;min-width:0}.pcl-fit{display:block;width:calc(414px*var(--s));height:calc(868px*var(--s))}
-  .pcl-bezel{position:relative;display:block;width:414px;height:868px;padding:12px;border-radius:58px;background:var(--fr,linear-gradient(145deg,#F4F5F6,#C9CDD2 45%,#E9EBED));box-shadow:inset 0 0 0 1px var(--fr-hi,rgba(255,255,255,.7)),inset 0 0 0 2.500px var(--fr-lo,#A9AFB6),inset 0 0 0 5px #0E0F12,var(--fr-shadow,0 24px 48px -22px rgba(20,26,30,.34));transform:scale(var(--s));transform-origin:0 0}
-  .pcl-bezel::before,.pcl-btn-vol{content:'';display:block;position:absolute;left:-3.500px;width:3.500px;border-radius:2px 0 0 2px;background:var(--fr-btn,linear-gradient(180deg,#D9DCE0,#9EA4AB))}.pcl-bezel::before{top:128px;height:28px}.pcl-btn-vol{top:178px;height:50px;box-shadow:0 64px 0 0 var(--fr-lo,#A9AFB6)}
-  .pcl-bezel::after{content:'';position:absolute;right:-3.500px;top:190px;width:3.500px;height:78px;border-radius:0 2px 2px 0;background:var(--fr-btn,linear-gradient(180deg,#D9DCE0,#9EA4AB))}
+  .pcl-bezel{position:relative;display:block;width:414px;height:868px;padding:12px;border-radius:56px;background:linear-gradient(145deg,#F28A4E 0%,#DF672B 28%,#C9531E 68%,#EA7E42 100%);box-shadow:inset 0 0 0 1px rgba(255,212,184,.65),inset 0 0 0 2.500px #B14515,inset 0 0 0 5px #0E0F12,0 26px 52px -20px rgba(34,18,10,.34),0 8px 20px -8px rgba(17,19,23,.18);transform:scale(var(--s));transform-origin:0 0}
+  .pcl-bezel::before,.pcl-btn-vol{content:'';display:block;position:absolute;left:-3.500px;width:3.500px;border-radius:2px 0 0 2px;background:linear-gradient(180deg,#F5965E,#BF4B1B)}.pcl-bezel::before{top:128px;height:26px}.pcl-btn-vol{top:174px;height:48px;pointer-events:none;box-shadow:0 62px 0 0 #D65E25}
+  .pcl-bezel::after{content:'';position:absolute;right:-3.500px;top:186px;width:3.500px;height:78px;border-radius:0 2px 2px 0;background:linear-gradient(180deg,#F5965E,#BF4B1B);box-shadow:0 278px 0 -.500px #B9491B}
   .pcl-bezel .app{border-radius:46px;box-shadow:0 0 0 2px #0E0F12}
   .pcl-ip-top{position:absolute;left:12px;right:12px;top:12px;height:52px;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 30px;border-radius:46px 46px 0 0;pointer-events:none;color:var(--ink);font-size:16px;font-weight:600;line-height:1;transition:background .2s,color .2s}
   .pcl-bezel:has(.app[data-scrolled]:not(.call)) .pcl-ip-top{background:var(--bg)}.pcl-bezel:has(.app.call) .pcl-ip-top{color:#fff}.pcl-bezel:has(#sheet-root.on) .pcl-ip-top{background:none}
@@ -483,7 +483,7 @@ h1{font-size:34px;line-height:44px}.sec{font-size:26px;line-height:35px;margin-b
 
 /* PC: 지면 한 장. 제호가 화면 폭을 꽉 채우고 폰이 그 위에 놓입니다 */
 @media (min-width:900px){
-  :root{--desk:#F6F2E4;--fr:linear-gradient(145deg,#6B3A50,#3C1C2C 42%,#532A3E);--fr-hi:rgba(255,220,232,.3);--fr-lo:#2A121E;--fr-btn:linear-gradient(180deg,#6B3A50,#341726);--fr-shadow:0 40px 60px -34px rgba(43,20,32,.55)}
+  :root{--desk:#F6F2E4}
   .pcl{overflow:hidden;grid-template-columns:minmax(0,1.420fr) minmax(0,1fr) calc(414px*var(--s)*.93 + 40px) clamp(40px,5.600vw,96px);grid-template-rows:minmax(calc(100vh - 92px),auto) auto}
   .pcl-fit{width:calc(414px*var(--s)*.93);height:calc(868px*var(--s)*.93)}.pcl-bezel{transform:scale(calc(var(--s)*.93))}.pcl-stage{grid-area:1/3;place-items:center end;z-index:3}
   .pcl-bezel:has(.app:not([data-scrolled]):not(.call) .r131-hero.has-face):not(:has(#sheet-root.on)) .pcl-ip-top{color:#FFF9EF}
@@ -2000,8 +2000,11 @@ function openCompare() {
 function vColor() {
   const t = toneResult(), I = t.info, pos = clamp((S.stat.temp - 0.08) / 0.24, 0.04, 0.96) * 100;
   const list = ['cushion', 'bb'].flatMap(c => ranked(c).slice(0, 2)).map(p => { const s = recShade(p); return `<button data-act="product" data-id="${p.id}">${pimg(p)}<span><small>${p.brand} · 궁합도 ${match(p)}%</small><b>${p.name.replace(/ SPF.*/, '')}</b></span><span class="code"><i style="background:${s.swatch}"></i>${s.code}</span></button>`; }).join('');
-  const fc = `<div class="cface ${S.source ? 'photo' : ''}"><canvas id="drape" width="720" height="920" role="img" aria-label="색 천을 댄 얼굴"></canvas></div>`;
-  if (!S.unlocked) return `<div class="in"><h1>${UNDER[t.under]}톤 ${t.depth}호대</h1><p class="subt">${S.basis === '내 사진' ? '내 사진' : '예시 피부'} 기준이에요.</p>${fc}<div class="ax"><div class="ln"><i style="left:${pos}%;--me:${S.skinHex}"></i></div><p><span class="${t.warm ? '' : 'hot'}">쿨톤</span><span class="${t.warm ? 'hot' : ''}">웜톤</span></p></div>${S.yellow ? '<p class="hint">조명이 노란 편이라 실제보다 따뜻하게 나올 수 있어요.</p>' : ''}</div>
+  /* 예시 피부일 때는 3D 인형 그림 대신 뮤즈(Muse) 실사 모델 사진 위에 드레이핑 색 천만 바꿔 끼웁니다. 내 사진이 있으면 내 사진을 그대로 씁니다 */
+  const fc = S.source
+    ? `<div class="cface photo"><canvas id="drape" width="720" height="920" role="img" aria-label="색 천을 댄 내 사진"></canvas></div>`
+    : `<div class="cface model" style="--drape:${C.drape || '#C9CDD6'}"><img class="cf-model" src="assets/muse/model.webp" alt="퍼스널컬러 진단 예시 모델" draggable="false"><i class="cf-cloth" aria-hidden="true"></i></div>`;
+  if (!S.unlocked) return `<div class="in"><h1>${UNDER[t.under]}톤 ${t.depth}호대</h1><p class="subt">${S.basis === '내 사진' ? '내 사진' : '예시 피부'} 기준이에요.</p>${fc}<div class="cf-try" role="group" aria-label="드레이핑 천 색 대 보기">${['#E2D2BF','#C9CDD6','#D9B7AE','#C5D1C3'].map(h => `<button type="button" data-act="c-drape" data-id="${h}" class="${(C.drape || '#C9CDD6') === h ? 'on' : ''}" style="background:${h}" aria-label="천 색 ${h} 대 보기" aria-pressed="${(C.drape || '#C9CDD6') === h}"></button>`).join('')}<span>천 색 대 보기</span></div><div class="ax"><div class="ln"><i style="left:${pos}%;--me:${S.skinHex}"></i></div><p><span class="${t.warm ? '' : 'hot'}">쿨톤</span><span class="${t.warm ? 'hot' : ''}">웜톤</span></p></div>${S.yellow ? '<p class="hint">조명이 노란 편이라 실제보다 따뜻하게 나올 수 있어요.</p>' : ''}</div>
     <div class="band"></div><div class="in"><h2 class="sec">어울리는 색 12가지</h2><div class="g12">${t.palette.map(h => `<span style="background:${grayHex(h)}"></span>`).join('')}</div><p class="hint">정식 오픈 뒤 결제하면 계절 타입과 12가지 색을 볼 수 있어요.</p></div><div class="band"></div><div class="in"><h2 class="sec">예상 호수</h2><div class="sh">${list}</div><p class="hint">사진 색으로 고른 예상이에요. 추천 호수 확정은 유료 결과에서 준비 중이에요.</p></div><div class="payfix"><button class="btn" data-act="pay">전체 결과 보기 4,900원 · 준비 중</button></div>${footHtml()}`;
   return `<div class="in"><h1>${t.name}</h1><p class="subt">${I.word} 색이 잘 받아요. 눌러서 대 보세요.</p>${fc}<div class="g12 ${C.pop ? 'pop' : ''}" style="margin-top:14px">${t.palette.map((h, i) => `<button data-act="c-drape" data-id="${h}" class="${C.drape === h ? 'on' : ''}" style="background:${h};--i:${i}" aria-label="${h} 색 대 보기"></button>`).join('')}</div></div>
     <div class="band"></div><div class="in"><h2 class="sec">내 추천 호수</h2><p class="hint" style="margin:-6px 0 8px">${UNDER[t.under]}톤 ${t.depth}호대 기준</p><div class="sh">${list}</div><div style="margin-top:12px">${adHtml()}</div></div>
@@ -2033,7 +2036,7 @@ const baseIng = ACT.ing;
 Object.assign(ACT, {
   'c-tab': d => { S.view = d.id; pip.classList.remove('open'); Coach.scene(d.id === 'home' && S.phase === 'done' ? 'result' : d.id === 'color' && S.unlocked ? 'unlocked' : d.scene); UI.render(true); },
   'c-cat': d => { S.view = 'routine'; S.cat = d.id; Coach.scene('routine'); UI.render(true); },
-  'c-drape': d => { C.drape = d.id; UI.render(); page.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' }); },
+  'c-drape': d => { C.drape = d.id; const f = $('.cface.model'); if (f) f.style.setProperty('--drape', d.id); const cv = $('#drape'); if (cv) drapeCloth(cv, d.id); $$('.g12 button,.wear button').forEach(b => { if (b.dataset.act === 'c-drape') b.classList.toggle('on', b.dataset.id === d.id); }); if (!f && !cv) UI.render(); page.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' }); },
   'c-compare': () => openCompare(), 'c-clear': () => { S.dict.cmp = []; Sheet.closeAll(); UI.render(); },
   ing: d => { C.recent = [d.id, ...C.recent.filter(i => i !== d.id)].slice(0, 6); baseIng(d); }
 });
@@ -2151,7 +2154,9 @@ const PetArt = (() => {
   const figure = a => `<g class="pp-back">${a.back}</g><g class="pp-legs">${a.legs}</g><g class="pp-arm">${a.arm}</g><g class="pp-body">${a.body}</g><g class="pp-head"><g class="pp-hb">${a.head}</g></g>${wand}`;
   const ART = { f: SEOA, m: JIAN };
   /* halo: 같은 그림을 흰 테두리로 한 번 더. 움직임 클래스가 같아서 테두리도 함께 움직입니다 */
-  const svg = (g, c = '') => `<svg class="pet-svg pet-${g} ${c}" viewBox="0 0 120 150" aria-hidden="true" focusable="false"><g class="pp-all"><g class="pp-halo">${figure(ART[g])}</g><g class="pp-art">${figure(ART[g])}</g></g></svg>`;
+  /* 뮤즈(Muse)에서 뽑은 실사풍 미니어처 스티커(투명 배경). 원래 지휘봉 그룹(.pp-aim)은 스티커가 대상 쪽으로 살짝 기우는 움직임으로 이어받습니다 */
+  const MUSE = { f: 'assets/muse/seoa-cut.webp', m: 'assets/muse/jian-cut.webp' };
+  const svg = (g, c = '') => `<svg class="pet-svg pet-${g} muse ${c}" viewBox="0 0 120 150" aria-hidden="true" focusable="false"><g class="pp-all"><g class="pp-art muse-aim"><image href="${MUSE[g]}" x="6" y="2" width="108" height="148" preserveAspectRatio="xMidYMid meet"/></g><g data-tip><circle class="c-tip" r="0" fill="none" stroke="none"/></g></g></svg>`;
   return { svg };
 })();
 /* ==========================================================================
@@ -2213,6 +2218,7 @@ const Companion = (() => {
   }
   function setAim(deg, len) {
     st.aim = deg; st.len = clamp(len, LMIN, LMAX); pet.style.setProperty('--aim', deg.toFixed(1) + 'deg');
+    pet.style.setProperty('--tilt', (Math.cos(deg * Math.PI / 180) * 7).toFixed(1) + 'deg');
     $$('[data-stick]', body).forEach(l => l.setAttribute('x2', (104 + st.len).toFixed(1)));
     $$('[data-tip]', body).forEach(g => g.setAttribute('transform', `translate(${(104 + st.len).toFixed(1)} 101)`));
   }
@@ -2507,15 +2513,24 @@ const Companion = (() => {
   /* ---------- 컴패니언 패널 ---------- */
   let pv = null;
   const G = ['f', 'm'], VK = ['calm', 'clear', 'warm'];
-  const panelHtml = () => `<div class="cpn"><div class="cpn-who" role="group" aria-label="코치 고르기">${G.map(g => `<button type="button" data-act="coach-g" data-id="${g}" aria-pressed="${S.coach.g === g}" class="${S.coach.g === g ? 'on' : ''}"><span class="cpn-fig" data-mood="${S.coach.g === g ? 'happy' : 'smile'}" style="--aim:-46deg">${PetArt.svg(g)}</span><b>${COACHES[g].name}</b><small>${COACHES[g].label}</small><i class="cpn-chk" aria-hidden="true">${icon('check')}</i></button>`).join('')}</div>
-    <h4 id="cpn-v">목소리</h4><ul class="cpn-voc" aria-labelledby="cpn-v">${G.flatMap(g => VK.map(v => { const on = S.coach.g === g && S.coach.voice === v, n = `${COACHES[g].name} ${VOICES[v].name}`, play = pv && pv.id === g + v; return `<li class="${on ? 'on' : ''}"><button type="button" class="cpn-pick" data-act="voice-pick" data-g="${g}" data-v="${v}" aria-pressed="${on}"><i></i><b>${n}</b><small>${VOICES[v].note}</small></button><button type="button" class="cpn-play${play ? ' playing' : ''}" data-act="voice-play" data-g="${g}" data-v="${v}" aria-label="${n} ${play ? '멈추기' : '들어 보기'}">${icon(play ? 'stop' : 'play')}</button></li>`; })).join('')}</ul>
-    <p class="cpn-cap" aria-live="polite">${pv ? esc(RECORDED[pv.g][pv.v].t.join(' ')) : ''}</p>
-    <div class="cpn-tog">
-      <label class="switch"><span>자막 보기</span><input type="checkbox" data-change="caption" ${S.coach.caption ? 'checked' : ''}><i></i></label>
-      <label class="switch"><span>소리 켜기</span><input type="checkbox" data-change="sound" ${S.coach.mute ? '' : 'checked'}><i></i></label>
+  const VSHORT = { calm: '차분', clear: '또렷', warm: '다정' };
+  const panelHtml = () => {
+    const g = S.coach.g, v = S.coach.voice, play = !!(pv && pv.id === g + v), nm = `${COACHES[g].name} ${VOICES[v].name}`;
+    return `<div class="cpn"><div class="cpn-who" role="group" aria-label="코치 고르기">${G.map(k => `<button type="button" data-act="coach-g" data-id="${k}" aria-pressed="${g === k}" class="${g === k ? 'on' : ''}"><span class="cpn-fig" data-mood="${g === k ? 'happy' : 'smile'}" style="--aim:-46deg">${PetArt.svg(k)}</span><b>${COACHES[k].name}</b><small>${COACHES[k].label}</small><i class="cpn-chk" aria-hidden="true">${icon('check')}</i></button>`).join('')}</div>
+    <h4 id="cpn-v" class="cpn-lb">목소리 톤</h4>
+    <div class="cpn-tone">
+      <div class="cpn-seg" role="radiogroup" aria-labelledby="cpn-v">${VK.map(k => `<button type="button" role="radio" aria-checked="${v === k}" class="${v === k ? 'on' : ''}" data-act="voice-tone" data-v="${k}">${VSHORT[k]}</button>`).join('')}</div>
+      <button type="button" class="cpn-play${play ? ' playing' : ''}" data-act="voice-play" data-g="${g}" data-v="${v}" aria-pressed="${play}" aria-label="${nm} ${play ? '멈추기' : '들어보기'}">${icon(play ? 'stop' : 'play')}<span>${play ? '멈추기' : '들어보기'}</span></button>
     </div>
-    ${S.coach.note ? `<p class="hint">${S.coach.note}</p>` : ''}<p class="hint">서아와 지안은 실제 사람이 아닌 가상 캐릭터예요. 의료인이 아니고, 성분표와 내 지표만 보고 설명해요.</p></div>`;
-  function openPanel() { stop(); stopPreview(); Coach.stop(); Sheet.open({ label: '코치 설정', size: 'auto', cls: 'coachset', html: panelHtml, foot: '<button class="k-btn main" type="button" data-act="pet-again">이 화면 다시 안내받기</button>' }); }
+    <p class="cpn-cap" aria-live="polite">${pv ? esc(RECORDED[pv.g][pv.v].t.join(' ')) : VOICES[v].note}</p>
+    ${S.coach.note ? `<p class="cpn-memo">${S.coach.note}</p>` : ''}
+    <div class="cpn-tog">
+      <label class="switch"><span>자막 표시</span><input type="checkbox" data-change="caption" ${S.coach.caption ? 'checked' : ''}><i></i></label>
+      <label class="switch"><span>음성 안내</span><input type="checkbox" data-change="sound" ${S.coach.mute ? '' : 'checked'}><i></i></label>
+    </div>
+  </div>`;
+  };
+  function openPanel() { stop(); stopPreview(); Coach.stop(); Sheet.open({ label: '코치 설정', size: 'auto', cls: 'coachset', html: panelHtml, foot: '<button class="k-btn main" type="button" data-act="pet-again">다시 안내받기</button><p class="cpn-fine">서아·지안은 가상 캐릭터예요. 의료 진단이 아니에요.</p>' }); }
   function stopPreview() { if (pv) { try { pv.a.pause(); } catch (e) {} pv = null; } }
   function preview(g, v) {
     const same = pv && pv.id === g + v; stopPreview(); if (same) { Sheet.refresh(); return; }
@@ -2527,7 +2542,9 @@ const Companion = (() => {
     'coach-set': () => openPanel(),
     'coach-g': d => { stopPreview(); S.coach.g = d.id; dress(); Coach.compose(); Sheet.refresh(); },
     'voice-pick': d => { stopPreview(); const g = S.coach.g; S.coach.g = d.g; S.coach.voice = d.v; if (g !== d.g) dress(); Coach.compose(); Sheet.refresh(); },
+    'voice-tone': d => { stopPreview(); S.coach.voice = d.v; Coach.compose(); Sheet.refresh(); },
     'voice-play': d => preview(d.g, d.v),
+    'close-all': () => { stopPreview(); Sheet.closeAll(); },
     'pet-again': () => { const k = screenKey(); Sheet.closeAll(); stopPreview(); seen[k] = true; setTimeout(() => tour(k), reduced() ? 60 : 320); }
   });
   Coach.settings = openPanel;
@@ -2774,58 +2791,75 @@ a.cp-go{border-radius:14px!important}
 </style>
 
 <style id="coachsheet-css">
-/* ═══ 코치 설정 시트 · iOS 라운드 카드와 알약 토글 ═══ */
-.k-sheet.coachset{border-radius:28px 28px 0 0;overflow:hidden;box-shadow:0 -1px 0 rgba(43,20,32,.05),0 -22px 48px -28px rgba(43,20,32,.42)}
-.k-sheet.coachset .k-head{padding:14px 10px 7px}
-.k-sheet.coachset .k-grab{top:7px;width:38px;height:4.5px;margin-left:-19px;border-radius:99px;background:rgba(43,20,32,.16)}
-.k-sheet.coachset .k-head h2{font-size:16.5px;font-weight:700;letter-spacing:-.03em}
-.k-sheet.coachset .k-ib{border-radius:50%;color:var(--ink)}
-.k-sheet.coachset .k-body{padding:4px var(--pad) 14px;overflow-anchor:none;scroll-behavior:auto}
-.k-sheet.coachset .k-foot{border-top:1px solid rgba(43,20,32,.07);padding-top:10px;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
-.k-sheet.coachset .k-foot .k-btn.main{min-height:52px;border-radius:14px!important;font-size:16px;font-weight:700;letter-spacing:-.02em}
+/* ═══ 코치 설정 시트 · Apple iOS Settings × Toss 미니멀 (쿨 그레이 / 화이트 / 차콜) ═══ */
+.k-sheet.coachset{background:#F5F6F8;border-radius:28px 28px 0 0;overflow:hidden;box-shadow:0 -18px 44px -26px rgba(17,24,39,.30)}
+.k-sheet.coachset .k-head{grid-template-columns:1fr 44px;padding:18px 12px 8px 22px}
+.k-sheet.coachset .k-grab{top:8px;width:36px;height:4px;margin-left:-18px;border-radius:99px;background:#D5D9DE}
+.k-sheet.coachset .k-head .k-grab+.k-ib{display:none}
+.k-sheet.coachset .k-head h2{text-align:left;font-size:20px;line-height:26px;font-weight:700;letter-spacing:-.03em;color:#191F28}
+.k-sheet.coachset .k-head .k-ib[data-act="close-all"]{position:relative;justify-self:end;width:40px;height:40px;color:#191F28}
+.k-sheet.coachset .k-head .k-ib[data-act="close-all"]::before{content:'';position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#E5E8EB}
+.k-sheet.coachset .k-head .k-ib[data-act="close-all"] .ic{position:relative;width:15px;height:15px;stroke-width:2.4}
+.k-sheet.coachset .k-body{padding:6px 20px 16px;overflow-anchor:none;scroll-behavior:auto}
+.k-sheet.coachset .k-foot{flex-direction:column;align-items:stretch;gap:10px;border-top:0;background:#F5F6F8;padding:6px 20px calc(12px + env(safe-area-inset-bottom))}
+.k-sheet.coachset .k-foot .k-btn.main{flex:none;width:100%;min-height:50px;height:50px;border-radius:14px!important;background:#191F28;color:#fff;font-size:16px;font-weight:700;letter-spacing:-.02em}
+.k-sheet.coachset .k-foot .k-btn.main:active{background:#2F3845}
+@media (min-width:900px){.k-sheet.coachset .k-foot{padding-bottom:26px}}
 .coachset button{-webkit-tap-highlight-color:transparent}
 
-/* 코치 고르기 */
-.coachset .cpn h4{font-size:13px;line-height:18px;font-weight:700;letter-spacing:-.01em;color:var(--ink2);margin:12px 4px 6px}
-.coachset .cpn-who{grid-template-columns:1fr 1fr;gap:12px;margin-top:0}
-.coachset .cpn-who button{position:relative;padding:11px 10px 11px;border:1.500px solid rgba(43,20,32,.10);border-radius:16px;background:#FFFCF4;box-shadow:none;transition:border-color .2s ease,background-color .2s ease,box-shadow .2s ease}
-.coachset .cpn-who button:active{transform:scale(.98)}
-.coachset .cpn-who button.on{border-color:var(--act);background:rgba(122,24,52,.05);box-shadow:0 8px 18px -14px rgba(122,24,52,.55)}
-.coachset .cpn-fig{display:flex;justify-content:center;width:80px;padding-top:6px;margin:0 0 6px;transform:translateX(-4px);overflow:visible}
+/* ② 코치 선택 — 테두리 없는 화이트 카드, 선택 시 차콜 2px 링 + 검정 체크 */
+.coachset .cpn-who{grid-template-columns:1fr 1fr;gap:10px;margin-top:0}
+.coachset .cpn-who button{position:relative;padding:14px 10px 15px;border:0;border-radius:18px;background:#fff;box-shadow:0 1px 2px rgba(17,24,39,.04);transition:box-shadow .2s ease,transform .2s ease}
+.coachset .cpn-who button:active{transform:scale(.985)}
+.coachset .cpn-who button.on{box-shadow:inset 0 0 0 2px #191F28}
+.coachset .cpn-fig{display:flex;justify-content:center;width:88px;padding-top:4px;margin:0 0 6px;transform:translateX(-4px);overflow:visible}
 .coachset .cpn-fig svg{display:block;width:100%;height:auto;overflow:visible}
-.coachset .cpn-who b{font-size:16px;line-height:22px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
-.coachset .cpn-who small{font-size:12.500px;line-height:17px;color:var(--ink3)}
-.cpn-chk{position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--act);color:#FFF9EF;opacity:0;transform:scale(.5);transition:opacity .18s ease,transform .22s cubic-bezier(.34,1.560,.64,1)}
+.coachset .cpn-who b{font-size:16px;line-height:22px;font-weight:700;letter-spacing:-.02em;color:#191F28}
+.coachset .cpn-who small{font-size:12.5px;line-height:17px;color:#6B7684}
+.cpn-chk{position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#191F28;color:#fff;opacity:0;transform:scale(.5);transition:opacity .18s ease,transform .22s cubic-bezier(.34,1.56,.64,1)}
 .cpn-who button.on .cpn-chk{opacity:1;transform:none}
-.cpn-chk .ic{width:13px;height:13px;stroke-width:2.600}
+.cpn-chk .ic{width:13px;height:13px;stroke-width:2.8}
 
-/* 목소리 */
-.coachset .cpn-voc{display:block;background:#FFFCF4;border:1px solid rgba(43,20,32,.08);border-radius:16px;padding:2px 14px;overflow:hidden}
-.coachset .cpn-voc li{grid-template-columns:1fr 44px;border-bottom:1px solid rgba(43,20,32,.07)}
-.coachset .cpn-voc li:last-child{border-bottom:0}
-.coachset .cpn-pick{grid-template-columns:20px auto 1fr;gap:0 12px;min-height:44px}
-.coachset .cpn-pick i{width:20px;height:20px;border:1.500px solid rgba(43,20,32,.22);background:transparent;transition:border-color .18s,background-color .18s,box-shadow .18s}
-.coachset .cpn-voc .on .cpn-pick i{border-color:var(--act);background:var(--act);box-shadow:inset 0 0 0 4.200px #FFFCF4}
-.coachset .cpn-pick b{font-size:15px;font-weight:500;letter-spacing:-.02em;color:var(--ink)}
-.coachset .cpn-voc .on .cpn-pick b{font-weight:700}
-.coachset .cpn-pick small{font-size:12px;color:var(--ink3)}
-.coachset .cpn-play{width:40px;height:40px;justify-self:end;border-radius:50%;background:rgba(163,18,63,.07);color:var(--act);transition:background-color .18s ease,color .18s ease}
-.coachset .cpn-play:active{transform:scale(.92);background:rgba(163,18,63,.14)}
-.coachset .cpn-play .ic{width:18px;height:18px}
-.coachset .cpn-play.playing{background:var(--act);color:#FFF9EF}
-.coachset .cpn-cap{font-size:12.500px;line-height:18px;font-weight:500;color:var(--ink2);margin:6px 4px 0}
+/* ③ 목소리 톤 — iOS 세그먼트 컨트롤 + 미리듣기 알약 */
+.coachset .cpn h4.cpn-lb{font-size:13px;line-height:18px;font-weight:600;letter-spacing:-.01em;color:#6B7684;margin:20px 2px 8px}
+.coachset .cpn-tone{display:flex;align-items:center;gap:8px}
+.coachset .cpn-seg{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:2px;border-radius:11px;background:#E5E8EB}
+.coachset .cpn-seg button{height:36px;border-radius:9px;font-size:14px;font-weight:600;letter-spacing:-.02em;color:#6B7684;transition:background-color .18s ease,color .18s ease,box-shadow .18s ease}
+.coachset .cpn-seg button.on{background:#fff;color:#191F28;font-weight:700;box-shadow:0 1px 3px rgba(17,24,39,.12),0 0 0 .5px rgba(17,24,39,.04)}
+.coachset .cpn-play{display:inline-flex;align-items:center;justify-content:center;gap:3px;width:auto;height:40px;padding:0 14px 0 10px;border-radius:999px;background:#fff;color:#191F28;font-size:13.5px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;box-shadow:0 1px 2px rgba(17,24,39,.06);transition:background-color .18s ease,color .18s ease,transform .18s ease}
+.coachset .cpn-play .ic{width:14px;height:14px}
+.coachset .cpn-play:active{transform:scale(.96)}
+.coachset .cpn-play.playing{background:#191F28;color:#fff}
+.coachset .cpn-cap{margin:9px 2px 0;min-height:17px;font-size:12px;line-height:17px;font-weight:500;letter-spacing:-.01em;color:#8B95A1}
 .coachset .cpn-cap:empty{display:none}
-.coachset .cpn:has(.cpn-cap:not(:empty)) .hint{display:none}
+.coachset .cpn-memo{margin:4px 2px 0;font-size:12px;line-height:17px;color:#8B95A1}
 
-/* 자막 · 소리 토글 */
-.coachset .cpn-tog{margin-top:12px;background:#FFFCF4;border:1px solid rgba(43,20,32,.08);border-radius:16px;padding:0 14px}
-.coachset .cpn-tog .switch{min-height:48px;margin:0;font-size:15px;font-weight:600;letter-spacing:-.02em;color:var(--ink);border-bottom:1px solid rgba(43,20,32,.07);user-select:none;-webkit-user-select:none}
-.coachset .cpn-tog .switch:last-child{border-bottom:0}
-.coachset .switch i{flex:none;width:48px;height:28px;border-radius:999px;background:#DCD3C4;transition:background-color .22s ease}
-.coachset .switch i::after{left:2px;top:2px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(43,20,32,.30),0 0 0 .500px rgba(43,20,32,.06);transition:transform .22s cubic-bezier(.4,0,.2,1),background-color .22s ease}
-.coachset .switch input:checked+i{background:var(--act)}
-.coachset .switch input:checked+i::after{transform:translateX(20px);background:#fff}
-.coachset .cpn .hint{margin:8px 4px 0;font-size:12px;line-height:17px;color:var(--ink3)}
+/* ④ 옵션 그룹 — 단일 화이트 라운드 카드 + 알약 토글 */
+.coachset .cpn-tog{margin-top:20px;background:#fff;border:0;border-radius:16px;padding:0 16px;box-shadow:0 1px 2px rgba(17,24,39,.04)}
+.coachset .cpn-tog .switch{min-height:54px;margin:0;font-size:15px;font-weight:600;letter-spacing:-.02em;color:#191F28;user-select:none;-webkit-user-select:none}
+.coachset .cpn-tog .switch+.switch::before{content:'';position:absolute;left:0;right:0;top:0;height:1px;background:#E5E8EB;transform:scaleY(.5);transform-origin:50% 0}
+.coachset .switch input{right:0;width:46px;height:28px}
+.coachset .switch i{flex:none;width:46px;height:28px;border-radius:999px;background:#E5E8EB;transition:background-color .22s ease}
+.coachset .switch i::after{left:2px;top:2px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(17,24,39,.18),0 0 0 .5px rgba(17,24,39,.04);transition:transform .22s cubic-bezier(.4,0,.2,1),background-color .22s ease}
+.coachset .switch input:checked+i{background:#191F28}
+.coachset .switch input:checked+i::after{transform:translateX(18px);background:#fff}
+
+/* ⑤ 각주 */
+.coachset .cpn-fine{margin:0;padding:0 4px;text-align:center;font-size:11px;line-height:16px;letter-spacing:-.01em;color:#A0A8B3}
+</style>
+<style id="muse-fix-css">
+/* ═══ 뮤즈(Muse) 실사 모델 드레이핑 + 미니어처 스티커 ═══ */
+.pet-svg.muse .muse-aim{transform-origin:60px 147px;transform:rotate(var(--tilt,0deg));transition:transform .34s cubic-bezier(.34,1.5,.64,1)}
+.pet-svg.muse image{filter:drop-shadow(0 2px 2px rgba(43,20,32,.14))}
+.pet.poke .pet-svg.muse .muse-aim,.pet.wave .pet-svg.muse .muse-aim{animation:petWave .62s ease-in-out infinite}
+.pet.hop .pet-svg.muse .muse-aim{transform:rotate(calc(var(--tilt,0deg) + 5deg))}
+/* 퍼스널컬러: 인형 얼굴 삭제 → 실사 모델 + 드레이핑 컬러 (배경·하단 천 색만 부드럽게 바뀜) */
+.cface.model{background-color:var(--drape,#C9CDD6);transition:background-color .45s ease;border-radius:0!important;margin-left:calc(var(--pad)*-1);margin-right:calc(var(--pad)*-1);height:360px!important;margin-top:14px;overflow:hidden;position:relative}
+.cface.model::before{content:'';position:absolute;inset:0;background:radial-gradient(120% 78% at 50% 18%,rgba(255,255,255,.42),rgba(255,255,255,0) 62%);pointer-events:none;z-index:1}
+.cface.model .cf-model{position:absolute;left:50%;bottom:-32%;height:132%;width:auto;max-width:none;transform:translateX(-50%);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%);user-select:none;-webkit-user-drag:none;z-index:0}
+.cface.model .cf-cloth{position:absolute;left:-14%;right:-14%;bottom:-2px;height:19%;z-index:2;background:var(--drape,#C9CDD6);border-radius:50% 50% 0 0/46% 46% 0 0;box-shadow:0 -12px 18px -10px rgba(20,16,12,.38),inset 0 12px 16px -8px rgba(255,255,255,.34),inset 0 -26px 34px -18px rgba(0,0,0,.24);transition:background-color .45s ease}
+.cface.model .cf-cloth::after{content:'';position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(100deg,rgba(255,255,255,0) 0 16px,rgba(0,0,0,.06) 16px 21px,rgba(255,255,255,.08) 21px 30px);mix-blend-mode:soft-light;opacity:.65;pointer-events:none}
+.cf-try{display:flex;align-items:center;gap:9px;margin-top:12px;padding:0 2px}.cf-try button{width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(20,16,12,.08),0 1px 2px rgba(20,16,12,.10);transition:box-shadow .2s ease,transform .2s ease}.cf-try button:active{transform:scale(.94)}.cf-try button.on{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--ink)}.cf-try span{margin-left:2px;font-size:12.5px;font-weight:600;color:var(--ink3);letter-spacing:-.01em}
 </style>
 </body>
 </html>
