@@ -114,7 +114,7 @@ button{transition:transform 80ms}button:active{transform:scale(.98)}.strip butto
 .h-still{width:100%;height:176px;object-fit:cover;object-position:50% 46%;border-radius:16px;background:var(--fill)}.hcard .h-still{width:100%}.h-perch{position:absolute;right:22px;top:146px;width:76px;height:40px;--pet-k:.92;--pet-f:-1}
 .hcard h1{margin-top:18px;font-size:28px;line-height:37px}.hcard .subt{font-size:15px;line-height:23px;padding-right:44px}.hcard>.btn{width:100%;margin-top:18px}
 .trust-1line{display:flex;align-items:flex-start;gap:7px;margin:14px 4px 0;font-size:13px;line-height:19px;color:var(--ink2)}.trust-1line .ic{width:17px;height:17px;margin-top:1px}.trust-1line b{color:var(--ink)}
-.sms{display:grid;grid-template-columns:repeat(3,1fr);align-items:start;gap:8px;padding:18px 12px}.sms button{text-align:center;font-size:13px;line-height:18px;text-wrap:balance}.sms canvas{width:76px;height:76px;border-radius:50%;margin:0 auto 10px;background:var(--fill)}.sms b{display:block;font-weight:600}.sms small{display:block;margin-top:2px;font-size:12px;color:var(--ink3)}
+.sms{display:grid;grid-template-columns:repeat(3,1fr);align-items:start;gap:8px;padding:18px 12px}.sms button{text-align:center;font-size:13px;line-height:18px;text-wrap:balance}.sms canvas,.sms img{display:block;width:76px;height:76px;border-radius:50%;object-fit:cover;margin:0 auto 10px;background:var(--fill)}.sms b{display:block;font-weight:600}.sms small{display:block;margin-top:2px;font-size:12px;color:var(--ink3)}
 /* 스캔 */
 .scan .face{overflow:hidden;border-radius:16px;background:var(--fill);position:relative}.scan .face canvas,.scan .face video{width:100%;height:100%;object-fit:cover}.scan .face video{transform:scaleX(-1)}.scan .face.cam{margin:16px 0 16px;border-radius:var(--r-card);aspect-ratio:3/4}
 .scan .ring{position:absolute;inset:0;width:100%;height:100%}.scan .ring rect{fill:none;stroke:var(--act);stroke-width:4;stroke-dasharray:100;stroke-dashoffset:100;animation:ring 3s linear forwards}@keyframes ring{to{stroke-dashoffset:0}}
@@ -548,7 +548,7 @@ const TR = {
   '사진 없이 고민으로 보기': ['Start from a concern, no photo', '写真なしで悩みから見る', '不拍照，按烦恼查看'], '예시 결과 보기': ['See a sample result', 'サンプル結果を見る', '查看示例结果'],
   '홍조': ['Redness', '赤ら顔', '泛红'], '트러블': ['Breakouts', '肌荒れ', '爆痘'], '번들거림': ['Shine', 'テカリ', '出油'], '속건조': ['Inner dryness', 'インナードライ', '外油内干'], '남자 비비·호수': ['Men’s BB and shade', 'メンズBB・色番', '男士BB·色号'],
   '건조하고 붉은 볼': ['Dry, red cheeks', '乾燥して赤い頬', '干燥泛红的脸颊'], '번들거리는 이마와 코': ['Shiny forehead and nose', 'テカる額と鼻', '油亮的额头和鼻子'], '잡티 있는 볼': ['Cheeks with spots', 'シミのある頬', '有斑点的脸颊'],
-  '쿨 톤': ['Cool tone', 'ブルベ', '冷调'], '웜 톤': ['Warm tone', 'イエベ', '暖调'], '뉴트럴 톤': ['Neutral tone', 'ニュートラル', '中性调'], '실제 인물이 아닌 그래픽이에요.': ['These are graphics, not real people.', '実在の人物ではなくグラフィックです。', '这些是图形，并非真人。'],
+  '쿨 톤': ['Cool tone', 'ブルベ', '冷调'], '웜 톤': ['Warm tone', 'イエベ', '暖调'], '뉴트럴 톤': ['Neutral tone', 'ニュートラル', '中性调'], 'AI로 만든 예시 사진이에요.': ['AI-generated sample photos.', 'AIで作成したサンプル写真です。', 'AI 生成的示例照片。'],
   '코치 설정': ['Coach settings', 'コーチ設定', '教练设置'], '다시 진단': ['New check', 'もう一度診断', '重新诊断'], '분석에 쓴 얼굴': ['The face used for analysis', '分析に使った顔', '用于分析的面部'], '{b} 기준, {t}': ['Based on {b}, {t}', '{b}基準、{t}', '依据{b}，{t}'],
   '내 사진': ['your photo', 'あなたの写真', '你的照片'], '고른 고민': ['your concern', '選んだ悩み', '所选烦恼'], '예시 얼굴': ['a sample face', 'サンプルの顔', '示例面部'], '예시 피부': ['a sample skin', 'サンプル肌', '示例肌肤'], '내 피부': ['My skin', '私の肌', '我的皮肤'],
   '속당김부터 채워요': ['Fill in the dryness first', 'まずは内側のうるおいから', '先补足内在水分'], '붉은기부터 가라앉혀요': ['Calm the redness first', 'まずは赤みを落ち着かせて', '先安抚泛红'], '번들거림부터 잡아요': ['Get the shine under control first', 'まずはテカリから', '先控制出油'], '피부 결부터 다듬어요': ['Smooth the texture first', 'まずはキメを整えて', '先改善肤质'],
@@ -2126,7 +2126,7 @@ const videoIcon = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="curre
 const Kit = {
   concerns: [['red', '홍조'], ['troub', '트러블'], ['oil', '번들거림'], ['dry', '속건조'], ['menbb', '남자 비비·호수']],
   trust: () => `<p class="trust-1line">${icon('lock')}<span>${tx('얼굴 사진은 <b>기기 안에서만 분석</b>하고 서버 저장·판매하지 않아요.')}</span></p>`,
-  samples: () => `<div class="sms card">${SAMPLES.map(s => `<button data-act="sample" data-id="${s.id}"><canvas width="192" height="192" data-thumb="${s.id}"></canvas><b>${tx(s.name)}</b><small>${tx(s.note)}</small></button>`).join('')}</div><p class="hint">${tx('실제 인물이 아닌 그래픽이에요.')}</p>`,
+  samples: () => `<div class="sms card">${SAMPLES.map(s => `<button data-act="sample" data-id="${s.id}"><img src="assets/sample-${s.id}.webp" width="192" height="192" alt="${tx(s.name)}" loading="lazy" decoding="async"><b>${tx(s.name)}</b><small>${tx(s.note)}</small></button>`).join('')}</div><p class="hint">${tx('AI로 만든 예시 사진이에요.')}</p>`,
   basis: () => tx(S.basis === '내 사진' ? '내 사진' : S.basis === '고민 선택' ? '고른 고민' : '예시 얼굴'),
   type: () => tx(S.type) + (S.sens ? ', ' + tx('민감성') : ''),
   top3: () => [ranked('cleanser')[0], ranked('serum')[0], ranked('cream')[0]].filter(Boolean),
@@ -2252,7 +2252,6 @@ UI.render = moved => {
   if (!(scanning && C.key === key)) { swap(page, { home: vHome, routine: vRoutine, dict: vDict, color: vColor }[S.view]()); page.scrollTop = moved || C.key !== key ? 0 : y; }
   else $$('.ask button').forEach(b => b.classList.toggle('on', b.dataset.id === S.answer));
   C.key = key; paintFace($('#face'), 'day'); const d = $('#drape'); if (d) { paintFace(d, 'day'); drapeCloth(d, C.drape); }
-  $$('[data-thumb]').forEach(c => c.getContext('2d').drawImage(renderFace(SAMPLES.find(s => s.id === c.dataset.thumb), 'day'), 48, 46, 264, 264, 0, 0, 192, 192));
   $$('[data-face]', page).forEach(c => S.source && c.getContext('2d').drawImage(S.source, 0, 0, c.width, c.height));
   $('#tabs').innerHTML = TABS.map(t => `<button data-act="c-tab" data-id="${t[0]}" data-scene="${t[3]}" class="${S.view === t[0] ? 'on' : ''}" ${S.view === t[0] ? 'aria-current="page"' : ''}>${icon(t[2])}${tx(t[1])}</button>`).join('');
   if (S.phase === 'camera') attachCamera();
