@@ -596,6 +596,19 @@ h1{font-size:24px;line-height:32px;letter-spacing:-.03em}
 .code{font-weight:500}
 .code i{width:18px;height:18px;border-radius:50%}
 
+/* 하단 탭바 위 살아 움직이는 미니 펫 코치 (홈·전 화면 고정) */
+.pet-float{position:absolute;right:14px;bottom:calc(68px + env(safe-area-inset-bottom));z-index:26;display:flex;align-items:center;gap:8px;cursor:pointer;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:4px 12px 4px 4px;border-radius:999px;box-shadow:0 6px 20px rgba(17,19,23,.14),0 0 0 1px rgba(17,19,23,.06);animation:coachPetFloat 4.8s ease-in-out infinite;transition:transform .2s ease,opacity .2s ease;border:0}
+.pet-float:active{transform:scale(.95)!important}
+.pet-float .pf-ring{width:48px;height:48px;border-radius:50%;padding:2px;background:linear-gradient(135deg,#3B82F6,#6366F1,#10B981);flex-shrink:0;position:relative;box-shadow:0 2px 10px rgba(59,130,246,.28)}
+.pet-float .pf-ring video,.pet-float .pf-ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 15%;display:block;background:#EEF2FF}
+.pet-float .pf-dot{position:absolute;right:1px;bottom:1px;width:11px;height:11px;border-radius:50%;background:#10B981;border:2px solid #fff;box-shadow:0 0 0 0 rgba(16,185,129,.5);animation:petPulse 2.2s ease-out infinite}
+@keyframes petPulse{0%{box-shadow:0 0 0 0 rgba(16,185,129,.55)}70%{box-shadow:0 0 0 7px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+.pet-float .pf-tx{text-align:left;line-height:1.25}
+.pet-float .pf-tx b{display:block;font-size:12.5px;font-weight:700;color:#111317;letter-spacing:-.02em}
+.pet-float .pf-tx small{display:block;font-size:11px;color:#525866;letter-spacing:-.01em}
+#app.call .pet-float,#app:has(.cap.open) .pet-float{opacity:0;pointer-events:none;transform:scale(.85)}
+@media (prefers-reduced-motion:reduce){.pet-float,.pet-float .pf-dot{animation:none!important}}
+
 /* 9. 하단: 떠 있는 캡슐 대신 탭바에 붙은 미니 플레이어 */
 .cap{height:52px;margin:0;padding:0 6px 0 16px;gap:10px;border-radius:0;border-top:1px solid var(--line);background:#fff;box-shadow:none}
 .cap:not(.talking) .wave{display:none}
@@ -924,7 +937,7 @@ h1{font-size:24px;line-height:32px;letter-spacing:-.03em}
   <div class="pcl-stage"><div class="pcl-fit"><div class="pcl-bezel">
     <span class="pcl-btn-vol" aria-hidden="true"></span>
     <div class="pcl-ip-top" aria-hidden="true">
-      <span class="pcl-ip-time">9:41</span>
+      <span class="pcl-ip-time" id="ip-clock">9:41</span>
       <span class="pcl-ip-island"></span>
       <span class="pcl-ip-sys">
         <svg viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="5" width="3" height="7" rx="1"/><rect x="9" y="2.5" width="3" height="9.5" rx="1"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></svg>
@@ -939,6 +952,13 @@ h1{font-size:24px;line-height:32px;letter-spacing:-.03em}
     <aside class="cap" id="pip" data-coach aria-label="AI 코치"></aside>
     <nav class="tabs" id="tabs" aria-label="주요 화면"></nav>
   </div>
+  <button class="pet-float" id="pet-float" type="button" aria-label="AI 코치 서아 열기">
+    <span class="pf-ring">
+      <video src="assets/teacher-f-loop.mp4" poster="assets/teacher-f.png" autoplay loop muted playsinline></video>
+      <i class="pf-dot" aria-hidden="true"></i>
+    </span>
+    <span class="pf-tx"><b>서아 코치</b><small>눌러서 물어보기</small></span>
+  </button>
   <div id="sheet-root"></div>
   <div id="toast" role="status" aria-live="polite"></div>
   <input type="file" id="pick-album" accept="image/*" tabindex="-1" aria-hidden="true">
@@ -2701,6 +2721,29 @@ Coach.compose(); UI.renderCoach(); UI.render();
   const render = UI.render;
   UI.render = function () { const r = render.apply(this, arguments); mark(); return r; };
   mark();
+
+  /* 아이폰 프레임 실시간 시계 */
+  const ipClock = document.getElementById('ip-clock');
+  if (ipClock) {
+    const updateClock = () => {
+      const now = new Date();
+      const hh = now.getHours();
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      ipClock.textContent = hh + ':' + mm;
+    };
+    updateClock();
+    setInterval(updateClock, 10000);
+  }
+
+  /* 살아 움직이는 미니 펫 코치 탭 → 코치 패널 열고 인사 재생 */
+  const petBtn = document.getElementById('pet-float');
+  if (petBtn) {
+    petBtn.addEventListener('click', () => {
+      const pipEl = document.getElementById('pip');
+      if (pipEl) pipEl.classList.toggle('open');
+      try { if (typeof Coach !== 'undefined' && Coach.say) Coach.say('hello'); } catch (e) {}
+    });
+  }
 })();
 </script>
 </body>
