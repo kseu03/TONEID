@@ -267,7 +267,7 @@ h1{font-size:26px;line-height:35px;font-weight:var(--h-fw);letter-spacing:-.035e
 /* 하단: 탭바와 펫 자리. 어두운 코치 바(#pip)는 없앴습니다 */
 .dock{position:absolute;left:0;right:0;bottom:0;z-index:20;pointer-events:none}.dock>*{pointer-events:auto}#pip{display:none!important}
 .tabs{display:grid;background:var(--bg);border-top:1px solid var(--line);padding:0 8px env(safe-area-inset-bottom);height:calc(var(--dock) + env(safe-area-inset-bottom))}.tabs button{min-height:48px;display:grid;place-items:center;align-content:center;gap:2px;font-size:11px;line-height:14px;color:var(--ink3)}.tabs .on{color:var(--ink);font-weight:700}.tabs .ic{width:24px;height:24px}
-.pet-home{position:absolute;pointer-events:none;bottom:env(safe-area-inset-bottom);height:var(--dock);width:60px;--pet-k:.68}.pet-home::after{content:'';position:absolute;left:10px;right:10px;bottom:4px;height:9px;border-radius:50%;background:var(--mat,var(--fill))}
+.pet-home{position:absolute;pointer-events:none;bottom:calc(env(safe-area-inset-bottom) + var(--dock) + 26px);height:var(--dock);width:60px;--pet-k:.68}.pet-home::after{content:'';position:absolute;left:10px;right:10px;bottom:4px;height:9px;border-radius:50%;background:var(--mat,var(--fill))}
 
 /* 상세, 시트 */
 .hero{display:grid;grid-template-columns:128px 1fr;gap:18px;align-items:center}.hero .by{font-size:13px;color:var(--ink3)}.hero h3{font-size:17px;line-height:24px;font-weight:600;letter-spacing:-.03em}.hero .price{font-size:23px;line-height:31px;font-weight:700;letter-spacing:-.035em;margin-top:4px}.hero small{display:block;font-size:12px;line-height:17px;color:var(--ink3)}.herob{display:grid;gap:11px;margin-top:16px}.herob p{color:var(--ink2);font-size:14px;line-height:21px}
@@ -311,7 +311,7 @@ h1{font-size:26px;line-height:35px;font-weight:var(--h-fw);letter-spacing:-.035e
   .pcl-ip-time{min-width:46px;font-variant-numeric:tabular-nums}.pcl-ip-island{position:absolute;left:50%;top:11px;margin-left:-59px;width:118px;height:33px;border-radius:17px;background:#08090A}.pcl-ip-island::after{content:'';position:absolute;right:11px;top:11px;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#284068,#0E1320 55%,#050608)}
   .pcl-ip-sys{display:flex;align-items:center;gap:5px}.pcl-ip-sys svg{width:auto;height:12px}
   .pcl-ip-home{display:block;position:absolute;left:50%;bottom:19px;margin-left:-65px;z-index:40;width:130px;height:4.500px;border-radius:3px;background:var(--ink);opacity:.86;pointer-events:none}.pcl-bezel:has(.app.call) .pcl-ip-home{background:#fff}
-  .app{--sab:20px}.pcl .tabs{height:calc(var(--dock) + 16px);padding-bottom:16px}.pcl .pet-home{bottom:16px}.page{padding-bottom:calc(var(--dock) + 40px)}
+  .app{--sab:20px}.pcl .tabs{height:calc(var(--dock) + 16px);padding-bottom:16px}.pcl .pet-home{bottom:calc(16px + var(--dock) + 26px)}.page{padding-bottom:calc(var(--dock) + 40px)}
   .pcl .call-top{top:60px}.pcl .call-src{top:102px}.pcl .call-bar{bottom:26px}.pcl .call-note{bottom:134px}.pcl .call-oval{top:41%}
   .pcl .k-foot{padding-bottom:28px}#toast{margin-bottom:16px}
   .pcl .tabstrip-in,.pcl .roles{cursor:grab}.pcl .pcl-drag,.pcl .pcl-drag *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
@@ -493,11 +493,10 @@ h1{font-size:34px;line-height:44px}.sec{font-size:26px;line-height:35px;margin-b
   .b-main{grid-area:1/1;z-index:2;align-self:end;padding:0 0 34px clamp(28px,4vw,64px)}.b-name{font-size:17px;font-weight:700;letter-spacing:-.04em}.b-name span{margin-left:12px;font-size:13px;font-weight:400;letter-spacing:-.02em;color:var(--ink2)}
   .b-h{margin-top:12px;font-size:clamp(40px,4.700vw,76px);line-height:1.220;font-weight:300;letter-spacing:-.065em}.b-lead{margin-top:14px;width:20em;font-size:15px;line-height:1.650}.b-cta{margin-top:22px;min-height:58px;padding:0 28px;background:var(--act);color:var(--act-ink)!important;font-family:var(--display);font-size:20px;font-weight:400;letter-spacing:-.05em}.b-cta:hover{background:var(--act-p)}
   .b-lines{grid-area:1/2;z-index:2;align-self:end;display:grid;gap:22px;padding:0 16px 34px clamp(40px,7.600vw,130px)}.b-lines button{display:block;text-align:left}.b-lines b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(20px,1.900vw,30px);line-height:1.320;letter-spacing:-.055em}.b-lines span{display:inline-block;margin-top:5px;font-size:13px;line-height:20px;border-bottom:1px solid var(--off)}.b-lines button:hover span{color:var(--act-t);border-color:currentColor}
-  .b-pet{position:absolute;z-index:3;width:108px;left:49%;top:35vh}
   .b-scale{display:flex;flex-direction:column;grid-area:1/4;z-index:1;margin-left:28px;position:relative}.b-scale li{flex:1;background:var(--c);display:grid;place-items:end center;padding-bottom:10px;font-size:13px;color:#5B4636}.b-scale .on{font-weight:800;color:var(--ink);margin-left:-18px}
   .b-foot{grid-column:1/-1;z-index:4;position:relative;background:var(--ink);color:#D9CBC0;padding:14px clamp(28px,4vw,64px) 16px;font-size:12px;line-height:19px;display:grid;grid-template-columns:1fr auto;gap:0 32px}.b-foot nav{grid-area:1/2/3/3;display:flex;gap:18px;align-items:center}.b-foot a{display:inline-flex;align-items:center;min-height:44px;color:#FFF9EF;text-underline-offset:3px}
 }
-@media (min-width:900px) and (max-width:1179.98px){.pcl{grid-template-columns:minmax(0,1fr) calc(414px*var(--s)*.93 + 30px) 34px}.b-lines{display:none}.b-pet{left:30%}.pcl-stage{grid-area:1/2}.b-scale{grid-area:1/3;margin-left:8px}.b-paper::before{width:50%}.b-foot{grid-template-columns:1fr}.b-foot nav{grid-area:auto}}
+@media (min-width:900px) and (max-width:1179.98px){.pcl{grid-template-columns:minmax(0,1fr) calc(414px*var(--s)*.93 + 30px) 34px}.b-lines{display:none}.pcl-stage{grid-area:1/2}.b-scale{grid-area:1/3;margin-left:8px}.b-paper::before{width:50%}.b-foot{grid-template-columns:1fr}.b-foot nav{grid-area:auto}}
 </style>
 </head>
 <body data-concept="b">
@@ -514,7 +513,6 @@ h1{font-size:34px;line-height:44px}.sec{font-size:26px;line-height:35px;margin-b
     <button type="button" data-pcl-go="dict"><b>레티놀 바른 밤,<br>비타민C는 아침에</b><span>성분 30가지 사전 보기</span></button>
     <button type="button" data-pcl-go="color"><b>21호와 23호<br>사이에서</b><span>바탕 톤과 호수 보기</span></button>
   </section>
-  <span class="lp lp-pet b-pet" data-pet-art="f" data-mood="happy" style="--aim:38deg"></span>
   <div class="pcl-stage"><div class="pcl-fit"><div class="pcl-bezel">
     <span class="pcl-btn-vol" aria-hidden="true"></span>
     <div class="pcl-ip-top" aria-hidden="true">
@@ -1571,7 +1569,7 @@ const GLYPH = {
 };
 GLYPH.good = GLYPH.ok; GLYPH.none = GLYPH.no;
 const STATE = { ok: '맞음', half: '부분', no: '해당 없음', warn: '주의' };
-const KIND = { warn: '주의', dup: '중복', need: '필수', good: '시너지', none: '충돌 없음' };
+const KIND = { warn: '주의', dup: '중복', need: '필수', good: '잘 맞는 이유', none: '충돌 없음' };
 const ICON = {
   back: '<path d="M14.5 5 8 12l6.5 7"/>', close: '<path d="M6 6l12 12M18 6 6 18"/>', search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/>',
   play: '<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>', stop: '<rect x="7" y="7" width="10" height="10" rx="1.5" fill="currentColor"/>',
@@ -1600,7 +1598,7 @@ const catImg = c => `<span class="pimg"><img src="${c.img}" alt="" loading="lazy
 const chipHtml = p => `<ul class="chips" aria-label="핵심 성분">${p.chips.map(c => `<li><b>${c[0]}</b><i>${c[1]}</i></li>`).join('')}</ul>`;
 const tagHtml = p => `<ul class="tags" aria-label="고민 매칭">${tags(p).map(t => `<li class="s-${t.s}">${GLYPH[t.s]}<span>${t.t}</span><em class="sr">${STATE[t.s]}</em>${t.s === 'warn' ? '<b>주의</b>' : ''}</li>`).join('')}</ul>`;
 function alertHtml(p) { const v = verdict(p); return `<p class="alert k-${v.k}">${GLYPH[v.k]}<b>${KIND[v.k]}</b><span>${v.t}</span></p>`; }
-function altHtml(p) { const x = altInfo(p); return `<p class="alt"><b>대체템</b><span>${x.a.brand} ${catById(p.cat).name}, <em>${x.line}</em></span></p>`; }
+function altHtml(p) { const x = altInfo(p); return `<p class="alt"><b>가성비 대체</b><span>${x.a.brand} ${catById(p.cat).name}, <em>${x.line}</em></span></p>`; }
 function shadeHtml(p, full = false) {
   if (p.tint) { const t = TINTS[p.tint], hit = p.tint === recTint(); return `<div class="tint"><i style="background:${t.hex}"></i><b>${t.name} 보정</b><span>${t.fix}</span>${hit ? '<em>내 톤 추천</em>' : ''}</div>`; }
   if (!p.shades.length) return '';
@@ -1679,18 +1677,18 @@ const ingSection = p => `<section class="k-sec"><h3>핵심 성분</h3><ul class=
   <h4>전성분 <small>데모 정리본</small></h4><p class="ifull">${p.full.map(f => FULL_LINK[f] ? `<button data-act="ing" data-id="${FULL_LINK[f]}">${f}</button>` : f).join(', ')}</p><p class="hint">실제 표기와 다를 수 있어요. 알레르기가 있으면 제품 용기의 전성분을 꼭 확인하세요.</p></section>`;
 function routineSection(p) {
   const v = verdict(p), slot = v.slot, others = S.routine[slot].filter(i => i !== p.id && (byId(i).cat !== p.cat || p.cat === 'serum')), res = judge([...others, p.id], slot).filter(r => r.ids.includes(p.id));
-  return `<section class="k-sec"><h3>내 ${slotName(slot)} 루틴과 대조</h3><ul class="cross">${others.map(i => { const q = byId(i), r = res.filter(x => x.ids.includes(i)).sort((a, b) => RANK[a.k] - RANK[b.k])[0]; return `<li class="k-${r ? r.k : 'none'}">${GLYPH[r ? r.k : 'none']}<div><b>${shortName(q)}</b><span>${r ? r.t : '함께 써도 괜찮아요'}</span></div>${r ? `<small>${r.ev}</small>` : ''}</li>`; }).join('') || '<li>아직 루틴에 담은 제품이 없어요.</li>'}</ul>
+  return `<section class="k-sec"><h3>내 ${slotName(slot)} 루틴과 대조</h3><ul class="cross">${others.map(i => { const q = byId(i), r = res.filter(x => x.ids.includes(i)).sort((a, b) => RANK[a.k] - RANK[b.k])[0]; return `<li class="k-${r ? r.k : 'none'}">${GLYPH[r ? r.k : 'none']}<div><b>${shortName(q)}</b><span>${r ? r.t : '함께 써도 괜찮아요'}</span></div></li>`; }).join('') || '<li>아직 루틴에 담은 제품이 없어요.</li>'}</ul>
   ${v.fix && !v.hypo ? `<button class="k-link" data-act="fix" data-fix="${v.fix.act}" data-id="${v.fix.id || ''}" data-to="${v.fix.to || ''}">${v.fix.label}</button>` : ''}
   <ul class="tips">${p.synergy.map(s => `<li class="k-${s.k}">${GLYPH[s.k]}<span>${s.t}</span></li>`).join('')}</ul></section>`;
 }
 function altSection(p) {
   const x = altInfo(p), nm = a => a.length ? a.map(i => ingById(i).ko).join(', ') : '없음';
-  return `<section class="k-sec"><h3>대체템 비교</h3><table class="cmp"><thead><tr><td></td><th>지금 제품</th><th>대체템</th></tr></thead><tbody>
+  return `<section class="k-sec"><h3>가성비 대체 비교</h3><table class="cmp"><thead><tr><td></td><th>지금 제품</th><th>가성비 대체</th></tr></thead><tbody>
     <tr><th>이름</th><td>${p.brand}<br>${p.name.replace(/ SPF.*/, '')}</td><td>${x.a.brand}<br>${x.a.name}</td></tr>
     <tr><th>가격</th><td>${p.coupang ? '쿠팡에서 확인' : won(p.price)}<small>${p.vol}</small></td><td>${won(x.a.price)}<small>${x.a.vol}</small></td></tr>
     <tr><th>${x.unit}당</th><td class="${x.better ? '' : 'win'}">${x.u.toLocaleString()}원</td><td class="${x.better ? 'win' : ''}">${x.v.toLocaleString()}원</td></tr>
     <tr><th>같은 성분</th><td colspan="2">${nm(x.common)}</td></tr><tr><th>빠지는 성분</th><td colspan="2">${nm(x.miss)}</td></tr><tr><th>더해지는 성분</th><td colspan="2">${nm(x.plus)}</td></tr></tbody></table>
-    <p class="eq"><b>${x.better ? '바꿔 볼 만해요' : '지금 제품 유지'}</b> ${x.line.replace(', 지금 제품 유지', '')}. ${x.a.why}.</p>${x.a.id ? `<button class="k-link" data-act="product" data-id="${x.a.id}">대체템 자세히 보기</button>` : ''}</section>`;
+    <p class="eq"><b>${x.better ? '바꿔 볼 만해요' : '지금 제품 유지'}</b> ${x.line.replace(', 지금 제품 유지', '')}. ${x.a.why}.</p>${x.a.id ? `<button class="k-link" data-act="product" data-id="${x.a.id}">가성비 대체 자세히 보기</button>` : ''}</section>`;
 }
 function openProduct(id) {
   const p = byId(id);
@@ -1699,7 +1697,7 @@ function openProduct(id) {
     label: catById(p.cat).name, cls: 'product',
     html: () => `${UI.hero(p)}${shadeSection(p)}${fitSection(p)}${routineSection(p)}${altSection(p)}${ingSection(p)}${scoreSection(p)}
       <section class="k-sec"><h3>사용법</h3><p>${p.usage}</p></section><section class="k-sec">${adHtml()}<p class="hint">${DEMO_NOTE}</p><p class="hint">${MED_NOTE}</p></section>`,
-    foot: () => { const has = inRoutine(p.id); return `<button class="k-btn sub" data-act="${has ? 'remove' : 'add'}" data-id="${p.id}">${has ? '루틴에서 빼기' : '루틴에 넣기'}</button><button class="k-btn main" data-act="buy" data-id="${p.id}">구매 안내 보기</button>`; }
+    foot: () => { const has = inRoutine(p.id); return `<button class="k-btn sub" data-act="${has ? 'remove' : 'add'}" data-id="${p.id}">${has ? '루틴에서 빼기' : '루틴에 넣기'}</button>${p.coupang ? `<a class="k-btn main" href="${p.coupang}" target="_blank" rel="sponsored noopener">쿠팡에서 보기</a>` : `<button class="k-btn main" data-act="buy" data-id="${p.id}">상세 보기</button>`}`; }
   });
 }
 
@@ -1733,7 +1731,7 @@ function openIng(id) {
     label: '성분 사전', cls: 'ingredient',
     html: () => `<header class="ihead"><h3>${i.ko}</h3><p>${i.en}</p><span class="role">${i.role}</span></header><p class="lead">${i.desc}</p>
       <section class="k-sec"><h3>내 피부에는</h3><p class="mefit s-${f}">${GLYPH[f]}<b>${{ ok: '잘 맞는 편', half: '부분적으로 맞음', no: '우선순위 낮음', warn: '천천히 시작' }[f]}</b><span>${S.type}${S.sens ? ', 민감' : ''} 기준</span></p><ul class="typechips">${TYPES.map(t => `<li class="${i.types.includes(t) ? 'on' : ''}">${t}</li>`).join('')}</ul></section>
-      <section class="k-sec"><h3>병용 주의와 조합</h3><p class="alert k-${i.bad.length ? 'warn' : 'good'}">${GLYPH[i.bad.length ? 'warn' : 'good']}<span>${i.note}</span></p>${i.good.length ? `<h4>함께 쓰면 좋은 성분</h4><div class="minis">${nm(i.good)}</div>` : ''}${i.bad.length ? `<h4>시간을 나눠 쓸 성분</h4><div class="minis">${nm(i.bad)}</div>` : ''}<p class="hint">근거 수준: ${i.ev}</p></section>
+      <section class="k-sec"><h3>병용 주의와 조합</h3><p class="alert k-${i.bad.length ? 'warn' : 'good'}">${GLYPH[i.bad.length ? 'warn' : 'good']}<span>${i.note}</span></p>${i.good.length ? `<h4>함께 쓰면 좋은 성분</h4><div class="minis">${nm(i.good)}</div>` : ''}${i.bad.length ? `<h4>시간을 나눠 쓸 성분</h4><div class="minis">${nm(i.bad)}</div>` : ''}</section>
       <section class="k-sec"><h3>대표 제품</h3><ul class="reps">${repProducts(i).slice(0, 6).map(p => `<li><button data-act="product" data-id="${p.id}">${pimg(p)}<span><small>${p.brand}</small>${p.name}</span><b>${match(p)}%</b></button></li>`).join('') || '<li class="none">담긴 제품이 없어요.</li>'}</ul></section><p class="hint">${MED_NOTE}</p>`
   });
 }
@@ -1788,7 +1786,7 @@ const LINES = {
   routine: { calm: () => '바르는 순서대로 정리했어요. 위에서부터 보면 돼요.', clear: () => `${slotName(S.slot)} ${S.routine[S.slot].length}단계예요. 순서대로 바르면 돼요.`, warm: () => '다 갖추지 않아도 괜찮아요. 하나부터 시작해요.' },
   product: { calm: (n, p) => `${josa((p.chips.find(c => !/pH|보정/.test(c[0])) || p.chips[0])[0].replace(/ [\d~%.].*/, ''), '이/가')} 들어 있어 내 지표와 겹쳐요.`, clear: (n, p) => `궁합도 ${match(p)}%, ${S.type} 피부 기준이에요.`, warm: () => '급하게 바꾸지 않아도 돼요. 성분부터 같이 봐요.' },
   shade:   { calm: (n, p) => `${recShade(p).code} 호수가 바탕 톤에 가장 가까워요.`, clear: (n, p) => `추천은 ${recShade(p).code}, ${UNDER[recShade(p).tone]} 톤이에요.`, warm: (n, p) => `목과 이어지는 색으로 보면 ${recShade(p).code} 쪽이 자연스러워요.` },
-  conflict:{ calm: (n, p) => p.ing.includes('retinol') ? '레티놀은 저녁에만, 주 2회부터 시작해요.' : p.ing.includes('vitc') ? '레티놀과 비타민C는 아침과 저녁으로 나눠요.' : '함께 쓸 때 살펴볼 점이 있어요. 조합 알림을 확인해 주세요.', clear: (n, p) => p.ing.includes('retinol') ? '레티놀은 저녁에만 쓰세요. 다음 날 선크림은 필수예요.' : p.ing.includes('vitc') ? '레티놀과 같은 밤에 쓰지 마세요. 비타민C는 아침이에요.' : '주의할 조합이 있어요. 아래 알림부터 보세요.', warm: () => '좋은 제품이지만 겹치면 자극될 수 있어요. 나눠서 써 봐요.' },
+  conflict:{ calm: (n, p) => p.ing.includes('retinol') ? '레티놀은 저녁에만, 주 2회부터 시작해요.' : p.ing.includes('vitc') ? '레티놀과 비타민C는 아침과 저녁으로 나눠요.' : '함께 쓸 때 살펴볼 점이 있어요. 루틴 궁합을 확인해 주세요.', clear: (n, p) => p.ing.includes('retinol') ? '레티놀은 저녁에만 쓰세요. 다음 날 선크림은 필수예요.' : p.ing.includes('vitc') ? '레티놀과 같은 밤에 쓰지 마세요. 비타민C는 아침이에요.' : '주의할 조합이 있어요. 아래 알림부터 보세요.', warm: () => '좋은 제품이지만 겹치면 자극될 수 있어요. 나눠서 써 봐요.' },
   dict:    { calm: () => '성분 이름을 누르면 함께 쓸 때 주의할 점까지 볼 수 있어요.', clear: () => '초성만 넣어도 찾을 수 있어요. 예를 들면 ㄴㅇㅇ.', warm: () => '낯선 이름은 하나씩 같이 읽어 봐요.' },
   ing:     { calm: (n, i) => i.note, clear: (n, i) => `${josa(i.ko, '은/는')} ${i.role} 쪽 성분이에요. ${i.note}`, warm: (n, i) => `${i.desc.split('.')[0]}. 어렵지 않아요.` },
   color:   { calm: () => '바탕 톤까지는 무료로 볼 수 있어요.', clear: () => '색 12가지와 추천 호수는 준비 중이에요. 정식 오픈 때 열려요.', warm: () => '바탕 톤부터 편하게 보세요. 전체 결과는 준비 중이에요.' },
@@ -1815,51 +1813,14 @@ const Coach = {
     $$('[data-act="coach-play"]').forEach(b => { b.setAttribute('aria-label', S.coach.speaking ? '설명 멈추기' : '설명 듣기'); const i = $('[data-pi]', b), t = $('[data-pt]', b); if (i) i.innerHTML = icon(S.coach.speaking ? 'stop' : 'play'); if (t) t.textContent = S.coach.speaking ? '멈추기' : '설명 듣기'; });
     UI.onCoach();
   },
-  pickVoice() {
-    const vs = (window.speechSynthesis ? speechSynthesis.getVoices() : []).filter(v => /^ko/i.test(v.lang));
-    const male = /male|남|injoon|hyunsu|bongjin|gookmin|minsu|민상|민수/i, female = /female|여|yuna|sunhi|heami|jimin|유나|선희/i;
-    const want = S.coach.g === 'm' ? vs.find(v => male.test(v.name) && !female.test(v.name)) : vs.find(v => female.test(v.name));
-    return { v: want || vs[0] || null, exact: !!want, any: vs.length > 0 };
-  },
   toggle() { S.coach.speaking ? this.stop() : this.play(); },
-  play() {
-    this.stop(); const id = ++this.token, V = VOICES[S.coach.voice], w = this.who(), text = S.coach.text;
-    const mp3 = w.audio && w.audio[S.coach.voice];
-    const quiet = S.coach.mute && app.classList.contains('call');
+  play() {                                  /* 로봇 음성 없음: 자막·파형만 재생합니다 */
+    this.stop(); const id = ++this.token, V = VOICES[S.coach.voice], text = S.coach.text;
     this.dur = text.replace(/\s/g, '').length * 165 / V.rate + 500;
     S.coach.speaking = true; S.coach.note = ''; this.t0 = performance.now(); this.paint(); this.tick();
-    /* 자연스러운 사람 목소리 MP3 우선 재생 (기계음 0%) */
-    if (!quiet && mp3) {
-      try {
-        const a = new Audio(mp3);
-        a.preload = 'auto';
-        this.audioEl = a;
-        a.onloadedmetadata = () => { if (id === this.token && a.duration && isFinite(a.duration)) this.dur = a.duration * 1000; };
-        a.onplay = () => { if (id === this.token) this.t0 = performance.now(); };
-        a.onended = () => { if (id === this.token) this.stop(); };
-        a.onerror = () => { if (id === this.token) this._playTtsFallback(id, V, text, quiet); };
-        const p = a.play();
-        if (p && p.catch) p.catch(() => { if (id === this.token) this._playTtsFallback(id, V, text, quiet); });
-        return;
-      } catch (e) { /* 아래 fallback으로 */ }
-    }
-    this._playTtsFallback(id, V, text, quiet);
+    setTimeout(() => { if (id === this.token && S.coach.speaking) this.stop(); }, this.dur + 300);
   },
-  _playTtsFallback(id, V, text, quiet) {
-    const pv = this.pickVoice(); let started = false;
-    if (!quiet && 'speechSynthesis' in window) {
-      const u = new SpeechSynthesisUtterance(text); u.lang = 'ko-KR'; if (pv.v) u.voice = pv.v; u.rate = V.rate; u.pitch = S.coach.g === 'm' && pv.exact ? 1 : V[S.coach.g];
-      u.onstart = () => { if (id !== this.token) return; started = true; this.t0 = performance.now(); };
-      u.onboundary = e => { if (id !== this.token || !e.charIndex) return; const r = e.charIndex / text.length; this.t0 = performance.now() - r * this.dur; };
-      u.onend = () => { if (id === this.token && started) this.stop(); }; u.onerror = () => { started = false; };
-      this.utter = u; speechSynthesis.cancel(); speechSynthesis.speak(u);
-      if (S.coach.g === 'm' && pv.any && !pv.exact) S.coach.note = '이 기기에는 남성 음성이 없어 음높이로 조절했어요.';
-    }
-    setTimeout(() => { if (id === this.token && !quiet && !started && !this.told) { this.told = true; toast('한국어 음성을 찾지 못해 자막으로 보여줘요.'); } }, 900);
-    if (!pv.any) S.coach.note = '한국어 음성을 찾지 못하면 자막으로 보여줘요.';
-    setTimeout(() => { if (id === this.token && S.coach.speaking && (!started || performance.now() - this.t0 > this.dur + 1500)) this.stop(); }, this.dur + 1200);
-  },
-  stop() { this.token++; cancelAnimationFrame(this.raf); if (this.audioEl) { try { this.audioEl.pause(); this.audioEl.currentTime = 0; } catch (e) {} this.audioEl = null; } if ('speechSynthesis' in window) speechSynthesis.cancel(); const was = S.coach.speaking; S.coach.speaking = false; if (was) this.paint(); $$('[data-wave] i').forEach(i => (i.style.transform = '')); $$('[data-cap]').forEach(e => (e.scrollLeft = 0)); },
+  stop() { this.token++; cancelAnimationFrame(this.raf); if (this.audioEl) { try { this.audioEl.pause(); this.audioEl.currentTime = 0; } catch (e) {} this.audioEl = null; } const was = S.coach.speaking; S.coach.speaking = false; if (was) this.paint(); $$('[data-wave] i').forEach(i => (i.style.transform = '')); $$('[data-cap]').forEach(e => (e.scrollLeft = 0)); },
   tick() {
     if (!S.coach.speaking) return;
     const t = performance.now() - this.t0, r = clamp(t / this.dur, 0, 1), text = S.coach.text, ch = text[Math.min(text.length - 1, Math.floor(r * text.length))] || ' ';
@@ -1961,7 +1922,6 @@ function swap(root, html) {
   $$('[data-keep]', root).forEach(e => { if (keep[e.dataset.keep] !== undefined) e.scrollLeft = keep[e.dataset.keep]; const on = $('.on', e); if (on && (on.offsetLeft < e.scrollLeft || on.offsetLeft + on.offsetWidth > e.scrollLeft + e.clientWidth)) e.scrollLeft = on.offsetLeft - 60; });
 }
 buildRoutine();
-if ('speechSynthesis' in window) speechSynthesis.getVoices();                 // 음성 목록을 미리 불러옵니다
 
 /* ==========================================================================
    9. C. Crisp Commerce 화면: 한 화면에 결정 하나
@@ -2010,7 +1970,7 @@ function row(p, budget, step = 0, numbered = false) {
   const x = match(p), a = altInfo(p), sw = budget && a.better && p.alt.price < p.price;
   return `<article class="pi"><button class="pt" data-act="product" data-id="${p.id}" aria-label="${esc(p.brand + ' ' + p.name)}, ${p.coupang ? '쿠팡에서 확인' : won(p.price)}, 궁합도 ${x}%, 자세히 보기">${pimg(p)}<span>${numbered ? `<span class="by"><span class="step">${step}단계</span>${p.brand}</span>` : `<span class="by">${p.brand}</span>`}<h3>${p.name}</h3>${CPN_PRICE(p)}<span class="sp">${p.vol} · ${p.form}</span><span class="fit">궁합도 <b>${x}%</b></span></span></button>
     ${shadeHtml(p)}${chipHtml(p)}${tagHtml(p)}${alertHtml(p)}${sw ? `<p class="swapd"><b>${p.alt.brand} ${p.alt.name}</b> ${won(p.alt.price)}. 바꾸면 <b>${won(p.price - p.alt.price)}</b> 아껴요.</p>` : altHtml(p)}
-    <button class="btn line sm buy" data-act="buy" data-id="${p.id}">구매 안내 보기</button></article>`;
+    <button class="btn buy" data-act="buy" data-id="${p.id}">${p.coupang ? '쿠팡에서 보기' : '상세 보기'}</button></article>`;
 }
 const tblBtn = () => `<button class="txt" data-act="table" data-id="${S.table ? 0 : 1}">${S.table ? '카드로 보기' : '표로 보기'}</button>`;
 function vRoutine() {
@@ -2020,8 +1980,8 @@ function vRoutine() {
   return top + `<div class="total"><h1 class="sr">아침·저녁 루틴</h1><div class="half" role="group" aria-label="시간대"><button data-act="slot" data-id="am" class="${S.slot === 'am' ? 'on' : ''}">아침</button><button data-act="slot" data-id="pm" class="${S.slot === 'pm' ? 'on' : ''}">저녁</button></div>
     <p class="lab">${S.basis === '내 사진' ? '' : '예시 피부 기준, '}${L.length}개 제품 합계</p><p class="big">${won(S.budget ? T.budget : T.now)}</p>${T.swaps.length ? `<label class="switch" style="margin:0"><span>가성비로 보기 <small style="font-size:13px;font-weight:500;color:var(--ink3);margin-left:4px">${won(T.now - T.budget)} 절약</small></span><input type="checkbox" data-act="budget" ${S.budget ? 'checked' : ''}><i></i></label>` : ''}<div style="margin-top:12px">${adHtml()}</div></div>
     <div class="in bar2"><span class="cnt"><b>바르는 순서</b>궁합도는 데모 수치</span>${tblBtn()}</div>${S.table ? tableHtml(L) + '<div class="band"></div>' : L.map((p, i) => row(p, S.budget, i + 1, true)).join('')}
-    <div class="in" style="padding-top:22px"><h2 class="sec">${J.length ? '조합 알림 <small>' + J.length + '</small>' : '조합 알림'}</h2>${J.map(j => `<div class="al"><p class="alert k-${j.k}">${GLYPH[j.k]}<b>${KIND[j.k]}</b><span>${j.t}</span></p><small>근거: ${j.ev}</small>${j.fix ? `<button class="txt" data-act="fix" data-fix="${j.fix.act}" data-id="${j.fix.id || ''}" data-to="${j.fix.to || ''}">${j.fix.label}</button>` : ''}</div>`).join('') || `<div class="al"><p class="alert k-none">${GLYPH.none}<span>같이 쓰면 안 되는 성분이 없어요.</span></p></div>`}</div>
-    ${T.swaps.length ? `<div class="band"></div><div class="in"><h2 class="sec">비슷하고 더 저렴한 제품</h2><div class="rows">${T.swaps.map(s => `<div><span><b>${s.a.brand} ${s.a.name}</b><small>${shortName(s.p)} 대신 · ${s.a.why}</small></span><em>${won(s.save)} 절약</em></div>`).join('')}</div></div>` : ''}
+    <div class="in" style="padding-top:22px"><h2 class="sec">${J.length ? '같이 쓰면 좋아요 <small>' + J.length + '</small>' : '같이 쓰면 좋아요'}</h2>${J.map(j => `<div class="al"><p class="alert k-${j.k}">${GLYPH[j.k]}<b>${KIND[j.k]}</b><span>${j.t}</span></p>${j.fix ? `<button class="txt" data-act="fix" data-fix="${j.fix.act}" data-id="${j.fix.id || ''}" data-to="${j.fix.to || ''}">${j.fix.label}</button>` : ''}</div>`).join('') || `<div class="al"><p class="alert k-none">${GLYPH.none}<span>같이 쓰면 안 되는 성분이 없어요.</span></p></div>`}</div>
+    ${T.swaps.length ? `<div class="band"></div><div class="in"><h2 class="sec">더 알뜰한 대안</h2><div class="rows">${T.swaps.map(s => `<div><span><b>${s.a.brand} ${s.a.name}</b><small>${shortName(s.p)} 대신 · ${s.a.why}</small></span><em>${won(s.save)} 절약</em></div>`).join('')}</div></div>` : ''}
     <div class="band"></div><div class="in"><h2 class="sec">세럼 더하기</h2>${suggestions(S.slot).map(({ p, v, at }) => `<div class="al sgc"><button class="g1" data-act="product" data-id="${p.id}">${pimg(p)}<span><small>${p.brand}</small><b>${p.name}</b></span><em>${match(p)}%</em></button><p class="alert k-${v.k}">${GLYPH[v.k]}<b>${KIND[v.k]}</b><span>${v.t}</span></p><button class="txt" data-act="add" data-id="${p.id}" data-to="${at}">${slotName(at)}에 넣기</button></div>`).join('')}</div>${footHtml()}`;
 }
 function rowsDict() {
@@ -2034,7 +1994,7 @@ function vDict() {
 }
 function openCompare() {
   const L = S.dict.cmp.map(ingById), r = (h, f) => `<tr><th>${h}</th>${L.map(i => `<td>${f(i)}</td>`).join('')}</tr>`;
-  Sheet.open({ label: '성분 비교', html: `<table class="cmp cmpi"><thead><tr><th></th>${L.map(i => `<th>${i.ko}</th>`).join('')}</tr></thead><tbody>${r('역할', i => i.role)}${r('내 피부', i => STATE[ingFit(i)])}${r('적합 피부', i => i.types.join(', '))}${r('설명', i => i.desc)}${r('따로 쓰기', i => i.bad.map(b => ingById(b).ko).join(', ') || '없음')}${r('같이 쓰기', i => i.good.map(b => ingById(b).ko).join(', ') || '없음')}${r('제품', i => repProducts(i).length + '개')}${r('근거', i => i.ev)}</tbody></table><p class="hint">${MED_NOTE}</p>`, foot: '<button class="k-btn sub" data-act="c-clear">비교 비우기</button><button class="k-btn main" data-act="close-all">확인</button>' });
+  Sheet.open({ label: '성분 비교', html: `<table class="cmp cmpi"><thead><tr><th></th>${L.map(i => `<th>${i.ko}</th>`).join('')}</tr></thead><tbody>${r('역할', i => i.role)}${r('내 피부', i => STATE[ingFit(i)])}${r('적합 피부', i => i.types.join(', '))}${r('설명', i => i.desc)}${r('따로 쓰기', i => i.bad.map(b => ingById(b).ko).join(', ') || '없음')}${r('같이 쓰기', i => i.good.map(b => ingById(b).ko).join(', ') || '없음')}${r('제품', i => repProducts(i).length + '개')}</tbody></table><p class="hint">${MED_NOTE}</p>`, foot: '<button class="k-btn sub" data-act="c-clear">비교 비우기</button><button class="k-btn main" data-act="close-all">확인</button>' });
 }
 function vColor() {
   const t = toneResult(), I = t.info, pos = clamp((S.stat.temp - 0.08) / 0.24, 0.04, 0.96) * 100;
@@ -2197,11 +2157,10 @@ const PetArt = (() => {
    TONEID 미니 펫 컴패니언 엔진
    - 화면 요소의 실제 좌표를 읽어 그 옆까지 통통 뛰어가 지휘봉 끝을 정확히 갖다 댑니다
    - 가리킬 때마다 말풍선 자막과 한국어 나레이션을 함께 냅니다
-   - mp3 6종은 녹음된 인사말과 같은 자막에만 씁니다. 나머지 문장은 speechSynthesis(ko-KR)
+   - 모든 대사는 사람 목소리 MP3(assets/audio/lines/*.mp3)로 재생합니다. 실패하면 조용히 자막만 보여 줍니다
    본문 스크립트의 S, Coach, Sheet, UI, ACT, $, $$, clamp, josa, icon 을 그대로 씁니다
    ========================================================================== */
 const Companion = (() => {
-  const NAME = '승유님';                                   // 데모 기본 이름. 로그인 이름을 붙일 때 여기만 바꿉니다
   const PW = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pet-w')) || 78, PH = PW * 150 / 120, ART = PW / 120;      // 펫 크기(px)와 그림 배율
   const FOOT = 144 / 150, SHO = { x: 19, y: -43 }, HAND = 25;  // 발바닥, 어깨 위치, 어깨에서 봉 시작까지
   const LMIN = 10, LREST = 28, LMAX = 270;
@@ -2221,6 +2180,8 @@ const Companion = (() => {
   const recorded = () => RECORDED[S.coach.g][S.coach.voice];
   /* 코치 인사말도 녹음과 같은 문장으로 맞춥니다 */
   ['calm', 'clear', 'warm'].forEach(k => (LINES.hello[k] = () => RECORDED[S.coach.g][k].t.join(' ')));
+  /* 대사별 사람 목소리 MP3 (서아 차분 톤과 같은 ko-kr-storyteller-9) */
+  const lineMp3 = id => `assets/audio/lines/${id}.mp3`;
 
   /* ---------- 화면 조각 ---------- */
   const layer = document.createElement('div'); layer.className = 'pet-layer'; layer.id = 'pet-layer';
@@ -2345,32 +2306,22 @@ const Companion = (() => {
 
   /* ---------- 나레이션 ---------- */
   let audio = null, vt = 0;
-  function hush() { vt++; if (audio) { try { audio.pause(); } catch (e) {} audio = null; } if ('speechSynthesis' in window) speechSynthesis.cancel(); }
-  const koVoice = () => { const p = Coach.pickVoice(); return p; };
+  function hush() { vt++; if (audio) { try { audio.pause(); } catch (e) {} audio = null; } }
   /* 돌려주는 값: { kind, over(), part() }  part = 읽은 비율 */
   function speak(text, mp3) {
-    hush(); const id = vt, v = { kind: 'off', ended: true, t0: performance.now(), dur: text.replace(/\s/g, '').length * 150 + 300 };
+    hush(); const id = vt, v = { kind: 'none', ended: true, t0: performance.now(), dur: text.replace(/\s/g, '').length * 150 + 300 };
     v.part = () => clamp((performance.now() - v.t0) / v.dur, 0, 1);
     if (S.coach.mute) return v;
     if (!st.unlocked) { v.kind = 'locked'; return v; }
-    const tts = () => {
-      const pv = koVoice(), V = VOICES[S.coach.voice];
-      if (!('speechSynthesis' in window) || (speechSynthesis.getVoices().length && !pv.any)) { v.kind = 'none'; v.ended = true; note('voice', { how: 'none', text }); return; }
-      const u = new SpeechSynthesisUtterance(text); u.lang = 'ko-KR'; if (pv.v) u.voice = pv.v; u.rate = V.rate; u.pitch = S.coach.g === 'm' && pv.exact ? 1 : V[S.coach.g];
-      v.kind = 'tts'; v.ended = false; v.dur = text.replace(/\s/g, '').length * 165 / V.rate + 400; let started = false;
-      u.onstart = () => { started = true; v.t0 = performance.now(); note('voice', { how: 'tts-start', text }); };
-      u.onend = u.onerror = () => { if (id === vt) v.ended = true; };
-      setTimeout(() => { if (!started && id === vt) { v.ended = true; v.kind = 'none'; } }, 1500);
-      speechSynthesis.speak(u); st.utter = u; note('voice', { how: 'tts', lang: u.lang, text });
-    };
     if (mp3) {
       const a = new Audio(mp3); audio = a; v.kind = 'mp3'; v.ended = false; v.a = a;
       a.onloadedmetadata = () => { if (isFinite(a.duration)) v.dur = a.duration * 1000; };
       a.onplaying = () => { v.t0 = performance.now() - a.currentTime * 1000; note('voice', { how: 'mp3', src: mp3, text }); };
       a.onended = () => { if (id === vt) { v.ended = true; note('voice', { how: 'mp3-end', src: mp3, sec: +a.currentTime.toFixed(2) }); } };
-      a.onerror = () => { if (id === vt) tts(); };
-      const p = a.play(); if (p && p.catch) p.catch(() => { if (id === vt) tts(); });
-    } else tts();
+      /* 오디오 실패·자동재생 차단: 로봇 음성 대신 조용히 자막만 보여 줍니다 */
+      a.onerror = () => { if (id === vt) { v.kind = 'none'; v.ended = true; note('voice', { how: 'none', text }); } };
+      const p = a.play(); if (p && p.catch) p.catch(() => { if (id === vt) { v.kind = 'none'; v.ended = true; a.onended = null; a.onerror = null; } });
+    } else { note('voice', { how: 'none', text }); }
     return v;
   }
 
@@ -2381,14 +2332,14 @@ const Companion = (() => {
   const alive = tk => tk === st.token;
 
   async function hold(s, texts, v0, tk, pts) {
-    let v = v0, t0 = performance.now(), part = 0, pi = 0; const all = texts.join(' '), read = 1100 + all.replace(/\s/g, '').length * 82, rec = s.rec && recorded();
-    st.replay = () => { if (v.kind === 'locked' || v.kind === 'off') { v = speak(all, s.rec ? Coach.who().audio[S.coach.voice] : null); t0 = performance.now(); say.classList.remove('mute'); } };
+    let v = v0, t0 = performance.now(), part = 0, pi = 0; const all = texts.join(' '), read = 1100 + all.replace(/\s/g, '').length * 82, rec = s.rec && recorded(), mp3 = s.rec ? Coach.who().audio[S.coach.voice] : (s.mp3 ? lineMp3(s.mp3) : (s.id ? lineMp3(s.id) : null));
+    st.replay = () => { if (v.kind === 'locked' || v.kind === 'off') { v = speak(all, mp3); t0 = performance.now(); say.classList.remove('mute'); } };
     mood('talk');
     for (;;) {
       await wait(70); if (!alive(tk)) return false;
-      const el = performance.now() - t0, r = v.kind === 'mp3' || v.kind === 'tts' ? v.part() : clamp(el / (read * .7), 0, 1);
+      const el = performance.now() - t0, r = v.kind === 'mp3' ? v.part() : clamp(el / (read * .7), 0, 1);
       if (texts.length > 1) { const sec = v.kind === 'mp3' && v.a ? v.a.currentTime : r * rec.s, want = sec >= rec.at ? 1 : 0; if (want !== part) { part = want; if (S.coach.caption) { sayT.innerHTML = words(texts[part]); note('caption', { text: texts[part] }); } } }
-      const live = v.kind === 'mp3' || v.kind === 'tts'; say.classList.toggle('live', live && !v.ended);
+      const live = v.kind === 'mp3'; say.classList.toggle('live', live && !v.ended);
       if (live && texts.length === 1) { const ws = $$('span', sayT), n = all.length; let acc = 0; ws.forEach(w => { w.classList.toggle('said', acc <= r * n); acc += w.textContent.length + 1; }); }
       if (pts.length > 1) { const want = Math.min(pts.length - 1, Math.floor(r * pts.length)); if (want !== pi) { pi = want; st.anchor && (st.anchor.i = pi); aimAt(points(s, s.el())[pi]); } }
       if (r >= .97 || (live && v.ended)) { if (pet.dataset.mood === 'talk') mood(s.mood || 'smile'); }
@@ -2396,7 +2347,7 @@ const Companion = (() => {
       if (el >= read && v.ended && (pi >= pts.length - 1)) break;
       if (el > 15000) break;
     }
-    await wait(v.kind === 'mp3' || v.kind === 'tts' ? 380 : 300); return alive(tk);
+    await wait(v.kind === 'mp3' ? 380 : 300); return alive(tk);
   }
 
   async function runStep(s, i, tk) {
@@ -2408,7 +2359,7 @@ const Companion = (() => {
       hideSay(); setAim(-52, LREST); if (!await hopTo(x, edge - (down ? 26 : 0), 1, tk)) return false;
       st.flip = -1; paint(); aimAt({ x: x - 34, y: down ? edge + 2 : topSafe() + 6 }); showSay(s.far, bestBubble(petBox(x, edge - 26), size, obs, []));
       st.edge = () => page.scrollBy({ top: rectOf(s.el()).y - H() * .46, behavior: 'smooth' });
-      const ok = await hold({}, [s.far], speak(s.far), tk, [{}]); if (!ok) return false;
+      const ok = await hold({ mp3: s.farId }, [s.far], speak(s.far, s.farId ? lineMp3(s.farId) : null), tk, [{}]); if (!ok) return false;
       if (!visible(s.el()) && performance.now() - st.userAt > 2500) { st.edge(); note('scroll', { to: i }); }
       st.edge = null; const t0 = performance.now(); let last = -1;
       while (performance.now() - t0 < 9000) { await wait(90); if (!alive(tk)) return false; const y = page.scrollTop; if (visible(s.el()) && Math.abs(y - last) < 1) break; last = y; }
@@ -2421,7 +2372,7 @@ const Companion = (() => {
     if (s.wave) { setAim(-30, LREST); pet.classList.add('wave'); } else aimAt(points(s, s.el())[0]);
     if (!reduced()) await wait(150); if (!alive(tk)) return false;
     if (c.bub) showSay(texts[0], c.bub); else hideSay();
-    const ok = await hold(s, texts, speak(texts.join(' '), s.rec ? Coach.who().audio[S.coach.voice] : null), tk, s.wave ? [{}] : pts);
+    const ok = await hold(s, texts, speak(texts.join(' '), s.rec ? Coach.who().audio[S.coach.voice] : (s.id ? lineMp3(s.id) : null)), tk, s.wave ? [{}] : pts);
     pet.classList.remove('wave'); return ok;
   }
   async function tour(key, auto) {
@@ -2454,31 +2405,31 @@ const Companion = (() => {
   const SCRIPT = {
     call: () => [
       { rec: true, wave: true, el: () => $('.call-oval'), stand: k => { const o = rectOf($('.call-oval')), y = floorY(), x = W() * .5 + 84, pb = petBox(x, y, k), z = measure(recorded().t.reduce((a, b) => a.length > b.length ? a : b)); return { x, y, f: -1, bub: S.coach.caption ? { x: clamp(pb.x - z.w - 10, 10, W()), y: clamp(y - PH * k * .9, o.y + o.h + 10, y - z.h), ...z, side: 'r' } : null }; } },
-      { el: () => $('.call-oval'), at: o => [zone(o, .5, .17, 30), zone(o, .5, .56, 20)], say: `${NAME}, 이마랑 코가 번들거리는지 먼저 볼게요.` },
-      { el: () => $('.call-oval'), at: o => [zone(o, .76, .62, 26), zone(o, .27, .62, 26)], say: '양쪽 볼은 당김이랑 붉은기를 같이 봐요.' },
-      { el: () => $('.call-oval'), at: o => [zone(o, .5, .88, 24)], say: '턱은 트러블이 잘 올라오는 자리예요.' },
-      { el: () => $('.call-cap'), at: r => [{ x: r.x + r.w / 2, y: r.y + 10, r: 40 }], say: '그대로 계시다가 이 버튼을 눌러 주세요.', mood: 'wink' }],
+      { el: () => $('.call-oval'), at: o => [zone(o, .5, .17, 30), zone(o, .5, .56, 20)], id: 'call-face', say: '이마랑 코가 번들거리는지 먼저 볼게요.' },
+      { el: () => $('.call-oval'), at: o => [zone(o, .76, .62, 26), zone(o, .27, .62, 26)], id: 'call-cheek', say: '양쪽 볼은 당김과 붉은기를 같이 봐요.' },
+      { el: () => $('.call-oval'), at: o => [zone(o, .5, .88, 24)], id: 'call-chin', say: '턱은 트러블이 잘 올라오는 자리예요.' },
+      { el: () => $('.call-cap'), at: r => [{ x: r.x + r.w / 2, y: r.y + 10, r: 40 }], id: 'call-btn', say: '그대로 계시다가 이 버튼을 눌러 주세요.', mood: 'wink' }],
     home: () => [
-      { el: () => $('#page [data-act="shoot"]'), at: r => [{ x: r.x + r.w * .72, y: r.y + r.h * .3 }], say: '밝은 데서 한 장만 찍으면 돼요.' },
-      { el: () => $('#page [data-act="quick"]'), far: '사진이 어려우면 아래에서 골라도 돼요.', at: r => [{ x: r.x + Math.min(r.w, 90) * .6, y: r.y + r.h * .4 }], say: '사진이 어려우면 고민만 골라도 돼요.', mood: 'wink' }],
-    scan: () => [{ el: () => $('.ask h2'), at: r => [{ x: r.x + Math.min(r.w, 250), y: r.y + 13 }], say: '세안하고 나서 얼굴이 당기는지만 알려 주세요.' }],
+      { el: () => $('#page [data-act="shoot"]'), at: r => [{ x: r.x + r.w * .72, y: r.y + r.h * .3 }], id: 'home-shoot', say: '밝은 데서 한 장만 찍으면 돼요.' },
+      { el: () => $('#page [data-act="quick"]'), id: 'home-quick', farId: 'home-quick', far: '사진이 어려우면 고민만 골라도 돼요.', at: r => [{ x: r.x + Math.min(r.w, 90) * .6, y: r.y + r.h * .4 }], say: '사진이 어려우면 고민만 골라도 돼요.', mood: 'wink' }],
+    scan: () => [{ el: () => $('.ask h2'), at: r => [{ x: r.x + Math.min(r.w, 250), y: r.y + 13 }], id: 'scan-ask', say: '세안하고 나서 얼굴이 당기는지만 알려 주세요.' }],
     result: () => {
-      const low = lowest(), v = S.m[low], c = ranked('cleanser')[0], t = toneResult();
+      const low = lowest();
       return [
-        { el: () => $('.r131-hero [data-face]') || $('.r131-hero'), at: r => $('.r131-hero [data-face]') ? ZONE[low].map(z => zone(r, z[0], z[1], r.w * .11)) : [{ x: r.x + r.w - 46, y: r.y + Math.min(r.h * .4, 74), r: 26 }], say: `${NAME}은 ${josa(TOP1[low][0], '이/가')} 1순위예요. ${v}점이라 ${TOP1[low][1]}.` },
-        { el: () => $('.r131-step'), far: '맞는 폼클렌징도 골라 뒀어요.', at: r => { const g = $('.r131-step .pimg'), q = g ? rectOf(g) : r; return [{ x: q.x + q.w * .6, y: q.y + q.h * .45, r: 24 }]; }, say: `${NAME} 피부는 ${S.type}이라 ${c.brand} 폼클렌징을 써야 맞아요!`, mood: 'wink' },
-        { el: () => $('.r131-lock'), far: '추천 호수는 조금 아래에 있어요.', at: r => { const b = $('.r131-lock button'), q = b ? rectOf(b) : r; return [{ x: q.x + q.w * .5, y: q.y + 4, r: 22 }]; }, say: `호수는 ${UNDER[t.under]}톤 ${t.depth}호대로 보여요. 여기서 확인해 보세요.`, mood: 'happy' }];
+        { el: () => $('.r131-hero [data-face]') || $('.r131-hero'), at: r => $('.r131-hero [data-face]') ? ZONE[low].map(z => zone(r, z[0], z[1], r.w * .11)) : [{ x: r.x + r.w - 46, y: r.y + Math.min(r.h * .4, 74), r: 26 }], id: 'result-top', say: '가장 급한 고민 하나를 1순위로 골랐어요. 점수가 가장 낮은 곳부터 챙기면 돼요.' },
+        { el: () => $('.r131-step'), id: 'result-cleanser', farId: 'result-cleanser-far', far: '맞는 폼클렌징도 골라 뒀어요.', at: r => { const g = $('.r131-step .pimg'), q = g ? rectOf(g) : r; return [{ x: q.x + q.w * .6, y: q.y + q.h * .45, r: 24 }]; }, say: '피부 타입에 맞는 폼클렌징으로 바꿔 보세요. 세안부터가 시작이에요.', mood: 'wink' },
+        { el: () => $('.r131-lock'), id: 'result-shade', farId: 'result-shade-far', far: '추천 호수는 조금 아래에 있어요.', at: r => { const b = $('.r131-lock button'), q = b ? rectOf(b) : r; return [{ x: q.x + q.w * .5, y: q.y + 4, r: 22 }]; }, say: '바탕 톤에 맞는 예상 호수를 정리했어요. 여기서 확인해 보세요.', mood: 'happy' }];
     },
-    routine: () => S.cat !== 'mine' ? [{ el: () => $('#page .pi .fit b') || $('#page .pi'), at: r => [{ x: r.x + r.w, y: r.y + r.h / 2 }], say: `${NAME} 피부랑 잘 맞는 순서로 세워 뒀어요.` }] : [
-      { el: () => $('#page .pi .pimg'), at: r => [{ x: r.x + r.w * .7, y: r.y + r.h * .4, r: 26 }], say: () => `${slotName(S.slot)} ${S.routine[S.slot].length}단계예요. 위에서부터 차례로 바르면 돼요.` },
-      { el: () => $('#page [data-act="slot"][data-id="pm"]'), at: r => [{ x: r.x + r.w * .66, y: r.y + r.h * .6 }], say: '저녁에 바를 건 여기서 볼 수 있어요.' }],
+    routine: () => S.cat !== 'mine' ? [{ el: () => $('#page .pi .fit b') || $('#page .pi'), at: r => [{ x: r.x + r.w, y: r.y + r.h / 2 }], id: 'routine-fit', say: '피부에 잘 맞는 순서로 세워 뒀어요.' }] : [
+      { el: () => $('#page .pi .pimg'), at: r => [{ x: r.x + r.w * .7, y: r.y + r.h * .4, r: 26 }], id: 'routine-steps', say: '바르는 순서는 위에서부터 차례로 보면 돼요.' },
+      { el: () => $('#page [data-act="slot"][data-id="pm"]'), at: r => [{ x: r.x + r.w * .66, y: r.y + r.h * .6 }], id: 'routine-pm', say: '저녁에 바를 건 여기서 볼 수 있어요.' }],
     dict: () => [
-      { el: () => $('#page .find'), at: r => [{ x: r.x + r.w * .62, y: r.y + r.h * .55 }], say: '이름이 길면 초성만 넣어도 찾아요.' },
-      { el: () => $$('#page .trow')[1], at: r => [{ x: r.x + r.w * .3, y: r.y + r.h * .5 }], say: '이름을 누르면 같이 쓰면 안 되는 성분까지 나와요.' }],
-    color: () => { const t = toneResult(); return [
-      { el: () => $('#page .ax .ln i'), far: '', at: r => [{ x: r.x + r.w / 2, y: r.y + r.h / 2, r: 16 }], say: `${NAME}은 ${UNDER[t.under]}톤 ${t.depth}호대에 가까워요.` },
-      { el: () => $('#page .sh button'), far: '가까운 호수는 아래에 모아 뒀어요.', at: () => { const q = rectOf($('#page .sh .code')); return [{ x: q.x + 9, y: q.y + q.h / 2 }]; }, say: '쿠션은 이 호수부터 발라 보세요.', mood: 'happy' }]; },
-    unlocked: () => [{ el: () => $('#page .g12 button'), at: r => [{ x: r.x + r.w / 2, y: r.y + r.h / 2 }], say: () => `${toneResult().name}이에요. 색을 눌러서 대 보세요.`, mood: 'happy' }]
+      { el: () => $('#page .find'), at: r => [{ x: r.x + r.w * .62, y: r.y + r.h * .55 }], id: 'dict-cho', say: '이름이 길면 초성만 넣어도 찾아요.' },
+      { el: () => $$('#page .trow')[1], at: r => [{ x: r.x + r.w * .3, y: r.y + r.h * .5 }], id: 'dict-tap', say: '이름을 누르면 같이 쓰면 안 되는 성분까지 나와요.' }],
+    color: () => { return [
+      { el: () => $('#page .ax .ln i'), far: '', at: r => [{ x: r.x + r.w / 2, y: r.y + r.h / 2, r: 16 }], id: 'color-tone', say: '가까운 톤과 호수대를 색표로 보여 드릴게요.' },
+      { el: () => $('#page .sh button'), id: 'color-shade', farId: 'color-shade-far', far: '가까운 호수는 아래에 모아 뒀어요.', at: () => { const q = rectOf($('#page .sh .code')); return [{ x: q.x + 9, y: q.y + q.h / 2 }]; }, say: '쿠션은 이 호수부터 발라 보세요.', mood: 'happy' }]; },
+    unlocked: () => [{ el: () => $('#page .g12 button'), at: r => [{ x: r.x + r.w / 2, y: r.y + r.h / 2 }], id: 'unlocked', say: '퍼스널컬러 결과예요. 색을 눌러서 대 보세요.', mood: 'happy' }]
   };
 
   /* ---------- 화면이 바뀔 때 ---------- */
@@ -2582,15 +2533,6 @@ const Companion = (() => {
   /* 영통 소리 끄기 버튼: 원래 동작(S.coach.mute) 뒤에 하던 나레이션도 멈춥니다 */
   $('#call').addEventListener('click', e => { if (e.target.closest('[data-call="mute"]')) setTimeout(() => { if (S.coach.mute) hush(); }, 0); });
 
-  /* 본문 코치 음성: 인사말만 mp3, 나머지는 자막 그대로 읽습니다 */
-  Coach.play = function () {
-    this.stop(); const id = ++this.token, V = VOICES[S.coach.voice], text = S.coach.text, rec = S.coach.scene === 'hello';
-    this.dur = text.replace(/\s/g, '').length * 165 / V.rate + 500; S.coach.speaking = true; S.coach.note = ''; this.t0 = performance.now(); this.paint(); this.tick();
-    if (S.coach.mute) { this._playTtsFallback(id, V, text, true); return; }
-    if (!rec) { this._playTtsFallback(id, V, text, false); return; }
-    const a = new Audio(this.who().audio[S.coach.voice]); this.audioEl = a; a.onloadedmetadata = () => { if (id === this.token && isFinite(a.duration)) this.dur = a.duration * 1000; }; a.onplay = () => { if (id === this.token) this.t0 = performance.now(); }; a.onended = () => { if (id === this.token) this.stop(); };
-    const no = () => { if (id === this.token) this._playTtsFallback(id, V, text, false); }; a.onerror = no; a.play().catch(no);
-  };
 
   /* ---------- 비교 런처에서 화면을 바꿀 때 ---------- */
   function show(id) {
@@ -2612,7 +2554,7 @@ const Companion = (() => {
     const q = /[?&#]screen=(\w+)/.exec(location.search + location.hash); if (q) show(q[1]);
     sync();
   }
-  return { start, tour, show, stop, openPanel, log, name: NAME, script: SCRIPT, recorded: RECORDED, state: () => ({ x: st.x, y: st.y, k: st.k, aim: st.aim, len: st.len, step: st.step, key: st.key, tour: st.tour, touring: st.touring, moving: st.moving, unlocked: st.unlocked, tip: tipNow(), say: say.classList.contains('on') ? sayT.textContent : '', hidden: layer.classList.contains('off'), box: petBox(st.x, st.y, st.k) }) };
+  return { start, tour, show, stop, openPanel, log, name: '', script: SCRIPT, recorded: RECORDED, state: () => ({ x: st.x, y: st.y, k: st.k, aim: st.aim, len: st.len, step: st.step, key: st.key, tour: st.tour, touring: st.touring, moving: st.moving, unlocked: st.unlocked, tip: tipNow(), say: say.classList.contains('on') ? sayT.textContent : '', hidden: layer.classList.contains('off'), box: petBox(st.x, st.y, st.k) }) };
 })();
 </script>
 <script id="theme-script">
@@ -2734,7 +2676,7 @@ Coach.compose(); UI.renderCoach(); UI.render();
     else if (k === 'mute') {
       C.muted = !C.muted; b.classList.toggle('muted', C.muted); b.setAttribute('aria-pressed', C.muted);
       if (muteTxt) muteTxt.textContent = C.muted ? '소리 켜기' : '소리 끄기';
-      S.coach.mute = C.muted; if (C.muted) { try { Coach.stop(); } catch (e) {} try { speechSynthesis.cancel(); } catch (e) {} }
+      S.coach.mute = C.muted; if (C.muted) { try { Coach.stop(); } catch (e) {} }
     }
     else if (k === 'end' || k === 'photo') endCall();
   });
@@ -2801,6 +2743,31 @@ Coach.compose(); UI.renderCoach(); UI.render();
 <script id="start-script">
 Companion.start();
 </script>
-<style id="coupang-patch-css">.pimg:has(img[src*="assets/coupang/"]){background:#fff}.pimg img[src*="assets/coupang/"]{mix-blend-mode:normal!important;object-fit:contain!important;background:#fff}.pr.cp b{font-size:13px!important;letter-spacing:-.02em}.pr.cp small{font-size:11px!important;color:var(--ink3)}a.cp-go{display:flex;align-items:center;justify-content:center;width:100%;margin-top:12px;text-decoration:none}a.k-btn.main{text-decoration:none}</style>
+<style id="coupang-patch-css">
+/* 제품 사진: 라운드 썸네일 카드로 통일 */
+.pimg{background:#f5f2ea!important;border-radius:14px!important;overflow:hidden}
+.pimg img{object-fit:contain!important;padding:8px;box-sizing:border-box;background:transparent!important}
+.pimg:has(img[src*="assets/coupang/"]) img{mix-blend-mode:multiply!important;filter:contrast(1.06) saturate(1.02)!important}
+.reps .pimg,.sgc .pimg,.sh .pimg,.hero .pimg,.r131-step .pimg{background:#f5f2ea!important;border-radius:14px!important}
+/* 루틴 제품 카드 */
+#page > .pi{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin:0 14px 14px;padding:16px 14px 16px;gap:11px}
+.pi .pt{grid-template-columns:104px 1fr!important;gap:14px;align-items:center}
+.pi:nth-of-type(even) .pt{grid-template-columns:104px 1fr!important}
+.pi:nth-of-type(even) .pimg{order:0}
+.pi .pimg{width:104px;aspect-ratio:1/1;background:#f5f2ea!important;border-radius:14px!important}
+.pi .pt h3{font-size:17px;line-height:24px;letter-spacing:-.03em}
+.pi .pt .sp,.pi .pt .by{font-size:12.5px}
+.pi .chips{font-size:13px;line-height:20px}
+.pi .alt{font-size:13px}
+.pi .btn.buy{width:100%;min-height:44px;margin-top:6px;padding:0 14px;border:1px solid var(--ink);border-radius:12px!important;background:var(--surface);color:var(--ink);justify-content:center;font-weight:600;font-size:14px}
+.pi .btn.buy:active{background:var(--fill)}
+.al,.rows>div{border-color:var(--line)}
+/* 라운드 버튼 */
+.k-btn{border-radius:14px!important}
+a.k-btn.main{text-decoration:none}
+a.cp-go{border-radius:14px!important}
+/* 탭바 위로 올라간 펫 자리: 바닥 그림자 매트는 숨김 */
+.pet-home::after{display:none}
+</style>
 </body>
 </html>
