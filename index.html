@@ -479,6 +479,21 @@ button{transition:transform 80ms}button:active{transform:scale(.98)}.strip butto
 .dictsrc{margin:0 4px 12px;font-size:12.500px;line-height:18px;color:var(--ink2)}
 .dictsrc b{color:var(--mint-ink);font-weight:700}
 </style>
+<style id="v831-style">
+/* v8.3.1: 가격 숫자 정렬(고정폭 숫자) · 화사한 민트 팔레트 · PC 배경 TONEID 워터마크 민트 */
+:root{--mint:#2CD9C5;--mint-p:#3CE2CE;--mint-p2:#25C9B6;--mint-h:#25C9B6;--mint-s:#E6FBF8;--mint-ink:#0F5C52}
+/* 화사한 민트 바탕 + 진한 차콜 글자(#191F28) — 대비 10.22:1, hover/눌림 #25C9B6 7.97:1 */
+.btn.act{background:var(--mint-p);color:#191F28}
+.btn.act:active,.pcl .btn.act:hover{background:var(--mint-h)}
+.b-cta{background:var(--mint-p);color:#191F28}
+.b-cta:hover{background:var(--mint-h)}
+.dPair h3 i{color:#191F28}
+.dcombo .ic,.ck .on .ic{color:var(--mint-ink)}
+/* PC 배경 대형 TONEID 워터마크: 흐린 회색(#EBEDF1) → 은은하고 화사한 민트 */
+.lp .b-title{color:rgba(44,217,197,.26)}
+/* 가격·정가·할인율·용량 숫자: Pretendard 고정폭 숫자(tnum)로 0~9 폭 통일 — 숫자 자간 들쭉날쭉 0 */
+.cpv,.oldp,.offp,.pv,.pc-p,.pc-p b,.price,.price b,.price small,.pt .pr,.pt .pr b,.pt .pr small,.buyrow p,.buyrow p b,.buyrow .oldp,.total .big{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;letter-spacing:-0.02em}
+</style>
 </head>
 <body data-concept="b">
 <header class="lhead">
