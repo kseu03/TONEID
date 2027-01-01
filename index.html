@@ -1640,6 +1640,7 @@ const Sheet = {
       <div class="k-head" data-drag><span class="k-grab" aria-hidden="true"></span>${this.stack.length > 1 ? `<button class="k-ib" data-act="close" aria-label="이전으로">${icon('back')}</button>` : '<span class="k-ib"></span>'}<h2>${esc(o.label)}</h2><button class="k-ib" data-act="close-all" aria-label="닫기">${icon('close')}</button></div>
       <div class="k-body">${html}</div>${foot ? `<div class="k-foot">${foot}</div>` : ''}</section>`);
     root.classList.add('on'); const s = $('.k-sheet', root), b = $('.k-body', root); b.scrollTop = fresh ? 0 : (o.top || 0);
+    if (fresh) { const top0 = () => { if (document.contains(b) && this.stack[this.stack.length - 1] === o) b.scrollTop = 0; }; requestAnimationFrame(top0); setTimeout(top0, 90); setTimeout(top0, 360); }
     s.focus({ preventScroll: true }); this.drag(s); if (o.after) o.after(s);
   },
   refresh() { if (!this.stack.length) return; const b = $('.k-body'); this.stack[this.stack.length - 1].top = b ? b.scrollTop : 0; this.draw(false); },
@@ -1774,9 +1775,9 @@ const COACHES = {
   m: { name: '지안', img: 'assets/teacher-m.png', video: null, label: '남성', audio: { calm: 'assets/audio/jian-calm.mp3', clear: 'assets/audio/jian-crisp.mp3', warm: 'assets/audio/jian-warm.mp3' } }
 };
 const VOICES = {
-  calm:  { name: '차분하게', rate: 0.92, f: 0.95, m: 0.70, note: '짧고 단정한 문장' },
-  clear: { name: '또렷하게', rate: 1.06, f: 1.05, m: 0.80, note: '결론과 숫자부터' },
-  warm:  { name: '다정하게', rate: 0.98, f: 1.15, m: 0.88, note: '한 번에 하나씩 권유' }
+  calm:  { name: '차분하게', rate: 0.92, f: 0.95, m: 0.70, note: '차분하고 편안한 톤' },
+  clear: { name: '또렷하게', rate: 1.06, f: 1.05, m: 0.80, note: '핵심부터 또렷하게' },
+  warm:  { name: '다정하게', rate: 0.98, f: 1.15, m: 0.88, note: '친근하고 다정하게' }
 };
 const LINES = {
   hello:   { calm: n => `${n}입니다. 밝은 곳에서 정면을 봐 주세요.`, clear: n => `${josa(n, '이에요/예요')}. 사진 한 장이면 돼요.`, warm: n => `${josa(n, '이에요/예요')}. 편하게 정면만 봐 주세요.` },
@@ -2506,11 +2507,13 @@ const Companion = (() => {
   /* ---------- 컴패니언 패널 ---------- */
   let pv = null;
   const G = ['f', 'm'], VK = ['calm', 'clear', 'warm'];
-  const panelHtml = () => `<div class="cpn"><div class="cpn-who" role="group" aria-label="코치 고르기">${G.map(g => `<button type="button" data-act="coach-g" data-id="${g}" aria-pressed="${S.coach.g === g}" class="${S.coach.g === g ? 'on' : ''}"><span class="cpn-fig" data-mood="${S.coach.g === g ? 'happy' : 'smile'}" style="--aim:-46deg">${PetArt.svg(g)}</span><b>${COACHES[g].name}</b><small>${COACHES[g].label}</small></button>`).join('')}</div>
-    <h4 id="cpn-v">목소리</h4><ul class="cpn-voc" aria-labelledby="cpn-v">${G.flatMap(g => VK.map(v => { const on = S.coach.g === g && S.coach.voice === v, n = `${COACHES[g].name} ${VOICES[v].name}`, play = pv && pv.id === g + v; return `<li class="${on ? 'on' : ''}"><button type="button" class="cpn-pick" data-act="voice-pick" data-g="${g}" data-v="${v}" aria-pressed="${on}"><i></i><b>${n}</b><small>${VOICES[v].note}</small></button><button type="button" class="cpn-play" data-act="voice-play" data-g="${g}" data-v="${v}" aria-label="${n} ${play ? '멈추기' : '들어 보기'}">${icon(play ? 'stop' : 'play')}</button></li>`; })).join('')}</ul>
+  const panelHtml = () => `<div class="cpn"><div class="cpn-who" role="group" aria-label="코치 고르기">${G.map(g => `<button type="button" data-act="coach-g" data-id="${g}" aria-pressed="${S.coach.g === g}" class="${S.coach.g === g ? 'on' : ''}"><span class="cpn-fig" data-mood="${S.coach.g === g ? 'happy' : 'smile'}" style="--aim:-46deg">${PetArt.svg(g)}</span><b>${COACHES[g].name}</b><small>${COACHES[g].label}</small><i class="cpn-chk" aria-hidden="true">${icon('check')}</i></button>`).join('')}</div>
+    <h4 id="cpn-v">목소리</h4><ul class="cpn-voc" aria-labelledby="cpn-v">${G.flatMap(g => VK.map(v => { const on = S.coach.g === g && S.coach.voice === v, n = `${COACHES[g].name} ${VOICES[v].name}`, play = pv && pv.id === g + v; return `<li class="${on ? 'on' : ''}"><button type="button" class="cpn-pick" data-act="voice-pick" data-g="${g}" data-v="${v}" aria-pressed="${on}"><i></i><b>${n}</b><small>${VOICES[v].note}</small></button><button type="button" class="cpn-play${play ? ' playing' : ''}" data-act="voice-play" data-g="${g}" data-v="${v}" aria-label="${n} ${play ? '멈추기' : '들어 보기'}">${icon(play ? 'stop' : 'play')}</button></li>`; })).join('')}</ul>
     <p class="cpn-cap" aria-live="polite">${pv ? esc(RECORDED[pv.g][pv.v].t.join(' ')) : ''}</p>
-    <label class="switch"><span>자막 보기</span><input type="checkbox" data-change="caption" ${S.coach.caption ? 'checked' : ''}><i></i></label>
-    <label class="switch"><span>소리 켜기</span><input type="checkbox" data-change="sound" ${S.coach.mute ? '' : 'checked'}><i></i></label>
+    <div class="cpn-tog">
+      <label class="switch"><span>자막 보기</span><input type="checkbox" data-change="caption" ${S.coach.caption ? 'checked' : ''}><i></i></label>
+      <label class="switch"><span>소리 켜기</span><input type="checkbox" data-change="sound" ${S.coach.mute ? '' : 'checked'}><i></i></label>
+    </div>
     ${S.coach.note ? `<p class="hint">${S.coach.note}</p>` : ''}<p class="hint">서아와 지안은 실제 사람이 아닌 가상 캐릭터예요. 의료인이 아니고, 성분표와 내 지표만 보고 설명해요.</p></div>`;
   function openPanel() { stop(); stopPreview(); Coach.stop(); Sheet.open({ label: '코치 설정', size: 'auto', cls: 'coachset', html: panelHtml, foot: '<button class="k-btn main" type="button" data-act="pet-again">이 화면 다시 안내받기</button>' }); }
   function stopPreview() { if (pv) { try { pv.a.pause(); } catch (e) {} pv = null; } }
@@ -2768,6 +2771,60 @@ a.k-btn.main{text-decoration:none}
 a.cp-go{border-radius:14px!important}
 /* 탭바 위로 올라간 펫 자리: 바닥 그림자 매트는 숨김 */
 .pet-home::after{display:none}
+</style>
+
+<style id="coachsheet-css">
+/* ═══ 코치 설정 시트 · iOS 라운드 카드와 알약 토글 ═══ */
+.k-sheet.coachset{border-radius:28px 28px 0 0;overflow:hidden;box-shadow:0 -1px 0 rgba(43,20,32,.05),0 -22px 48px -28px rgba(43,20,32,.42)}
+.k-sheet.coachset .k-head{padding:14px 10px 7px}
+.k-sheet.coachset .k-grab{top:7px;width:38px;height:4.5px;margin-left:-19px;border-radius:99px;background:rgba(43,20,32,.16)}
+.k-sheet.coachset .k-head h2{font-size:16.5px;font-weight:700;letter-spacing:-.03em}
+.k-sheet.coachset .k-ib{border-radius:50%;color:var(--ink)}
+.k-sheet.coachset .k-body{padding:4px var(--pad) 14px;overflow-anchor:none;scroll-behavior:auto}
+.k-sheet.coachset .k-foot{border-top:1px solid rgba(43,20,32,.07);padding-top:10px;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+.k-sheet.coachset .k-foot .k-btn.main{min-height:52px;border-radius:14px!important;font-size:16px;font-weight:700;letter-spacing:-.02em}
+.coachset button{-webkit-tap-highlight-color:transparent}
+
+/* 코치 고르기 */
+.coachset .cpn h4{font-size:13px;line-height:18px;font-weight:700;letter-spacing:-.01em;color:var(--ink2);margin:12px 4px 6px}
+.coachset .cpn-who{grid-template-columns:1fr 1fr;gap:12px;margin-top:0}
+.coachset .cpn-who button{position:relative;padding:11px 10px 11px;border:1.500px solid rgba(43,20,32,.10);border-radius:16px;background:#FFFCF4;box-shadow:none;transition:border-color .2s ease,background-color .2s ease,box-shadow .2s ease}
+.coachset .cpn-who button:active{transform:scale(.98)}
+.coachset .cpn-who button.on{border-color:var(--act);background:rgba(122,24,52,.05);box-shadow:0 8px 18px -14px rgba(122,24,52,.55)}
+.coachset .cpn-fig{display:flex;justify-content:center;width:80px;padding-top:6px;margin:0 0 6px;transform:translateX(-4px);overflow:visible}
+.coachset .cpn-fig svg{display:block;width:100%;height:auto;overflow:visible}
+.coachset .cpn-who b{font-size:16px;line-height:22px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.coachset .cpn-who small{font-size:12.500px;line-height:17px;color:var(--ink3)}
+.cpn-chk{position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--act);color:#FFF9EF;opacity:0;transform:scale(.5);transition:opacity .18s ease,transform .22s cubic-bezier(.34,1.560,.64,1)}
+.cpn-who button.on .cpn-chk{opacity:1;transform:none}
+.cpn-chk .ic{width:13px;height:13px;stroke-width:2.600}
+
+/* 목소리 */
+.coachset .cpn-voc{display:block;background:#FFFCF4;border:1px solid rgba(43,20,32,.08);border-radius:16px;padding:2px 14px;overflow:hidden}
+.coachset .cpn-voc li{grid-template-columns:1fr 44px;border-bottom:1px solid rgba(43,20,32,.07)}
+.coachset .cpn-voc li:last-child{border-bottom:0}
+.coachset .cpn-pick{grid-template-columns:20px auto 1fr;gap:0 12px;min-height:44px}
+.coachset .cpn-pick i{width:20px;height:20px;border:1.500px solid rgba(43,20,32,.22);background:transparent;transition:border-color .18s,background-color .18s,box-shadow .18s}
+.coachset .cpn-voc .on .cpn-pick i{border-color:var(--act);background:var(--act);box-shadow:inset 0 0 0 4.200px #FFFCF4}
+.coachset .cpn-pick b{font-size:15px;font-weight:500;letter-spacing:-.02em;color:var(--ink)}
+.coachset .cpn-voc .on .cpn-pick b{font-weight:700}
+.coachset .cpn-pick small{font-size:12px;color:var(--ink3)}
+.coachset .cpn-play{width:40px;height:40px;justify-self:end;border-radius:50%;background:rgba(163,18,63,.07);color:var(--act);transition:background-color .18s ease,color .18s ease}
+.coachset .cpn-play:active{transform:scale(.92);background:rgba(163,18,63,.14)}
+.coachset .cpn-play .ic{width:18px;height:18px}
+.coachset .cpn-play.playing{background:var(--act);color:#FFF9EF}
+.coachset .cpn-cap{font-size:12.500px;line-height:18px;color:var(--ink2);margin:8px 4px 0}
+.coachset .cpn-cap:empty{display:none}
+
+/* 자막 · 소리 토글 */
+.coachset .cpn-tog{margin-top:12px;background:#FFFCF4;border:1px solid rgba(43,20,32,.08);border-radius:16px;padding:0 14px}
+.coachset .cpn-tog .switch{min-height:48px;margin:0;font-size:15px;font-weight:600;letter-spacing:-.02em;color:var(--ink);border-bottom:1px solid rgba(43,20,32,.07);user-select:none;-webkit-user-select:none}
+.coachset .cpn-tog .switch:last-child{border-bottom:0}
+.coachset .switch i{flex:none;width:48px;height:28px;border-radius:999px;background:#DCD3C4;transition:background-color .22s ease}
+.coachset .switch i::after{left:2px;top:2px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(43,20,32,.30),0 0 0 .500px rgba(43,20,32,.06);transition:transform .22s cubic-bezier(.4,0,.2,1),background-color .22s ease}
+.coachset .switch input:checked+i{background:var(--act)}
+.coachset .switch input:checked+i::after{transform:translateX(20px);background:#fff}
+.coachset .cpn .hint{margin:8px 4px 0;font-size:12px;line-height:17px;color:var(--ink3)}
 </style>
 </body>
 </html>
