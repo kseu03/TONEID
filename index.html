@@ -417,7 +417,10 @@ button{transition:transform 80ms}button:active{transform:scale(.98)}.strip butto
 .top .brand::after{width:5px;height:5px;margin-left:4px;vertical-align:3px}
 .btn.act{background:var(--mint-p)}.btn.act:active{background:var(--mint-p2)}
 .b-cta{background:var(--mint-p)}.b-cta:hover{background:var(--mint-p2)}
-.call-cap .ring i{background:var(--mint)}
+/* 아이폰 기본 카메라 셔터: 얇은 흰 링(3px) + 4px 어두운 틈 + 순백(#FFFFFF) 원, 누를 때 살짝 줄어듦 */
+.call-cap .ring{background:rgba(0,0,0,.28)}
+.call-cap .ring i{background:#FFFFFF;transition:transform .12s var(--ease)}
+.call-cap:active .ring i{transform:scale(.93)}
 .bd.ok,.bd.g-good{background:var(--mint-s);color:var(--mint-ink)}
 .bd.src{background:var(--mint-s);color:var(--mint-ink)}
 .bd.muted{background:var(--fill);color:var(--ink3)}
@@ -488,8 +491,9 @@ button{transition:transform 80ms}button:active{transform:scale(.98)}.strip butto
 .b-cta:hover{background:var(--mint-h)}
 .dPair h3 i{color:#191F28}
 .dcombo .ic,.ck .on .ic{color:var(--mint-ink)}
-/* PC 배경 대형 TONEID 워터마크: 흐린 회색(#EBEDF1) → 아주 옅은 민트(.08) */
-.lp .b-title{color:rgba(44,217,197,.08)}
+/* PC 배경 대형 TONEID 워터마크: 화사한 민트 55% — 배경과 또렷이 나뉘는 브랜드 마크 */
+.lp .b-title{color:rgba(44,217,197,.55)}
+.nglab{font-size:.72em;color:var(--ink3);margin:0 .3em 0 .35em;font-weight:500}
 /* 가격·정가·할인율·용량 숫자: Pretendard 고정폭 숫자(tnum)로 0~9 폭 통일 — 숫자 자간 들쭉날쭉 0 */
 .cpv,.oldp,.offp,.pv,.pc-p,.pc-p b,.price,.price b,.price small,.pt .pr,.pt .pr b,.pt .pr small,.buyrow p,.buyrow p b,.buyrow .oldp,.total .big{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;letter-spacing:-0.02em}
 </style>
@@ -687,10 +691,10 @@ const TR = {
   '왜 이 성분인가 · 성분과 근거': ['Why these ingredients: role and sources', 'なぜこの成分？ 成分と根拠', '为什么是这些成分 · 成分与依据'], '성분을 누르면 식약처·국내 논문·PubMed 원문 링크를 볼 수 있어요.': ['Tap an ingredient for links to MFDS, Korean papers and PubMed.', '成分を押すと食薬処・韓国の論文・PubMedの原文リンクが見られます。', '点击成分可查看食药处、韩国论文和PubMed原文链接。'],
   '식약처': ['MFDS', '食薬処', '食药处'], '국내 논문': ['Korean papers', '韓国の論文', '韩国论文'], '확인한 출처: {s}': ['Sources checked: {s}', '確認した出典: {s}', '已确认的来源：{s}'],
   '예시로 보여 드리는 등급이고 실제 측정이 아니에요. 팔레트를 누르면 색만 바뀌어요.': ['Sample ratings, not a real measurement. Palettes only change the colours.', 'サンプルの目安で、実際の測定ではありません。パレットを押すと色だけが変わります。', '这是示例等级，并非实际测量。点击色板只会改变颜色。'],
-  '기본순': ['Default order', '基本順', '默认排序'], '할인율 높은 순': ['Biggest discount', '割引率が高い順', '折扣从高到低'], '쿠팡 실측가 낮은 순': ['Lowest Coupang price', 'Coupang実測価格が安い順', 'Coupang实测价从低到高'], '용량당 가격 낮은 순': ['Lowest price per size', '容量あたりの価格が安い順', '单位容量价格从低到高'], '핵심 성분 수 적은 순': ['Fewest key ingredients', '主な成分が少ない順', '核心成分从少到多'], '잘 맞음 먼저': ['Good matches first', '「合う」を先に', '很合适的在前'], '♡ 저장한 것 먼저': ['♡ Saved first', '♡ 保存したものを先に', '♡ 收藏的在前'], '구매 링크 있는 제품 먼저': ['Products with a shopping link first', '購入リンクのある製品が先', '有购买链接的产品在前'],
-  '기준: 구매 링크가 있는 제품 먼저, 그다음 내 피부 참고 등급': ['Order: products with a shopping link, then your reference rating', '基準: 購入リンクのある製品、次に自分の肌の目安', '依据：有购买链接的在前，其次为你的参考等级'], '기준: 구매 링크가 있는 제품 먼저, 그다음 예시 피부 참고 등급': ['Order: products with a shopping link, then a sample skin’s reference rating', '基準: 購入リンクのある製品、次にサンプル肌の目安', '依据：有购买链接的在前，其次为示例肌肤的参考等级'],
+  '내 피부 맞춤순': ['Best for your skin', '肌に合う順', '适合我的顺序'], '할인율 높은 순': ['Biggest discount', '割引率が高い順', '折扣从高到低'], '쿠팡 실측가 낮은 순': ['Lowest Coupang price', 'Coupang実測価格が安い順', 'Coupang实测价从低到高'], '용량당 가격 낮은 순': ['Lowest price per size', '容量あたりの価格が安い順', '单位容量价格从低到高'], '핵심 성분 수 적은 순': ['Fewest key ingredients', '主な成分が少ない順', '核心成分从少到多'], '잘 맞음 먼저': ['Good matches first', '「合う」を先に', '很合适的在前'], '♡ 저장한 것 먼저': ['♡ Saved first', '♡ 保存したものを先に', '♡ 收藏的在前'], '구매 링크 있는 제품 먼저': ['Products with a shopping link first', '購入リンクのある製品が先', '有购买链接的产品在前'],
+  '기준: 내 피부 참고 등급이 잘 맞는 순 · 구매 가능 여부는 배지로만 표시': ['Order: best matches for your reference rating · buy availability shown as a badge only', '基準: 自分の肌の目安に合う順 · 購入可否はバッジのみで表示', '依据：按你的参考等级贴合度排序 · 是否有购买链接仅以徽标标示'], '기준: 예시 피부 참고 등급이 잘 맞는 순 · 구매 가능 여부는 배지로만 표시': ['Order: best matches for the sample skin’s reference rating · buy availability shown as a badge only', '基準: サンプル肌の目安に合う順 · 購入可否はバッジのみで表示', '依据：按示例肌肤参考等级贴合度排序 · 是否有购买链接仅以徽标标示'],
   '기준: 할인율(정가 대비 쿠팡 실측가) · {d}': ['Order: discount (Coupang price vs list price) · {d}', '基準: 割引率（定価に対するCoupang実測価格）· {d}', '依据：折扣率（Coupang实测价对比原价）· {d}'], '기준: 쿠팡 실측가가 낮은 제품부터 · {d}': ['Order: lowest Coupang price first · {d}', '基準: Coupang実測価格が安い製品から · {d}', '依据：Coupang实测价从低到高 · {d}'], '기준: 100ml당 가격, g 단위 제품은 그 뒤에 10g당 가격 · {d}': ['Order: price per 100ml, then products sold by weight per 10g · {d}', '基準: 100mlあたりの価格、g表示の製品はその後に10gあたり · {d}', '依据：每100ml价格，按克计的产品随后按每10g排列 · {d}'],
-  '기준: 이 화면에 적은 핵심 성분 수 (전성분 수가 아니에요)': ['Order: number of key ingredients shown here (not the full ingredient list)', '基準: この画面に載せた主な成分の数（全成分の数ではありません）', '依据：此处列出的核心成分数量（不是全成分数量）'], '기준: 내 피부 참고 등급 (잘 맞음 → 보통 → 주의)': ['Order: your reference rating (good, fair, caution)', '基準: 自分の肌の目安（合う → ふつう → 注意）', '依据：你的参考等级（很合适 → 一般 → 注意）'], '기준: 내가 ♡ 저장한 제품 먼저, 나머지는 기본순': ['Order: products you saved with ♡, then the default order', '基準: ♡で保存した製品が先、残りは基本順', '依据：♡收藏的产品在前，其余为默认排序'],
+  '기준: 이 화면에 적은 핵심 성분 수 (전성분 수가 아니에요)': ['Order: number of key ingredients shown here (not the full ingredient list)', '基準: この画面に載せた主な成分の数（全成分の数ではありません）', '依据：此处列出的核心成分数量（不是全成分数量）'], '기준: 내 피부 참고 등급 (잘 맞음 → 보통 → 주의)': ['Order: your reference rating (good, fair, caution)', '基準: 自分の肌の目安（合う → ふつう → 注意）', '依据：你的参考等级（很合适 → 一般 → 注意）'], '기준: 내가 ♡ 저장한 제품 먼저, 나머지는 내 피부 맞춤순': ['Order: products you saved with ♡, then best for your skin', '基準: ♡で保存した製品が先、残りは肌に合う順', '依据：♡收藏的产品在前，其余按适合我的顺序'],
   '정렬 바꾸기, 지금 {s}': ['Change sort order, now {s}', '並び替え、現在は{s}', '更改排序，当前为{s}'], '잘 맞음만': ['Good matches only', '「合う」だけ', '只看很合适'], '이 조건에는 잘 맞음 등급인 제품이 없어요': ['No good matches with these filters', 'この条件に「合う」の製品はありません', '此条件下没有“很合适”的产品'], '등급을 가리지 않으면 {n}개 있어요.': ['There {n|is|are} {n} if you include every rating.', '目安を問わなければ{n}件あります。', '不限等级则有{n}款。'], '모든 등급 보기': ['Show every rating', 'すべての目安を見る', '显示所有等级'],
   '피부 고민 (여러 개 고를 수 있어요)': ['Skin concerns (choose more than one)', '肌悩み（複数選べます）', '皮肤烦恼（可多选）'], '오늘의 교집합': ['Where your picks overlap', '今日の重なり', '今日交集'], '지금 고른 조건': ['Your current filter', '今選んでいる条件', '当前所选条件'], '지금 목록': ['On this list', '今のリスト', '当前列表'],
   '쿠팡 실측 {n}개 · 할인 중 {m}개 · {d} 기준': ['{n} checked on Coupang · {m} discounted · as of {d}', 'Coupang実測{n}件 · 割引中{m}件 · {d}時点', 'Coupang实测{n}款 · 折扣中{m}款 · 截至{d}'], '정보만 {n}개': ['{n} info only', '情報のみ{n}件', '仅信息{n}款'], '{p} {n}개': ['{p}: {n}', '{p}{n}件', '{p}{n}款'], '같이 쓰는 성분 {i}': ['Shared ingredients: {i}', '共通の成分: {i}', '共同成分：{i}'], '이 제품들에 든 성분 {i}': ['Found in these products: {i}', 'これらの製品に入っている成分: {i}', '这些产品含有：{i}'],
@@ -887,6 +891,8 @@ const TR = {
   '높음': ['High', '高め', '高'],
   '보통': ['Medium', 'ふつう', '中'],
   '낮음': ['Low', '低め', '低'],
+  '많이 필요': ['High need', '必要度 高め', '很需要'],
+  '적게 필요': ['Low need', '必要度 低め', '不太需要'],
   '예시 화면입니다 (실제 측정 아님)': ['Example screen (not a real measurement)', 'サンプル画面です(実測ではありません)', '示例画面（非实际测量）'],
   '고민 선택': ['your chosen concern', '選んだ悩み', '所选困扰'],
   '고른 고민을 기준으로 나눈 등급이에요': ['Rated from the concern you chose', '選んだ悩みをもとに分けた目安です', '根据所选困扰划分的等级'],
@@ -2085,7 +2091,8 @@ const lowest = () => [...ITEMS].sort((a, b) => S.m[a] - S.m[b])[0];
 const needOf = v => v < 54 ? '높음' : v < 70 ? '보통' : '낮음';
 const LEVEL = { 높음: 3, 보통: 2, 낮음: 1 };
 const pips = n => `<i class="pips" data-n="${n}" aria-hidden="true"><u></u><u></u><u></u></i>`;
-const needHtml = (v, c = '') => { const g = typeof v === 'string' ? v : needOf(v); return `<span class="ng ${c}" data-g="${LEVEL[g]}">${pips(LEVEL[g])}<b>${tx(g)}</b></span>`; };
+const needWord = g => g === '높음' ? '많이 필요' : g === '낮음' ? '적게 필요' : g; /* '수분 높음' → '수분 … 많이 필요' 오독 차단 */
+const needHtml = (v, c = '') => { const g = typeof v === 'string' ? v : needOf(v); return `<span class="ng ${c}" data-g="${LEVEL[g]}">${pips(LEVEL[g])}<b>${tx(needWord(g))}</b></span>`; };
 const isExample = () => S.basis === '예시' || S.basis === '예시 얼굴';
 const exBadge = () => isExample() ? `<p class="exb">${tx('예시 화면입니다 (실제 측정 아님)')}</p>` : '';
 /* 왜 이 등급인지: 실제로 쓴 사진 값과 답변만 적습니다 */
@@ -2315,7 +2322,8 @@ const match = p => matchDetail(p).total;      /* 순서를 정할 때만 쓰는 
 /* 쿠팡 링크가 연결된 15개만 구매로 잇습니다. 나머지 13개는 성분·정보만 보여 주고 뒤로 보냅니다 */
 const BUY = p => !!p.coupang, GENERIC = p => p.img.includes('assets/prod-');
 const finishAdj = p => { const s = p.scores; return !S.finish ? 0 : S.finish === 'moist' ? (s.수분 - 60) * .25 : S.finish === 'light' ? ((s.피지 + s.수분) / 2 - 55) * .2 : ((s.피지 + s.모공) / 2 - 55) * .3; };
-const rankVal = p => match(p) + finishAdj(p) + (BUY(p) ? 200 : 0);
+const fitScore = p => match(p) + finishAdj(p);
+const rankVal = p => fitScore(p) + (BUY(p) ? 200 : 0);
 /* 제품 등급: 잘 맞음 / 보통 / 주의 */
 const FIT = { good: '잘 맞음', mid: '보통', warn: '주의' };
 function fitGrade(p) {
@@ -2546,10 +2554,10 @@ const footHtml = () => `<footer class="foot"><p class="fmark"><b>${LANG === 'ko'
 const catTabs = (sel, act, first) => [first, ...CATS].map(c => `<button role="tab" aria-selected="${sel === c.id}" class="${sel === c.id ? 'on' : ''}" data-act="${act}" data-id="${c.id}">${tx(c.name)}</button>`).join('');
 
 /* 한눈에 비교: 칸을 나눈 표 대신 둥근 카드 안의 줄과 글자 배지 */
-const SORTS = { match: (a, b) => rankVal(b) - rankVal(a), unit: (a, b) => BUY(b) - BUY(a) || a.price / a.ml - b.price / b.ml };
+const SORTS = { match: (a, b) => fitScore(b) - fitScore(a) || BUY(b) - BUY(a), unit: (a, b) => BUY(b) - BUY(a) || a.price / a.ml - b.price / b.ml };
 function sortList(list) { return [...list].sort(SORTS[S.sort]); }
 function tableHtml(list) {
-  return `<div class="in"><div class="tl">${seg([['match', tx(REAL() ? '잘 맞는 순' : '기본순')], ['unit', tx('용량당 기준가 순')]], S.sort, k => `data-act="sort" data-id="${k}"`, tx('정렬'))}<ul>${sortList(list).map(p => {
+  return `<div class="in"><div class="tl">${seg([['match', tx(REAL() ? '잘 맞는 순' : '내 피부 맞춤순')], ['unit', tx('용량당 기준가 순')]], S.sort, k => `data-act="sort" data-id="${k}"`, tx('정렬'))}<ul>${sortList(list).map(p => {
     const v = verdict(p), good = tags(p).filter(t => t.s === 'ok' || t.s === 'half').slice(0, 2).map(t => tx(t.t)).join('·');
     return `<li><button class="tl-r" data-act="product" data-id="${p.id}">${pimg(p)}<span class="tl-n"><small>${brandOf(p.brand)}</small><b lang="ko">${baseName(p)}</b><span class="bds">${fitBd(p)}${good ? bd(good) : ''}${bd(unitPrice(p))}${v.k === 'warn' ? bd(tx('조합 주의'), 'warn') : ''}</span></span></button></li>`; }).join('')}</ul></div></div>`;
 }
@@ -2601,7 +2609,7 @@ const grade3 = (v, a, b) => v >= a ? 3 : v >= b ? 2 : 1;
 function fitSection(p) {
   return `<section class="k-sec"><h3>${tx('왜 {g}인가요?', { g: tx(FIT[fitGrade(p)]) })}</h3><p class="whyl">${fitWhy(p)}</p><ul class="whyr">${ITEMS.map(k => { const L = ingsFor(p, k); return `<li><span>${tx(k)}</span><small>${tx('챙길 필요')}</small>${needHtml(S.m[k])}<p>${L.length ? L.slice(0, 3).map(i => ingName(i)).join(', ') : tx('이 항목에 쓰이는 성분은 적어요')}</p></li>`; }).join('')}</ul><p class="hint">${tx('들어 있는 성분 기준의 참고 등급이에요. 효과를 보장하지 않아요.')}</p></section>`;
 }
-const scoreSection = p => `<section class="k-sec"><h3>${tx('제품 특징')}</h3><p class="hint">${tx('성분과 제형으로 나눈 참고 등급이에요.')}</p><ul class="axes">${AXES.map(a => { const n = p.scores[a] < 20 ? 0 : grade3(p.scores[a], 74, 48); return `<li class="${n ? '' : 'dim'}"><span>${tx(a)}</span>${n ? needHtml(['', '낮음', '보통', '높음'][n]) : `<b>${tx('해당 없음')}</b>`}</li>`; }).join('')}</ul>
+const scoreSection = p => `<section class="k-sec"><h3>${tx('제품 특징')}</h3><p class="hint">${tx('성분과 제형으로 나눈 참고 등급이에요.')}</p><ul class="axes">${AXES.map(a => { const n = p.scores[a] < 20 ? 0 : grade3(p.scores[a], 74, 48); return `<li class="${n ? '' : 'dim'}"><span>${tx(a)}</span><small class="nglab">${tx('챙길 필요')}</small>${n ? needHtml(['', '낮음', '보통', '높음'][n]) : `<b>${tx('해당 없음')}</b>`}</li>`; }).join('')}</ul>
   <h4>${tx('피부 타입별 등급')}</h4><ul class="types">${TYPES.map(t => { const g = ['', 'warn', 'mid', 'good'][grade3(p.fit[t], 82, 62)]; return `<li class="${t === S.type || (t === '민감성' && S.sens) ? (REAL() ? 'me' : '') : ''}"><span>${tx(t)}</span><span class="bd g-${g}">${tx(FIT[g])}</span></li>`; }).join('')}</ul></section>`;
 const shadeSection = p => p.shades.length || p.tint ? `<section class="k-sec"><h3>${p.tint ? tx('보정 색') : tx('호수와 톤 매칭')}</h3>${shadeHtml(p, true)}${p.shades.length ? `<p class="hint">${shadeEst() ? tx('예상 호수 {r} 기준이에요. {n}.', { r: rangeText(shadeEst()), n: tx(shadeEst().note) }) : tx('사진으로 체크하거나 평소 호수를 고르면 가까운 색을 표시해 드려요.')}</p><button class="k-link" data-act="go-color">${tx('호수와 바탕 톤 보기')}</button>` : ''}</section>` : '';
 const ingSection = p => `<section class="k-sec" id="sec-ing" data-sec="ing"><h3 tabindex="-1">${tx('왜 이 성분인가 · 성분과 근거')}</h3><ul class="inglist">${p.ing.map(ingById).map(i => `<li><button data-act="ing" data-id="${i.id}"><span><b>${ingName(i)}</b><small>${ingSub(i)}</small><small class="ir">${roleLine(i)}</small></span>${REAL() ? bd(tx(STATE[ingFit(i)]), 's-' + ingFit(i)) : ''}${icon('back', 'fwd')}</button></li>`).join('')}</ul><p class="hint">${tx('성분을 누르면 식약처·국내 논문·PubMed 원문 링크를 볼 수 있어요.')}</p>
@@ -2829,7 +2837,7 @@ const logBasis = r => tx(r.b === '고민 선택' ? '고른 고민' : r.b);
 function recCard() {
   const r = LOG[0]; if (!r && !FAV.length) return '<div id="rec" hidden></div>';
   const due = r && dayPlus(r.d, 14), fav = FAV.length ? `<button type="button" class="chip" data-act="fav-list">${icon('heart')}${tx('저장한 제품 {n}개', { n: FAV.length })}</button>` : '';
-  return `<section class="card rec" id="rec">${r ? `<h2>${tx('내 최근 체크 · {d}', { d: r.d })}</h2><p>${tx('{b} 기준 · {t} 추정', { b: logBasis(r), t: logType(r) })}</p><ul aria-label="${tx('네 항목, 챙길 필요')}">${ITEMS.map(k => `<li><span>${tx(k)}</span>${needHtml(r.g[k])}</li>`).join('')}</ul>` : `<h2>${tx('내 저장')}</h2>`}<div class="chipwrap">${r ? `<button type="button" class="chip" data-act="rec-cmp">${tx('이전 결과 비교')}</button><button type="button" class="chip" data-act="rec-again">${tx('2주 뒤 다시 체크')}<small>${due}</small></button>` : ''}${fav}</div><p class="rec-f"><span>${icon('lock')}${tx('내 기기에만 저장돼요 (서버 전송 0)')}</span><button type="button" data-act="rec-clear">${tx('기록 지우기')}</button></p></section>`;
+  return `<section class="card rec" id="rec">${r ? `<h2>${tx('내 최근 체크 · {d}', { d: r.d })}</h2><p>${tx('{b} 기준 · {t} 추정', { b: logBasis(r), t: logType(r) })}</p><ul aria-label="${tx('네 항목, 챙길 필요')}">${ITEMS.map(k => `<li><span>${tx(k)}</span><small class="nglab">${tx('챙길 필요')}</small>${needHtml(r.g[k])}</li>`).join('')}</ul>` : `<h2>${tx('내 저장')}</h2>`}<div class="chipwrap">${r ? `<button type="button" class="chip" data-act="rec-cmp">${tx('이전 결과 비교')}</button><button type="button" class="chip" data-act="rec-again">${tx('2주 뒤 다시 체크')}<small>${due}</small></button>` : ''}${fav}</div><p class="rec-f"><span>${icon('lock')}${tx('내 기기에만 저장돼요 (서버 전송 0)')}</span><button type="button" data-act="rec-clear">${tx('기록 지우기')}</button></p></section>`;
 }
 function openRecCompare() {
   Sheet.open({ label: () => tx('이전 결과 비교'), size: 'auto', cls: 'reccmp', html: () => {
@@ -3019,7 +3027,7 @@ function vHome() {
   const low = lowest(), face = !!S.source, picks = Kit.top3();
   return `<div class="in">${Kit.top(`<button class="pill" data-act="rescan">${tx('다시 체크')}</button>`)}${exBadge()}
       <section class="r131-hero ${face ? 'has-face' : 'card plain'}">${face ? `<canvas data-face width="720" height="920" role="img" aria-label="${tx(isExample() ? '예시 얼굴(AI 가상 인물)' : '분석에 쓴 얼굴')}"></canvas>` : ''}<div class="b-head"><p>${tx('{b} 기준 · {t} 추정', { b: Kit.basis(), t: Kit.type() })}</p><h1>${tx(HEAD[low])}</h1></div></section>${Kit.light()}
-      <section class="card score"><h2>${tx('네 항목, 챙길 필요')}</h2><ul>${ITEMS.map(k => `<li><div><b>${tx(k)}</b>${k !== low ? '' : bd(tx('먼저 챙기기'), 'ok')}${needHtml(S.m[k])}</div><p>${why(k)}</p></li>`).join('')}</ul><p class="hint">${tx('측정이 아닌 참고 등급이에요. 조명이나 각도, 답변에 따라 달라질 수 있어요.')}</p></section>
+      <section class="card score"><h2>${tx('네 항목, 챙길 필요')}</h2><ul>${ITEMS.map(k => `<li><div><b>${tx(k)}</b><small class="nglab">${tx('챙길 필요')}</small>${k !== low ? '' : bd(tx('먼저 챙기기'), 'ok')}${needHtml(S.m[k])}</div><p>${why(k)}</p></li>`).join('')}</ul><p class="hint">${tx('측정이 아닌 참고 등급이에요. 조명이나 각도, 답변에 따라 달라질 수 있어요.')}</p></section>
       <section class="card refine"><p><b>${tx(S.q.done && !isExample() ? '답변이 결과에 반영돼 있어요' : isExample() ? '내 결과가 궁금하다면' : '질문에 답하면 결과가 달라져요')}</b><span>${tx('피부 타입, 고민, 민감도, 마무리, 호수, 보유 제품, 예산을 등급과 루틴에 반영해요.')}</span></p><button class="btn sub" data-act="quiz">${tx(S.q.done && !isExample() ? '답변 바꾸기' : '질문 7개 답하기')}</button></section>${REAL() ? recCard() : ''}</div>
     ${picks.every(Boolean) ? `<section class="in sect"><h2 class="sec">${tx('오늘 바를 3개')}</h2>${adHtml()}<div class="card steps">${picks.map((p, i) => `<button class="r131-step" data-act="product" data-id="${p.id}">${pimg(p)}<span><small>${tx('{n}단계', { n: i + 1 })} ${tx(Kit.role[i])}</small><b lang="ko">${baseName(p)}</b><small>${whyLine(p)}</small></span>${fitBd(p)}</button>`).join('')}</div><button class="btn sub wide" data-act="go" data-id="routine" data-scene="routine">${tx('내 루틴과 예산 보기')}</button></section>` : ''}
     <section class="in sect"><h2 class="sec">${tx('내 톤과 맞는 호수')}</h2><div class="card r131-lock">${Kit.shadeCard()}<button class="btn" data-act="go-color">${tx('호수와 바탕 톤 보기')}</button></div></section>
@@ -3341,7 +3349,7 @@ function prodGroups(ps, c, o = {}) {
 }
 /* 정렬: 이름마다 무엇으로 줄을 세웠는지 드러납니다. [열쇠, 이름, 목록 위에 적는 기준 한 줄] */
 const EX_SORTS = [
-  ['', '기본순', () => REAL() ? '기준: 구매 링크가 있는 제품 먼저, 그다음 내 피부 참고 등급' : '기준: 구매 링크가 있는 제품 먼저, 그다음 예시 피부 참고 등급'],
+  ['', '내 피부 맞춤순', () => REAL() ? '기준: 내 피부 참고 등급이 잘 맞는 순 · 구매 가능 여부는 배지로만 표시' : '기준: 예시 피부 참고 등급이 잘 맞는 순 · 구매 가능 여부는 배지로만 표시'],
   ['off', '할인율 높은 순', () => '기준: 할인율(정가 대비 쿠팡 실측가) · {d}'],
   ['price', '쿠팡 실측가 낮은 순', () => '기준: 쿠팡 실측가가 낮은 제품부터 · {d}'],
   ['unit', '용량당 가격 낮은 순', () => '기준: 100ml당 가격, g 단위 제품은 그 뒤에 10g당 가격 · {d}'],
@@ -3353,6 +3361,7 @@ const sortOf = e => e.sort === 'fit' && !REAL() ? '' : e.sort, sortName = id => 
 function sortProds(L, id) {
   const buy = (a, b) => BUY(b) - BUY(a), unit = p => p.ml ? p.price / p.ml : Infinity, ug = p => unitOf(p) === 'g' ? 1 : 0, G = { good: 0, mid: 1, warn: 2 };
   const f = { off: (a, b) => offOf(b) - offOf(a), price: (a, b) => buy(a, b) || a.price - b.price, unit: (a, b) => ug(a) - ug(b) || unit(a) - unit(b), ings: (a, b) => a.ing.length - b.ing.length, fit: (a, b) => (G[fitGrade(a)] ?? 1) - (G[fitGrade(b)] ?? 1), fav: (a, b) => FAV.includes(b.id) - FAV.includes(a.id) }[id];
+  if (!id) return [...L].sort((a, b) => fitScore(b) - fitScore(a) || BUY(b) - BUY(a)); /* 기본 정렬 = 참고 등급이 잘 맞는 순 (구매 링크 여부가 순서를 좌우하지 않음) */
   return f ? [...L].sort(f) : L;
 }
 /* 고민이 둘 이상이면 모두 해당하는 제품만 남깁니다. 순서는 고민별 순위를 더한 값이고 구매 링크가 있는 제품이 먼저입니다 */
@@ -3427,7 +3436,7 @@ function exHtml(k) {
 }
 /* 정렬 시트: 모바일은 바텀시트, PC 목록에서는 가운데 모달 */
 function openSort(k) {
-  Sheet.open({ label: () => tx('정렬'), size: 'auto', cls: 'sortset', html: () => `<div class="card sortl" role="group" aria-label="${tx('정렬')}">${EX_SORTS.filter(x => x[0] !== 'fit' || REAL()).map(x => { const on = sortOf(EX[k]) === x[0]; return `<button type="button" data-act="ex-sortpick" data-k="${k}" data-id="${x[0]}" aria-pressed="${on}"><i aria-hidden="true"></i><span>${tx(x[1])}${x[0] ? '' : `<small>${tx('구매 링크 있는 제품 먼저')}</small>`}</span></button>`; }).join('')}</div><p class="hint">${PRICE_LINE()}</p>` });
+  Sheet.open({ label: () => tx('정렬'), size: 'auto', cls: 'sortset', html: () => `<div class="card sortl" role="group" aria-label="${tx('정렬')}">${EX_SORTS.filter(x => x[0] !== 'fit' || REAL()).map(x => { const on = sortOf(EX[k]) === x[0]; return `<button type="button" data-act="ex-sortpick" data-k="${k}" data-id="${x[0]}" aria-pressed="${on}"><i aria-hidden="true"></i><span>${tx(x[1])}${x[0] ? '' : `<small>${tx(EX_SORTS[0][2]())}</small>`}</span></button>`; }).join('')}</div><p class="hint">${PRICE_LINE()}</p>` });
 }
 /* 카드. 깨진 사진 자리는 용기 그림으로 바뀝니다 */
 /* 카드 본체(사진+이름)와 ♡·성분·쿠팡 단추는 서로 겹치지 않는 형제입니다. 단추 안에 단추를 넣지 않습니다 */
