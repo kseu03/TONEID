@@ -633,7 +633,7 @@ button{transition:transform 80ms}button:active{transform:scale(.98)}.strip butto
     <div id="land-week"></div>
   </div></section>
   <section class="lsec l4" id="sec-products"><div class="lwrap">
-    <div data-rv><h2 data-t>고민을 검색하면<br>성분부터 알려 드려요</h2><p class="llead" data-t>구매 링크가 있는 제품 15개를 먼저 보여 드리고, 나머지 13개는 성분 정보로 접어 두었어요.</p></div>
+    <div data-rv><h2 data-t>고민을 검색하면<br>성분부터 알려 드려요</h2><p class="llead" data-dyn="prodLead">쿠팡 실측으로 확인한 제품 39개를 먼저 보여 드리고, 성분 정보만 정리한 11개는 따로 접어 두었어요.</p></div>
     <div class="find big-find" data-ex="pc"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg><input type="search" id="ex-q" autocomplete="off" placeholder="여드름·블랙헤드·모공·성분명 검색" data-t-ph aria-label="제품 검색" data-t-aria><button type="button" class="x" data-act="ex-clear" aria-label="검색어 지우기" data-t-aria hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div id="ex-pc" data-ex="pc"></div>
   </div></section>
@@ -1185,11 +1185,29 @@ const TR = {
   '쿠팡 보기': ['View on Coupang', 'Coupangで見る', '在Coupang查看'],
   '제휴 링크 준비 중': ['Affiliate link coming soon', '提携リンク準備中', '联盟链接准备中'],
   '정보만': ['Info only', '情報のみ', '仅供参考'],
-  '성분 사전 30가지 · 식약처·국내·해외 논문 98개 출처 검증': ['30 ingredients · verified with 98 sources: MFDS, Korean and international papers', '成分30種・食薬処・韓国・海外の論文98件の出典で検証', '30种成分 · 经食药处·韩国·海外论文98个来源验证']
+  '성분 사전 30가지 · 식약처·국내·해외 논문 98개 출처 검증': ['30 ingredients · verified with 98 sources: MFDS, Korean and international papers', '成分30種・食薬処・韓国・海外の論文98件の出典で検証', '30种成分 · 经食药处·韩国·海外论文98个来源验证'],
+  /* v8.5: 쿠팡 실측 확장 카탈로그 */
+  '클렌징오일·밤': ['Cleansing oil & balm', 'クレンジングオイル・バーム', '卸妆油·卸妆膏'],
+  '클렌징워터': ['Cleansing water', 'クレンジングウォーター', '卸妆水'],
+  '토너패드': ['Toner pad', 'トナーパッド', '爽肤棉片'],
+  '가격과 판매처만 확인했어요 · {d} 기준': ['Only price and seller checked · as of {d}', '価格と販売先のみ確認済み · {d}時点', '仅确认了价格和卖家 · 截至{d}'],
+  '용량 확인 중': ['Checking volume', '容量確認中', '容量确认中'],
+  '쿠팡 실측 추가 제품 ({n})': ['More products checked on Coupang ({n})', 'Coupang実測の追加製品（{n}）', 'Coupang实测追加产品（{n}）'],
+  '판매처와 가격만 확인한 제품이에요. 성분·피부 적합도는 준비 중이라 점수와 등급을 드리지 않아요.': ['Only the seller and price are checked. Ingredient and skin-fit analysis is not ready yet, so no scores or grades are shown.', '販売先と価格のみ確認した製品です。成分・肌適合度は準備中のため、スコアや等級は表示していません。', '仅确认了卖家和价格的产品。成分与肤质适配度尚在准备中，因此不显示分数和等级。'],
+  '성분 분석 제품 ({n})': ['Ingredient-analysed products ({n})', '成分分析済み製品（{n}）', '已分析成分产品（{n}）'],
+  '쿠팡에서 판매처와 가격만 확인한 제품이에요. 성분과 점수는 아직 분석하지 않아서 보여 드리지 않아요.': ['Only the seller and price were checked on Coupang. Ingredients and scores have not been analysed yet, so they are not shown.', 'Coupangで販売先と価格のみ確認した製品です。成分とスコアはまだ分析していないため表示していません。', '仅在Coupang确认了卖家和价格。成分和分数尚未分析，因此不显示。'],
+  '쿠팡에서 확인한 내용': ['Checked on Coupang', 'Coupangで確認した内容', '在Coupang确认的内容'],
+  '쿠팡 상품명': ['Coupang listing name', 'Coupang商品名', 'Coupang商品名'],
+  '용량': ['Volume', '容量', '容量'],
+  '{d} 기준': ['As of {d}', '{d}時点', '截至{d}'],
+  '성분·점수 정보 준비 중': ['Ingredient & score info coming soon', '成分・スコア情報 準備中', '成分·分数信息准备中'],
+  '이 제품은 성분과 피부 적합도를 분석하기 전이라 점수·등급을 보여 드리지 않아요.': ['This product has not been analysed for ingredients or skin fit yet, so no scores or grades are shown.', 'この製品は成分と肌適合度を分析する前のため、スコア・等級は表示していません。', '该产品尚未分析成分和肤质适配度，因此不显示分数和等级。'],
+  '쿠팡 실측 추가 {n}개': ['+{n} more checked on Coupang', 'Coupang実測追加{n}件', 'Coupang实测追加{n}款'],
+  '쿠팡 실측으로 확인한 제품 {n}개를 먼저 보여 드리고, 성분 정보만 정리한 {m}개는 따로 접어 두었어요.': ['We show the {n} products checked on Coupang first, and fold away the {m} products with ingredient info only.', 'Coupang実測で確認した{n}製品を先に表示し、成分情報のみの{m}製品は折りたたんでいます。', '先显示经Coupang实测确认的{n}款产品，仅整理成分信息的{m}款另行收起。']
 };
 
 /* 브랜드 이름: 한국어가 아닐 때는 로마자 표기 */
-const BRAND = { 라운드랩: 'Round Lab', 코스알엑스: 'COSRX', 토리든: 'Torriden', 아누아: 'Anua', 브링그린: 'Bring Green', 이즈앤트리: 'Isntree', 구달: 'goodal', 이니스프리: 'innisfree', 에스트라: 'AESTURA', 일리윤: 'ILLIYOON', 닥터지: 'Dr.G', 조선미녀: 'Beauty of Joseon', 스킨1004: 'SKIN1004', 미샤: 'MISSHA', 닥터자르트: 'Dr.Jart+', 에스쁘아: 'espoir', 티르티르: 'TIRTIR', 클리오: 'CLIO', 라네즈: 'LANEIGE', 정샘물: 'JUNGSAEMMOOL', 달바: 'd’Alba', 헤라: 'HERA', 네이처리퍼블릭: 'NATURE REPUBLIC', 디오디너리: 'The Ordinary', 식물나라: 'Shingmulnara' };
+const BRAND = { 라운드랩: 'Round Lab', 코스알엑스: 'COSRX', 토리든: 'Torriden', 아누아: 'Anua', 브링그린: 'Bring Green', 이즈앤트리: 'Isntree', 구달: 'goodal', 이니스프리: 'innisfree', 에스트라: 'AESTURA', 일리윤: 'ILLIYOON', 닥터지: 'Dr.G', 조선미녀: 'Beauty of Joseon', 스킨1004: 'SKIN1004', 미샤: 'MISSHA', 닥터자르트: 'Dr.Jart+', 에스쁘아: 'espoir', 티르티르: 'TIRTIR', 클리오: 'CLIO', 라네즈: 'LANEIGE', 정샘물: 'JUNGSAEMMOOL', 달바: 'd’Alba', 헤라: 'HERA', 네이처리퍼블릭: 'NATURE REPUBLIC', 디오디너리: 'The Ordinary', 식물나라: 'Shingmulnara', 센카: 'SENKA', 라로슈포제: 'La Roche-Posay', 아렌시아: 'Arencia', 메이크프렘: 'make p:rem', 마녀공장: 'Ma:nyo', 바닐라코: 'Banila Co', 일소: 'ilso', 바이오더마: 'Bioderma', 메디힐: 'Mediheal', 스킨푸드: 'Skinfood', 리쥬란: 'Rejuran', 스트라이덱스: 'Stridex' };
 const brandOf = b => LANG === 'ko' ? b : BRAND[b] || b;
 
 /* 성분: n 이름, d 설명, t 쓰는 법. 각각 [영어, 일본어, 중국어] */
@@ -1275,6 +1293,7 @@ function paintStatic(root = document) {
   root.querySelectorAll('[data-t-ph]').forEach(e => { e.placeholder = tx(key(e, 'tPh', e.placeholder)); });
   root.querySelectorAll('[data-t-tip]').forEach(e => { e.dataset.tip = tx(key(e, 'tTip', e.dataset.tip)); });
   root.querySelectorAll('[data-lang-seg]').forEach(e => { e.innerHTML = langSeg(); });
+  root.querySelectorAll('[data-dyn="prodLead"]').forEach(e => { e.innerHTML = tx('쿠팡 실측으로 확인한 제품 {n}개를 먼저 보여 드리고, 성분 정보만 정리한 {m}개는 따로 접어 두었어요.', { n: PRODUCTS.filter(BUY).length + LITE.length, m: PRODUCTS.filter(p => !BUY(p)).length }); });
   document.title = LANGS[LANG].title;
   const m = document.querySelector('meta[name="description"]'); if (m) m.content = tx('사진 한 장과 질문으로 피부 타입을 추정하고 내 피부에 맞는 성분, 루틴, 호수를 찾아보는 톤아이디(TONEID) 피부 체크. 의료 진단이 아닌 참고용이에요.');
 }
@@ -1293,15 +1312,20 @@ function setLang(k) {
 'use strict';
 /* ==========================================================================
    1. 데이터: 카테고리, 제품 28종, 성분 30종
-   - price: 쿠팡 실측가(coupang 링크가 있는 15개, 실측일은 PRICE_ASOF), 검색 기준가(chk:1), 검색 전 참고값(chk:0)
+   - price: 쿠팡 실측가(coupang 링크가 있는 제품, 실측일은 PRICE_ASOF · 항목별 asof 우선), 검색 기준가(chk:1), 검색 전 참고값(chk:0)
+   - v8.5(2027-01-02): 쿠팡 파트너스 수집 done 45건 정밀 검수 → 기존 15건 중 13건 실측가·링크·이미지 갱신 + c1·m3 링크 연결(17건)
+     신규 검수 통과 22건은 아래 LITE에 별도 보관(판매처·가격만 확인, 성분·점수·정가는 지어내지 않음)
    - rating, reviews, fit, scores: 화면 검증용 예시 데이터
    - full: 주요 성분 정리. 실제 판매 전 용기 표기와 대조해야 합니다.
    ========================================================================== */
 /* 화면에 나오는 가격 날짜는 이 한 곳에서만 정합니다 */
-const PRICE_ASOF = '2027-01-01';
+const PRICE_ASOF = '2027-01-02';
 const CATS = [
   { id: 'cleanser', name: '폼클렌징',   short: '세안',   img: 'assets/coupang/c3.png', shape: 'tube' },
+  { id: 'oil',      name: '클렌징오일·밤', short: '오일', img: 'assets/coupang/v85/o1.jpg', shape: 'bottle' },
+  { id: 'water',    name: '클렌징워터', short: '워터',   img: 'assets/coupang/v85/w1.jpg', shape: 'bottle' },
   { id: 'toner',    name: '토너',       short: '토너',   img: 'assets/coupang/t2.jpg',    shape: 'bottle' },
+  { id: 'pad',      name: '토너패드',   short: '패드',   img: 'assets/coupang/v85/d1.jpg', shape: 'jar' },
   { id: 'serum',    name: '세럼',       short: '세럼',   img: 'assets/coupang/s1.png',    shape: 'dropper' },
   { id: 'cream',    name: '수분크림',   short: '크림',   img: 'assets/coupang/m1.jpg',    shape: 'jar' },
   { id: 'sun',      name: '선크림',     short: '자외선', img: 'assets/coupang/u2.png',      shape: 'tube' },
@@ -1315,8 +1339,8 @@ const MAKEUP = ['bb', 'cushion'];
 const PRODUCTS = [
   /* ---------- 폼클렌징 ---------- */
   {
-    id: 'c1', cat: 'cleanser', brand: '라운드랩', name: '1025 독도 클렌저', price: 11700, list: 13000, vol: '150ml', ml: 150, chk: 1,
-    img: 'assets/prod-cleanser.png', rating: 4.7, reviews: 18240, form: '크림 폼',
+    id: 'c1', cat: 'cleanser', brand: '라운드랩', name: '1025 독도 클렌저', price: 9600, list: 13000, vol: '150ml', ml: 150, chk: 1,
+    img: 'assets/coupang/v85/c1.jpg', coupang: 'https://link.coupang.com/a/jYJOu6VqRU', rating: 4.7, reviews: 18240, form: '크림 폼',
     fit: { 건성: 84, 지성: 82, 복합성: 86, 중성: 88, 민감성: 88 },
     chips: [['약산성 pH 5~6', '저자극 세정'], ['세라마이드엔피', '장벽 보습'], ['알란토인', '진정']],
     scores: { 수분: 62, 진정: 78, 피지: 68, 모공: 64, 장벽: 66, 잡티: 30, 톤업: 10, 커버: 0, 탄력: 28 },
@@ -1341,8 +1365,8 @@ const PRODUCTS = [
     full: ['정제수', '코카미도프로필베타인', '소듐라우로일메틸이세티오네이트', '폴리소르베이트20', '티트리잎오일', '베타인살리실레이트', '알란토인', '카페인', '부틸렌글라이콜', '1,2-헥산다이올', '시트릭애씨드', '다이소듐이디티에이']
   },
   {
-    id: 'c3', cat: 'cleanser', brand: '토리든', name: '다이브인 저분자 히알루론산 클렌징폼', price: 11500, list: 15000, vol: '150ml', ml: 150, chk: 1,
-    img: 'assets/coupang/c3.png', coupang: 'https://link.coupang.com/a/jXcAPT3tfg', rating: 4.6, reviews: 9870, form: '크림 폼',
+    id: 'c3', cat: 'cleanser', brand: '토리든', name: '다이브인 저분자 히알루론산 클렌징폼', price: 11310, list: 15000, vol: '150ml', ml: 150, chk: 1,
+    img: 'assets/coupang/v85/c3.png', coupang: 'https://link.coupang.com/a/jYKvzBNSOi', rating: 4.6, reviews: 9870, form: '크림 폼',
     fit: { 건성: 88, 지성: 74, 복합성: 82, 중성: 86, 민감성: 84 },
     chips: [['저분자 히알루론산', '세안 중 수분'], ['약산성 pH 4.5~5.5', '저자극 세정'], ['판테놀', '수분 유지']],
     scores: { 수분: 74, 진정: 70, 피지: 58, 모공: 54, 장벽: 62, 잡티: 24, 톤업: 10, 커버: 0, 탄력: 26 },
@@ -1369,8 +1393,8 @@ const PRODUCTS = [
     full: ['어성초추출물', '정제수', '1,2-헥산다이올', '글리세린', '베타인', '판테놀', '사탕수수추출물', '쇠비름추출물', '부틸렌글라이콜', '비타민나무추출물', '팔손이추출물', '소듐하이알루로네이트', '알란토인', '잔탄검', '팔미토일트라이펩타이드-8', '에틸헥실글리세린']
   },
   {
-    id: 't2', cat: 'toner', brand: '라운드랩', name: '1025 독도 토너', price: 13500, list: 15000, vol: '200ml', ml: 200, chk: 1,
-    img: 'assets/coupang/t2.jpg', coupang: 'https://link.coupang.com/a/jXc3mWUPkG', rating: 4.7, reviews: 27640, form: '물 제형',
+    id: 't2', cat: 'toner', brand: '라운드랩', name: '1025 독도 토너', price: 10950, list: 15000, vol: '200ml', ml: 200, chk: 1,
+    img: 'assets/coupang/v85/t2.jpg', coupang: 'https://link.coupang.com/a/jYKJXgIfTw', rating: 4.7, reviews: 27640, form: '물 제형',
     fit: { 건성: 82, 지성: 80, 복합성: 84, 중성: 88, 민감성: 86 },
     chips: [['해수', '미네랄 보습'], ['판테놀', '수분 유지'], ['베타인', '촉촉한 마무리']],
     scores: { 수분: 72, 진정: 76, 피지: 54, 모공: 52, 장벽: 58, 잡티: 34, 톤업: 12, 커버: 0, 탄력: 28 },
@@ -1382,8 +1406,8 @@ const PRODUCTS = [
     full: ['정제수', '부틸렌글라이콜', '글리세린', '펜틸렌글라이콜', '프로판다이올', '아이리쉬모스추출물', '해수', '1,2-헥산다이올', '프로테아제', '사탕수수추출물', '베타인', '판테놀', '알란토인', '에틸헥실글리세린', '잔탄검', '다이소듐이디티에이']
   },
   {
-    id: 't3', cat: 'toner', brand: '브링그린', name: '티트리 시카 수딩 토너', price: 18500, list: 27000, vol: '500ml', ml: 500, chk: 1,
-    img: 'assets/coupang/t3.png', coupang: 'https://link.coupang.com/a/jXcMn4I0dM', rating: 4.6, reviews: 15480, form: '물 제형',
+    id: 't3', cat: 'toner', brand: '브링그린', name: '티트리 시카 수딩 토너', price: 18590, list: 27000, vol: '510ml', ml: 510, chk: 1,
+    img: 'assets/coupang/v85/t3.png', coupang: 'https://link.coupang.com/a/jYKzD1aTZc', rating: 4.6, reviews: 15480, form: '물 제형',
     fit: { 건성: 66, 지성: 92, 복합성: 88, 중성: 80, 민감성: 76 },
     chips: [['티트리잎수', '피지 정돈'], ['병풀추출물', '진정'], ['판테놀', '수분 유지']],
     scores: { 수분: 58, 진정: 86, 피지: 82, 모공: 72, 장벽: 48, 잡티: 40, 톤업: 10, 커버: 0, 탄력: 24 },
@@ -1397,8 +1421,8 @@ const PRODUCTS = [
 
   /* ---------- 세럼 ---------- */
   {
-    id: 's1', cat: 'serum', brand: '토리든', name: '다이브인 저분자 히알루론산 세럼', price: 15310, list: 22000, vol: '50ml', ml: 50, chk: 1,
-    img: 'assets/coupang/s1.png', coupang: 'https://link.coupang.com/a/jXcgFpvutU', rating: 4.8, reviews: 42810, form: '워터 젤',
+    id: 's1', cat: 'serum', brand: '토리든', name: '다이브인 저분자 히알루론산 세럼', price: 15210, list: 22000, vol: '50ml', ml: 50, chk: 1,
+    img: 'assets/coupang/v85/s1.png', coupang: 'https://link.coupang.com/a/jYJNWOugx2', rating: 4.8, reviews: 42810, form: '워터 젤',
     fit: { 건성: 94, 지성: 84, 복합성: 90, 중성: 92, 민감성: 90 },
     chips: [['저분자 히알루론산', '속수분'], ['판테놀', '수분 유지'], ['알란토인', '진정']],
     scores: { 수분: 98, 진정: 82, 피지: 62, 모공: 60, 장벽: 76, 잡티: 40, 톤업: 14, 커버: 0, 탄력: 52 },
@@ -1423,8 +1447,8 @@ const PRODUCTS = [
     full: ['정제수', '나이아신아마이드', '트라넥사믹애씨드', '부틸렌글라이콜', '알부틴', '글리세린', '1,2-헥산다이올', '하이알루로네이트다이메틸실란올', '소듐아세틸레이티드하이알루로네이트', '세라마이드엔피', '잔탄검', '아데노신', '트로메타민', '다이소듐이디티에이']
   },
   {
-    id: 's3', cat: 'serum', brand: '구달', name: '청귤 비타C 잡티케어 세럼 알파', price: 18810, list: 28000, vol: '30ml', ml: 30, chk: 1,
-    img: 'assets/coupang/s3.png', coupang: 'https://link.coupang.com/a/jXcVuZBq2u', rating: 4.6, reviews: 35110, form: '묽은 세럼',
+    id: 's3', cat: 'serum', brand: '구달', name: '청귤 비타C 잡티케어 세럼 알파', price: 20900, list: 28000, vol: '30ml', ml: 30, chk: 1,
+    img: 'assets/coupang/v85/s3.png', coupang: 'https://link.coupang.com/a/jYKDSZQbMO', rating: 4.6, reviews: 35110, form: '묽은 세럼',
     fit: { 건성: 74, 지성: 80, 복합성: 80, 중성: 84, 민감성: 58 },
     chips: [['탄제린추출물', '생기'], ['나이아신아마이드', '고른 톤'], ['비타민C 계열', '맑은 톤']],
     scores: { 수분: 56, 진정: 50, 피지: 52, 모공: 50, 장벽: 46, 잡티: 92, 톤업: 46, 커버: 0, 탄력: 50 },
@@ -1436,8 +1460,8 @@ const PRODUCTS = [
     full: ['정제수', '탄제린추출물', '부틸렌글라이콜', '나이아신아마이드', '다이프로필렌글라이콜', '메틸글루세스-20', '1,2-헥산다이올', '글리세레스-26', '판테놀', '아이리쉬모스추출물', '글리세린', '알부틴', '아스코빅애씨드', '토코페롤', '소듐하이알루로네이트', '잔탄검']
   },
   {
-    id: 's4', cat: 'serum', brand: '이니스프리', name: '레티놀 시카 모공 흔적 앰플', price: 25400, list: 38000, vol: '30ml+20ml', ml: 50, chk: 1,
-    img: 'assets/coupang/s4.jpg', coupang: 'https://link.coupang.com/a/jXc1nXMkbA', rating: 4.6, reviews: 24870, form: '에멀전 세럼',
+    id: 's4', cat: 'serum', brand: '이니스프리', name: '레티놀 시카 모공 흔적 앰플', price: 31970, list: 38000, vol: '30ml+20ml', ml: 50, chk: 1,
+    img: 'assets/coupang/v85/s4.jpg', coupang: 'https://link.coupang.com/a/jYKIIvoocS', rating: 4.6, reviews: 24870, form: '에멀전 세럼',
     fit: { 건성: 60, 지성: 82, 복합성: 76, 중성: 78, 민감성: 38 },
     chips: [['레티놀', '결, 탄력'], ['병풀추출물', '진정'], ['세라마이드엔피', '장벽 보습']],
     scores: { 수분: 48, 진정: 40, 피지: 58, 모공: 84, 장벽: 50, 잡티: 80, 톤업: 20, 커버: 0, 탄력: 90 },
@@ -1464,8 +1488,8 @@ const PRODUCTS = [
 
   /* ---------- 수분크림 ---------- */
   {
-    id: 'm1', cat: 'cream', brand: '에스트라', name: '아토베리어365 크림', price: 26400, list: 33000, vol: '80ml', ml: 80, chk: 1,
-    img: 'assets/coupang/m1.jpg', coupang: 'https://link.coupang.com/a/jXci3JJ7lY', rating: 4.8, reviews: 38420, form: '캡슐 크림',
+    id: 'm1', cat: 'cream', brand: '에스트라', name: '아토베리어365 크림', price: 28500, list: 33000, vol: '80ml', ml: 80, chk: 1,
+    img: 'assets/coupang/v85/m1.jpg', coupang: 'https://link.coupang.com/a/jYJO8tl52X', rating: 4.8, reviews: 38420, form: '캡슐 크림',
     fit: { 건성: 95, 지성: 66, 복합성: 80, 중성: 88, 민감성: 94 },
     chips: [['고밀도 세라마이드 캡슐', '장벽 보습'], ['글리세린', '수분 유지'], ['스테아릭애씨드', '지질 보충']],
     scores: { 수분: 92, 진정: 88, 피지: 42, 모공: 46, 장벽: 98, 잡티: 30, 톤업: 12, 커버: 0, 탄력: 60 },
@@ -1477,8 +1501,8 @@ const PRODUCTS = [
     full: ['정제수', '부틸렌글라이콜', '글리세린', '부틸렌글라이콜다이카프릴레이트/다이카프레이트', '스쿠알란', '세틸에틸헥사노에이트', '베헤닐알코올', '스테아릭애씨드', '하이드록시프로필비스팔미타마이드엠이에이', '파이토스핑고신', '콜레스테롤', '만니톨', '아라키딕애씨드', '올레익애씨드', '토코페롤', '카보머', '1,2-헥산다이올']
   },
   {
-    id: 'm2', cat: 'cream', brand: '일리윤', name: '세라마이드 아토 집중크림', price: 15000, list: 0, vol: '230ml', ml: 230, chk: 1,
-    img: 'assets/coupang/m2.jpg', coupang: 'https://link.coupang.com/a/jXcQ7oDXYi', rating: 4.7, reviews: 29760, form: '밀도 있는 크림',
+    id: 'm2', cat: 'cream', brand: '일리윤', name: '세라마이드 아토 집중크림', price: 13300, list: 0, vol: '230ml', ml: 230, chk: 1,
+    img: 'assets/coupang/v85/m2.jpg', coupang: 'https://link.coupang.com/a/jYKBV7ZwFU', rating: 4.7, reviews: 29760, form: '밀도 있는 크림',
     fit: { 건성: 92, 지성: 58, 복합성: 72, 중성: 84, 민감성: 90 },
     chips: [['세라마이드', '장벽 보습'], ['병풀추출물', '진정'], ['글리세린', '수분 유지']],
     scores: { 수분: 90, 진정: 82, 피지: 32, 모공: 36, 장벽: 94, 잡티: 24, 톤업: 10, 커버: 0, 탄력: 54 },
@@ -1490,8 +1514,8 @@ const PRODUCTS = [
     full: ['정제수', '글리세린', '부틸렌글라이콜', '카프릴릭/카프릭트라이글리세라이드', '세틸에틸헥사노에이트', '스테아릭애씨드', '세라마이드엔피', '병풀추출물', '마데카소사이드', '하이드로제네이티드레시틴', '스쿠알란', '판테놀', '카보머', '1,2-헥산다이올', '토코페롤']
   },
   {
-    id: 'm3', cat: 'cream', brand: '닥터지', name: '레드 블레미쉬 클리어 수딩 크림', price: 18430, list: 38000, vol: '70ml', ml: 70, chk: 1,
-    img: 'assets/prod-cream.png', rating: 4.7, reviews: 33890, form: '수분 젤 크림',
+    id: 'm3', cat: 'cream', brand: '닥터지', name: '레드 블레미쉬 클리어 수딩 크림', price: 25660, list: 38000, vol: '70ml', ml: 70, chk: 1,
+    img: 'assets/coupang/v85/m3.png', coupang: 'https://link.coupang.com/a/jYJPLjhkse', rating: 4.7, reviews: 33890, form: '수분 젤 크림',
     fit: { 건성: 72, 지성: 92, 복합성: 90, 중성: 84, 민감성: 84 },
     chips: [['시카 복합 성분', '진정'], ['나이아신아마이드', '유분 밸런스'], ['판테놀', '수분 유지']],
     scores: { 수분: 80, 진정: 92, 피지: 72, 모공: 62, 장벽: 66, 잡티: 44, 톤업: 12, 커버: 0, 탄력: 38 },
@@ -1505,7 +1529,7 @@ const PRODUCTS = [
 
   /* ---------- 선크림 ---------- */
   {
-    id: 'u1', cat: 'sun', brand: '조선미녀', name: '맑은쌀 선크림 SPF50+ PA++++', price: 16200, list: 18000, vol: '50ml', ml: 50, chk: 1,
+    id: 'u1', cat: 'sun', brand: '조선미녀', name: '맑은쌀 선크림 SPF50+ PA++++', price: 16200, list: 18000, vol: '50ml', ml: 50, chk: 1, asof: '2027-01-01',
     img: 'assets/coupang/u1.jpg', coupang: 'https://link.coupang.com/a/jXcP6yYZnE', rating: 4.8, reviews: 40120, form: '로션 크림',
     fit: { 건성: 92, 지성: 74, 복합성: 84, 중성: 90, 민감성: 82 },
     chips: [['쌀추출물 30%', '보습'], ['쌀발효여과물', '보습'], ['유기자차 필터', '자외선 차단']],
@@ -1518,8 +1542,8 @@ const PRODUCTS = [
     full: ['정제수', '쌀추출물', '다이부틸아디페이트', '프로판다이올', '다이에틸아미노하이드록시벤조일헥실벤조에이트', '폴리메틸실세스퀴옥세인', '에칠헥실트리아존', '메틸렌비스-벤조트리아졸릴테트라메틸부틸페놀', '코코-카프릴레이트/카프레이트', '다이에칠헥실부타미도트리아존', '글리세린', '부틸렌글라이콜', '락토바실러스/쌀발효물', '아스페르길루스발효물', '판테놀', '토코페롤']
   },
   {
-    id: 'u2', cat: 'sun', brand: '라운드랩', name: '자작나무 수분 선크림 SPF50+ PA++++', price: 16020, list: 25000, vol: '50ml', ml: 50, chk: 1,
-    img: 'assets/coupang/u2.png', coupang: 'https://link.coupang.com/a/jXcJMzn1Pw', rating: 4.8, reviews: 36710, form: '수분 크림',
+    id: 'u2', cat: 'sun', brand: '라운드랩', name: '자작나무 수분 선크림 SPF50+ PA++++', price: 25320, list: 25000, vol: '50ml', ml: 50, chk: 1,
+    img: 'assets/coupang/v85/u2.jpg', coupang: 'https://link.coupang.com/a/jYKynIjRDw', rating: 4.8, reviews: 36710, form: '수분 크림',
     fit: { 건성: 94, 지성: 72, 복합성: 84, 중성: 90, 민감성: 84 },
     chips: [['자작나무수액', '수분'], ['나이아신아마이드', '고른 톤'], ['유기자차 필터', '자외선 차단']],
     scores: { 수분: 88, 진정: 72, 피지: 46, 모공: 48, 장벽: 66, 잡티: 54, 톤업: 22, 커버: 0, 탄력: 50 },
@@ -1531,7 +1555,7 @@ const PRODUCTS = [
     full: ['정제수', '다이부틸아디페이트', '프로판다이올', '다이에틸아미노하이드록시벤조일헥실벤조에이트', '에칠헥실트리아존', '나이아신아마이드', '글리세린', '메틸렌비스-벤조트리아졸릴테트라메틸부틸페놀', '자작나무수액', '소듐하이알루로네이트', '하이알루로닉애씨드', '글리세릴글루코사이드', '다이에칠헥실부타미도트리아존', '판테놀', '쇠비름추출물', '아데노신', '토코페롤']
   },
   {
-    id: 'u3', cat: 'sun', brand: '스킨1004', name: '히알루-시카 워터핏 선세럼 SPF50+ PA++++', price: 20000, list: 0, vol: '50ml', ml: 50, chk: 1,
+    id: 'u3', cat: 'sun', brand: '스킨1004', name: '히알루-시카 워터핏 선세럼 SPF50+ PA++++', price: 20000, list: 0, vol: '50ml', ml: 50, chk: 1, asof: '2027-01-01',
     img: 'assets/coupang/u3.jpg', coupang: 'https://link.coupang.com/a/jXcH8EI7sO', rating: 4.7, reviews: 14920, form: '세럼',
     fit: { 건성: 80, 지성: 90, 복합성: 90, 중성: 88, 민감성: 86 },
     chips: [['병풀추출물', '진정'], ['히알루론산', '수분'], ['유기자차 필터', '자외선 차단']],
@@ -1602,8 +1626,8 @@ const PRODUCTS = [
 
   /* ---------- 쿠션 ---------- */
   {
-    id: 'k1', cat: 'cushion', brand: '티르티르', name: '마스크 핏 레드 쿠션 SPF40 PA++', price: 29000, list: 0, vol: '18g', ml: 18, chk: 1,
-    img: 'assets/coupang/k1.png', coupang: 'https://link.coupang.com/a/jXcyBhZzYi', rating: 4.6, reviews: 28950, form: '세미 글로우',
+    id: 'k1', cat: 'cushion', brand: '티르티르', name: '마스크 핏 레드 쿠션 SPF40 PA++', price: 16700, list: 0, vol: '18g', ml: 18, chk: 1,
+    img: 'assets/coupang/v85/k1.jpg', coupang: 'https://link.coupang.com/a/jYKtp7vzhc', rating: 4.6, reviews: 28950, form: '세미 글로우',
     fit: { 건성: 78, 지성: 82, 복합성: 84, 중성: 84, 민감성: 66 },
     chips: [['티타늄디옥사이드', '커버'], ['나이아신아마이드', '고른 톤'], ['병풀추출물', '진정']],
     scores: { 수분: 58, 진정: 50, 피지: 58, 모공: 74, 장벽: 40, 잡티: 34, 톤업: 62, 커버: 94, 탄력: 30 },
@@ -1641,8 +1665,8 @@ const PRODUCTS = [
     full: ['정제수', '사이클로펜타실록산', '티타늄디옥사이드', '에칠헥실메톡시신나메이트', '실리카', '부틸렌글라이콜', '다이메티콘', '황색산화철', '적색산화철', '흑색산화철', '나이아신아마이드', '아데노신', '소듐하이알루로네이트', '1,2-헥산다이올', '토코페롤']
   },
   {
-    id: 'k3', cat: 'cushion', brand: '라네즈', name: '네오 쿠션 매트 SPF46 PA++', price: 20550, list: 0, vol: '15g', ml: 15, chk: 1,
-    img: 'assets/coupang/k3.jpg', coupang: 'https://link.coupang.com/a/jXclw0rDdA', rating: 4.5, reviews: 21670, form: '매트',
+    id: 'k3', cat: 'cushion', brand: '라네즈', name: '네오 쿠션 매트 SPF46 PA++', price: 21700, list: 0, vol: '15g', ml: 15, chk: 1,
+    img: 'assets/coupang/v85/k3.jpg', coupang: 'https://link.coupang.com/a/jYJQlvXzQi', rating: 4.5, reviews: 21670, form: '매트',
     fit: { 건성: 56, 지성: 92, 복합성: 86, 중성: 78, 민감성: 68 },
     chips: [['실리카', '번들거림 정돈'], ['티타늄디옥사이드', '커버'], ['나이아신아마이드', '고른 톤']],
     scores: { 수분: 42, 진정: 44, 피지: 88, 모공: 84, 장벽: 32, 잡티: 30, 톤업: 56, 커버: 82, 탄력: 24 },
@@ -1660,8 +1684,8 @@ const PRODUCTS = [
     full: ['정제수', '사이클로펜타실록산', '티타늄디옥사이드', '실리카', '에칠헥실메톡시신나메이트', '부틸렌글라이콜', '나이아신아마이드', '메틸메타크릴레이트크로스폴리머', '황색산화철', '적색산화철', '흑색산화철', '아데노신', '글리세린', '토코페롤']
   },
   {
-    id: 'k4', cat: 'cushion', brand: '정샘물', name: '에센셜 스킨 누더 쿠션 SPF50+ PA+++', price: 22200, list: 0, vol: '14g+14g', ml: 28, chk: 1,
-    img: 'assets/coupang/k4.jpg', coupang: 'https://link.coupang.com/a/jXcxYjpdIG', rating: 4.7, reviews: 17820, form: '윤기 마무리',
+    id: 'k4', cat: 'cushion', brand: '정샘물', name: '에센셜 스킨 누더 쿠션 SPF50+ PA+++', price: 49400, list: 0, vol: '14g+14g', ml: 28, chk: 1,
+    img: 'assets/coupang/v85/k4.png', coupang: 'https://link.coupang.com/a/jYKsSQw1nw', rating: 4.7, reviews: 17820, form: '윤기 마무리',
     fit: { 건성: 90, 지성: 64, 복합성: 78, 중성: 88, 민감성: 74 },
     chips: [['글리세린', '촉촉한 마무리'], ['티타늄디옥사이드', '커버'], ['나이아신아마이드', '고른 톤']],
     scores: { 수분: 76, 진정: 52, 피지: 38, 모공: 60, 장벽: 48, 잡티: 32, 톤업: 58, 커버: 72, 탄력: 36 },
@@ -1694,8 +1718,8 @@ const PRODUCTS = [
     full: ['정제수', '다이부틸아디페이트', '티타늄디옥사이드', '글리세린', '나이아신아마이드', '다이에틸아미노하이드록시벤조일헥실벤조에이트', '에칠헥실트리아존', '프로판다이올', '적색산화철', '흰서양송로추출물', '토코페롤', '아데노신', '1,2-헥산다이올', '소듐하이알루로네이트']
   },
   {
-    id: 'p2', cat: 'toneup', brand: '달바', name: '워터풀 퍼플 톤업 선크림 SPF50+ PA++++', price: 39880, list: 0, vol: '50ml+50ml', ml: 100, chk: 1, tint: 'lavender',
-    img: 'assets/coupang/p2.jpg', coupang: 'https://link.coupang.com/a/jXcSwDaSnA', rating: 4.6, reviews: 12690, form: '수분 크림',
+    id: 'p2', cat: 'toneup', brand: '달바', name: '워터풀 퍼플 톤업 선크림 SPF50+ PA++++', price: 27800, list: 0, vol: '50ml+50ml', ml: 100, chk: 1, tint: 'lavender',
+    img: 'assets/coupang/v85/p2.jpg', coupang: 'https://link.coupang.com/a/jYKCAGGmey', rating: 4.6, reviews: 12690, form: '수분 크림',
     fit: { 건성: 84, 지성: 74, 복합성: 82, 중성: 86, 민감성: 72 },
     chips: [['라벤더빛 보정', '노란기 정돈'], ['유기자차 필터', '자외선 차단'], ['나이아신아마이드', '고른 톤']],
     scores: { 수분: 72, 진정: 52, 피지: 48, 모공: 54, 장벽: 48, 잡티: 48, 톤업: 92, 커버: 36, 탄력: 46 },
@@ -1732,6 +1756,34 @@ const PRODUCTS = [
     usage: '얼굴 중심부터 바깥으로 한 겹만 고르게 펴 발라 주세요.',
     full: ['정제수', '다이부틸아디페이트', '티타늄디옥사이드', '실리카', '프로판다이올', '나이아신아마이드', '에칠헥실트리아존', '다이에틸아미노하이드록시벤조일헥실벤조에이트', '글리세린', '적색산화철', '황색산화철', '토코페롤', '아데노신', '1,2-헥산다이올']
   }
+];
+
+/* v8.5(2027-01-02): 쿠팡 파트너스 수집 done 45건 중 검수 통과한 신규 22건.
+   판매처·상품명·용량·가격만 실측한 항목이고, 성분·점수·정가는 확인하지 않아 비워 둡니다(지어내지 않음).
+   dp: 없음, fit/scores/ing/chips 없음 → 점수 계산 함수들은 이 목록을 쓰지 않습니다 */
+const LITE = [
+  { id: 'c6', cat: 'cleanser', brand: '센카', name: '퍼펙트 휩 콜라겐 인 클렌징 폼', vol: '120g', ml: 120, price: 7200, coupang: 'https://link.coupang.com/a/jYKLAxRktM', img: 'assets/coupang/v85/c6.jpg', asof: '2027-01-02', chk: 1, lite: 1, cp: '센카 퍼펙트 휩 콜라겐 인 클렌징 폼, 120g, 1개' },
+  { id: 'c7', cat: 'cleanser', brand: '라로슈포제', name: '에빠끌라 퓨리파잉 포밍 젤', vol: '200ml', ml: 200, price: 27900, coupang: 'https://link.coupang.com/a/jYKMb1h64q', img: 'assets/coupang/v85/c7.png', asof: '2027-01-02', chk: 1, lite: 1, cp: '라로슈포제 에빠끌라 퓨리파잉 포밍젤, 200ml, 1개' },
+  { id: 'c11', cat: 'cleanser', brand: '아렌시아', name: '그린티 LHA 딥 포어 떡솝 클렌저', vol: '150g', ml: 150, price: 20980, coupang: 'https://link.coupang.com/a/jYKOkraiaq', img: 'assets/coupang/v85/c11.png', asof: '2027-01-02', chk: 1, lite: 1, cp: '아렌시아 그린티 LHA 딥 포어 떡솝 클렌저 150g+클렌징…' },
+  { id: 'c12', cat: 'cleanser', brand: '메이크프렘', name: '세이프 미 릴리프 모이스처 클렌징 폼', vol: '150ml', ml: 150, price: 16490, coupang: 'https://link.coupang.com/a/jYKO0yttEi', img: 'assets/coupang/v85/c12.jpg', asof: '2027-01-02', chk: 1, lite: 1, cp: '메이크프렘 세이프 미 릴리프 모이스처 클렌징 폼, 150ml,…' },
+  { id: 'o1', cat: 'oil', brand: '마녀공장', name: '퓨어 클렌징오일', vol: '200ml', ml: 200, price: 12500, coupang: 'https://link.coupang.com/a/jYKPwLlUt2', img: 'assets/coupang/v85/o1.jpg', asof: '2027-01-02', chk: 1, lite: 1, cp: '마녀공장 퓨어 클렌징 오일, 200ml, 1개' },
+  { id: 'o3', cat: 'oil', brand: '이니스프리', name: '애플씨드 클렌징 오일', vol: '150ml', ml: 150, price: 10330, coupang: 'https://link.coupang.com/a/jYKQzNtTau', img: 'assets/coupang/v85/o3.jpg', asof: '2027-01-02', chk: 1, lite: 1, cp: '이니스프리 애플 씨드 클렌징 오일, 150ml, 1개' },
+  { id: 'o4', cat: 'oil', brand: '바닐라코', name: '클린 잇 제로 클렌징 밤', vol: '100ml', ml: 100, price: 25500, coupang: 'https://link.coupang.com/a/jYKQ6HYEx2', img: 'assets/coupang/v85/o4.jpg', asof: '2027-01-02', chk: 1, lite: 1, cp: '바닐라코 클린 잇 제로 클렌징밤 오리지널, 100ml,…' },
+  { id: 'o5', cat: 'oil', brand: '스킨1004', name: '마다가스카르 센텔라 라이트 클렌징 오일', vol: '200ml', ml: 200, price: 24800, coupang: 'https://link.coupang.com/a/jYKRJbUkKG', img: 'assets/coupang/v85/o5.jpg', asof: '2027-01-02', chk: 1, lite: 1, cp: '스킨1004 마다가스카르 센텔라 라이트 클렌징 오일,…' },
+  { id: 'o6', cat: 'oil', brand: '일소', name: '슈퍼 멜팅 세범 소프트너', vol: '150ml', ml: 150, price: 26450, coupang: 'https://link.coupang.com/a/jYKSgrMUnc', img: 'assets/coupang/v85/o6.jpg', asof: '2027-01-02', chk: 1, lite: 1, cp: '짱구 일소 슈퍼 멜팅 세범 소프트너 + 제거기+…' },
+  { id: 'w1', cat: 'water', brand: '바이오더마', name: '센시비오 H2O', vol: '500ml', ml: 500, price: 13050, coupang: 'https://link.coupang.com/a/jYKSSoqpS8', img: 'assets/coupang/v85/w1.jpg', asof: '2027-01-02', chk: 1, lite: 1, cp: '바이오더마 센시비오 H2O, 1개, 500ml' },
+  { id: 'w2', cat: 'water', brand: '라운드랩', name: '1025 독도 클렌징 워터', vol: '400ml', ml: 400, price: 10210, coupang: 'https://link.coupang.com/a/jYKTszZTY4', img: 'assets/coupang/v85/w2.jpg', asof: '2027-01-02', chk: 1, lite: 1, cp: '라운드랩 1025 독도 클렌징워터, 400ml, 1개' },
+  { id: 't4', cat: 'toner', brand: '라운드랩', name: '자작나무 수분 토너', vol: '300ml', ml: 300, price: 13000, coupang: 'https://link.coupang.com/a/jYKYKh667U', img: 'assets/coupang/v85/t4.png', asof: '2027-01-02', chk: 1, lite: 1, cp: '라운드랩 자작나무 수분 토너, 300ml, 1개' },
+  { id: 't6', cat: 'toner', brand: '코스알엑스', name: '프로폴리스 시너지 토너', vol: '280ml', ml: 280, price: 12840, coupang: 'https://link.coupang.com/a/jYKZV3PJZs', img: 'assets/coupang/v85/t6.jpg', asof: '2027-01-02', chk: 1, lite: 1, cp: '코스알엑스 풀핏 프로폴리스 시너지 토너, 280ml, 1개' },
+  { id: 't9', cat: 'toner', brand: '스킨1004', name: '마다가스카르 센텔라 토닝 토너', vol: '210ml', ml: 210, price: 21700, coupang: 'https://link.coupang.com/a/jYK1ISmUGO', img: 'assets/coupang/v85/t9.jpg', asof: '2027-01-02', chk: 1, lite: 1, cp: '스킨1004 마다가스카르 센텔라 토닝 토너, 210ml, 1개' },
+  { id: 't10', cat: 'toner', brand: '이니스프리', name: '화산송이 파하 모공 매끈결 토너', vol: '170ml', ml: 170, price: 20000, coupang: 'https://link.coupang.com/a/jYK2eOIegm', img: 'assets/coupang/v85/t10.jpg', asof: '2027-01-02', chk: 1, lite: 1, cp: '이니스프리 화산송이 파하 모공 매끈결 토너…' },
+  { id: 'd1', cat: 'pad', brand: '메디힐', name: '마데카소사이드 흔적 패드', vol: '100매', price: 16000, coupang: 'https://link.coupang.com/a/jYK7h0eg9I', img: 'assets/coupang/v85/d1.jpg', asof: '2027-01-02', chk: 1, lite: 1, cp: '메디힐 마데카소사이드 흔적 패드, 100매입, 1개' },
+  { id: 'd2', cat: 'pad', brand: '스킨푸드', name: '캐롯 카로틴 카밍 워터 패드', vol: '60매', price: 13500, coupang: 'https://link.coupang.com/a/jYK7X3E5Lg', img: 'assets/coupang/v85/d2.jpg', asof: '2027-01-02', chk: 1, lite: 1, cp: '스킨푸드 캐롯 카로틴 카밍 워터 패드 250g, 60매입, 1개' },
+  { id: 'd3', cat: 'pad', brand: '리쥬란', name: '더마 힐러 포어 타이트닝 토너 패드', vol: '', price: 34580, coupang: 'https://link.coupang.com/a/jYK8vY29Qq', img: 'assets/coupang/v85/d3.jpg', asof: '2027-01-02', chk: 1, lite: 1, cp: '리쥬란 더마 힐러 포어 타이트닝 토너 패드…' },
+  { id: 'd4', cat: 'pad', brand: '스트라이덱스', name: '센서티브 패드', vol: '55매', price: 18940, coupang: 'https://link.coupang.com/a/jYK81v2BBk', img: 'assets/coupang/v85/d4.jpg', asof: '2027-01-02', chk: 1, lite: 1, cp: '스트라이덱스 센서티브 알로에 소프트 터치 패드,…' },
+  { id: 'd7', cat: 'pad', brand: '아누아', name: '어성초 77 클리어 패드', vol: '70매', price: 18780, coupang: 'https://link.coupang.com/a/jYLeN7y20a', img: 'assets/coupang/v85/d7.png', asof: '2027-01-02', chk: 1, lite: 1, cp: '아누아 어성초 77 클리어 패드 160ml, 70매입, 1개' },
+  { id: 'd8', cat: 'pad', brand: '코스알엑스', name: '원스텝 오리지널 클리어 패드', vol: '70매', price: 43160, coupang: 'https://link.coupang.com/a/jYLfrmsYQ8', img: 'assets/coupang/v85/d8.jpg', asof: '2027-01-02', chk: 1, lite: 1, cp: '코스알엑스 원스텝 오리지널 클리어 패드 140ml, 70매입,…' },
+  { id: 'd9', cat: 'pad', brand: '라운드랩', name: '1025 독도 패드', vol: '70매', price: 14800, coupang: 'https://link.coupang.com/a/jYLf0AEfim', img: 'assets/coupang/v85/d9.jpg', asof: '2027-01-02', chk: 1, lite: 1, cp: '라운드랩 1025 독도 패드 120g, 70매입, 1개' },
 ];
 
 const TINTS = {
@@ -1822,6 +1874,7 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const won = n => { const s = Number(n).toLocaleString('ko-KR'); return { ko: s + '원', en: '₩' + s, ja: s + 'ウォン', zh: s + '韩元' }[LANG]; };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const byId = id => PRODUCTS.find(p => p.id === id);
+const liteById = id => LITE.find(p => p.id === id), anyById = id => byId(id) || liteById(id), liteAsof = p => p.asof || PRICE_ASOF;
 const ingById = id => INGREDIENTS.find(i => i.id === id);
 const catById = id => CATS.find(c => c.id === id);
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2319,7 +2372,7 @@ function matchDetail(p) {
   return { kind: 'skin', tf, su, need, part, overlap, total: Math.round(overlap * 0.6 + tf * 0.4) };
 }
 const match = p => matchDetail(p).total;      /* 순서를 정할 때만 쓰는 내부 값입니다 */
-/* 쿠팡 링크가 연결된 15개만 구매로 잇습니다. 나머지 13개는 성분·정보만 보여 주고 뒤로 보냅니다 */
+/* 쿠팡 링크가 연결된 제품만 구매로 잇습니다(2027-01-02 v8.5: 성분 분석 17개 + 판매처·가격만 확인한 추가 22개). 링크가 없으면 성분·정보만 보여 주고 뒤로 보냅니다 */
 const BUY = p => !!p.coupang, GENERIC = p => p.img.includes('assets/prod-');
 const finishAdj = p => { const s = p.scores; return !S.finish ? 0 : S.finish === 'moist' ? (s.수분 - 60) * .25 : S.finish === 'light' ? ((s.피지 + s.수분) / 2 - 55) * .2 : ((s.피지 + s.모공) / 2 - 55) * .3; };
 const fitScore = p => match(p) + finishAdj(p);
@@ -2332,7 +2385,7 @@ function fitGrade(p) {
 }
 /* 실제 체크(사진·질문·고민)를 마친 사람인지. 체크 전이나 예시 화면에는 등급을 하나도 붙이지 않습니다 */
 const REAL = () => S.phase === 'done' && !isExample();
-const fitBd = p => { if (!REAL()) return ''; const g = fitGrade(p); return `<span class="bd g-${g}">${tx(FIT[g])}</span>`; };
+const fitBd = p => { if (!REAL() || p.lite) return ''; const g = fitGrade(p); return `<span class="bd g-${g}">${tx(FIT[g])}</span>`; };
 const ROLE_WHY = { 수분: '수분을 채우는 데 쓰이는 성분', 진정: '피부를 편안하게 하는 데 쓰이는 성분', 장벽: '피부 장벽 보습에 쓰이는 성분', 톤: '피부 톤 관리에 쓰이는 성분', 결: '피부 결 관리에 쓰이는 성분', 피지: '피지 관리에 쓰이는 성분', 자외선: '자외선 차단에 쓰이는 성분', 커버: '피부색을 보정하는 데 쓰이는 성분', 세정: '순한 세정에 쓰이는 성분' };
 const ingWhy = i => tx(i.id === 'bha' ? '각질·피지 관리에 쓰이는 성분' : i.id === 'niacinamide' ? '피지와 톤 관리에 쓰이는 성분' : ROLE_WHY[i.role]);
 const HELPS = { 수분: ['수분'], 진정: ['진정'], 모공: ['피지', '결'], 장벽: ['장벽'] }, ALSO = { niacinamide: '모공', panthenol: '장벽', cica: '장벽' };
@@ -2543,7 +2596,7 @@ function shadeHtml(p, full = false) {
   return `<ul class="shades" aria-label="${tx('호수와 톤')}">${p.shades.map(s => `<li class="${s === r ? 'on' : ''}"><i style="background:${s.swatch}"></i><b>${tx(s.code)}</b><span>${full ? tx(s.label) + ', ' : ''}${tx(UNDER[s.tone])}</span>${s === r ? `<em>${tx(S.unlocked ? '추천' : '예상')}</em>` : ''}</li>`).join('')}</ul>`;
 }
 const unverified = () => tx('검색 전 참고값이 포함되어 있어요. 실제 가격은 판매처에서 확인하세요.');
-const priceNote = p => BUY(p) ? tx('가격 기준 {d} · 변동 가능', { d: PRICE_ASOF }) : p?.chk === 0 ? tx('검색 전 참고값, 변동 가능') : tx('검색 기준가 · 변동 가능');
+const priceNote = p => BUY(p) ? tx('가격 기준 {d} · 변동 가능', { d: p.asof || PRICE_ASOF }) : p?.chk === 0 ? tx('검색 전 참고값, 변동 가능') : tx('검색 기준가 · 변동 가능');
 const unitPrice = p => { const x = altInfo(p); return tx('{u}당 {w}', { u: x.unit, w: won(x.u) }); };
 const MED_NOTE = () => tx('의료 진단이 아니에요. 사진의 밝기와 색, 내 답변으로 나눈 참고 등급이라 실제 피부 상태와 다를 수 있어요. 증상이 있으면 피부과에서 확인해 주세요.');
 const DEMO_NOTE = () => tx('등급은 들어 있는 성분과 내 답변을 기준으로 한 참고용이에요.') + ' ' + PRICE_LINE();
@@ -2629,13 +2682,27 @@ function altSection(p) {
 }
 /* to: 'ing'이면 성분·근거 자리로 바로 내려갑니다 */
 function openProduct(id, to = '') {
-  const p = byId(id);
+  const p = anyById(id); if (!p) return; if (p.lite) return openLite(id);
   Coach.scene(verdict(p).k === 'warn' ? 'conflict' : MAKEUP.includes(p.cat) ? 'shade' : 'product', p);
   Sheet.open({
     label: () => tx(catById(p.cat).name), cls: 'product', to,
     html: () => `${UI.hero(p)}<div class="k-secs">${REAL() ? fitSection(p) : ''}${ingSection(p)}${shadeSection(p)}${routineSection(p)}${altSection(p)}${scoreSection(p)}
       <section class="k-sec"><h3>${tx('사용법')}</h3><p>${pd(p, 'u')}</p></section></div><div class="k-fine"><p>${p.chk ? DEMO_NOTE() : unverified()}</p><p>${MED_NOTE()}</p></div>`,
     foot: () => { const has = inRoutine(p.id); return `<div class="k-cta"><button class="k-btn sub" data-act="${has ? 'remove' : 'add'}" data-id="${p.id}">${has ? tx('루틴에서 빼기') : tx('루틴에 넣기')}</button>${BUY(p) ? `<a class="k-btn main cp-go" href="${p.coupang}" target="_blank" rel="sponsored noopener">${tx('쿠팡에서 확인')}${icon('back', 'fwd')}</a>` : ''}</div><p class="k-ad">${BUY(p) ? AFFILIATE_NOTE() : tx('구매 링크 없이 성분과 정보만 보여 드리는 제품이에요.')}</p>`; }
+  });
+}
+
+/* v8.5: 쿠팡에서 판매처·가격만 확인한 제품(LITE)의 상세. 성분·점수·정가는 보여 드리지 않습니다 */
+function openLite(id) {
+  const p = liteById(id); if (!p) return;
+  Sheet.open({
+    label: () => tx(catById(p.cat).name), cls: 'product lite',
+    html: () => `<div class="hero">${pimg(p)}<div class="herob card"><p class="by">${brandOf(p.brand)}</p><h3 lang="ko">${p.name}</h3><div class="hprice">${priceBlock(p)}<p class="pnote">${tx('가격 기준 {d} · 변동 가능', { d: liteAsof(p) })}</p></div><p class="desc">${tx('쿠팡에서 판매처와 가격만 확인한 제품이에요. 성분과 점수는 아직 분석하지 않아서 보여 드리지 않아요.')}</p></div></div>
+      <div class="k-secs">
+        <section class="k-sec"><h3>${tx('쿠팡에서 확인한 내용')}</h3><dl class="dl"><div><dt>${tx('쿠팡 상품명')}</dt><dd lang="ko">${esc(p.cp || p.name)}</dd></div><div><dt>${tx('용량')}</dt><dd>${p.vol || tx('용량 확인 중')}</dd></div><div><dt>${tx('쿠팡 실측가')}</dt><dd>${won(p.price)} · ${tx('{d} 기준', { d: liteAsof(p) })}</dd></div></dl><p class="hint">${tx('가격은 달라질 수 있어요. 구매하기 전에 판매처에서 확인해 주세요.')}</p></section>
+        <section class="k-sec"><h3>${tx('성분·점수 정보 준비 중')}</h3><p class="hint">${tx('이 제품은 성분과 피부 적합도를 분석하기 전이라 점수·등급을 보여 드리지 않아요.')}</p></section>
+      </div><div class="k-fine"><p>${MED_NOTE()}</p></div>`,
+    foot: () => `<div class="k-cta"><a class="k-btn main cp-go" href="${p.coupang}" target="_blank" rel="sponsored noopener">${tx('쿠팡에서 확인')}${icon('back', 'fwd')}</a></div><p class="k-ad">${AFFILIATE_NOTE()}</p>`
   });
 }
 
@@ -2761,10 +2828,10 @@ const prow = p => `<button class="prow" data-act="product" data-id="${p.id}">${p
 
 /* 구매 안내 */
 function openBuy(id) {
-  const p = byId(id); if (!BUY(p)) { openProduct(id); return; }
+  const p = anyById(id); if (!p) return; if (!BUY(p)) { openProduct(id); return; }
   Sheet.open({
     label: () => tx('구매 안내'), size: 'auto', cls: 'buy',
-    html: () => `<p class="ad">${bd(tx('광고'))}<span>${AFFILIATE_NOTE()}</span></p><div class="buyrow card">${pimg(p)}<div><small>${brandOf(p.brand)}</small><b lang="ko">${p.name}</b><p>${priceHtml(p)}<span>${p.vol} · ${priceNote(p)}</span></p></div></div>
+    html: () => `<p class="ad">${bd(tx('광고'))}<span>${AFFILIATE_NOTE()}</span></p><div class="buyrow card">${pimg(p)}<div><small>${brandOf(p.brand)}</small><b lang="ko">${p.name}</b><p>${priceHtml(p)}<span>${p.vol || tx('용량 확인 중')} · ${priceNote(p)}</span></p></div></div>
       <p class="hint">${tx('가격은 달라질 수 있어요. 구매하기 전에 판매처에서 확인해 주세요.')}</p>`,
     foot: () => `<div class="k-cta"><button class="k-btn sub" data-act="close">${tx('취소')}</button><a class="k-btn main cp-go" href="${p.coupang}" target="_blank" rel="sponsored noopener">${tx('쿠팡에서 확인')}${icon('back', 'fwd')}</a></div>`
   });
@@ -2856,7 +2923,7 @@ function openRecClear() {
   Sheet.open({ label: () => tx('기록 지우기'), size: 'auto', cls: 'recclear', html: () => `<div class="card"><p>${tx('이 기기에 남은 체크 기록 {n}개와 저장한 제품 {m}개를 지울까요? 되돌릴 수 없어요.', { n: LOG.length, m: FAV.length })}</p></div>`,
     foot: () => `<div class="k-cta"><button class="k-btn sub" data-act="close-all">${tx('취소')}</button><button class="k-btn main" data-act="rec-wipe">${tx('지우기')}</button></div>` });
 }
-const openFavList = () => Sheet.open({ label: () => tx('저장한 제품 {n}개', { n: FAV.length }), size: 'auto', cls: 'favlist', html: () => `<div class="card"><ul class="reps">${FAV.map(byId).map(p => `<li>${prow(p)}</li>`).join('')}</ul></div>` });
+const openFavList = () => Sheet.open({ label: () => tx('저장한 제품 {n}개', { n: FAV.length }), size: 'auto', cls: 'favlist', html: () => `<div class="card"><ul class="reps">${FAV.map(anyById).filter(Boolean).map(p => `<li>${prow(p)}</li>`).join('')}</ul></div>` });
 
 /* ==========================================================================
    8. 동작 연결
@@ -3001,7 +3068,7 @@ const offOf = p => BUY(p) ? cpnOff(p) : 0;
 const unitOf = p => /g/.test(p.vol) && !/ml/.test(p.vol) ? 'g' : 'ml';
 const unitLine = p => { if (!p.ml) return ''; const u = unitOf(p), n = u === 'g' ? 10 : 100; return tx('{u}당 {w}', { u: n + u, w: won(Math.round(p.price / p.ml * n)) }); };
 /* 가격 블록: 1행 할인율과 가격, 2행 정가·용량·용량당 가격 */
-const priceBlock = p => `<div class="pb"><p class="pb1">${offOf(p) ? `<em class="pb-off">-${offOf(p)}%</em>` : ''}<span class="pb-w">${tx(BUY(p) ? '쿠팡 {w}' : p.chk ? '기준가 {w}' : '참고값 {w}', { w: `<b>${won(p.price)}</b>` })}</span></p><p class="pb2">${[offOf(p) ? `<s>${won(p.list)}</s>` : '', `<span>${p.vol}</span>`, unitLine(p) ? `<span>${unitLine(p)}</span>` : ''].filter(Boolean).join(' ')}</p></div>`;
+const priceBlock = p => `<div class="pb"><p class="pb1">${offOf(p) ? `<em class="pb-off">-${offOf(p)}%</em>` : ''}<span class="pb-w">${tx(BUY(p) ? '쿠팡 {w}' : p.chk ? '기준가 {w}' : '참고값 {w}', { w: `<b>${won(p.price)}</b>` })}</span></p><p class="pb2">${[offOf(p) ? `<s>${won(p.list)}</s>` : '', `<span>${p.vol || tx('용량 확인 중')}</span>`, unitLine(p) ? `<span>${unitLine(p)}</span>` : ''].filter(Boolean).join(' ')}</p></div>`;
 const priceBd = p => BUY(p) ? bd(tx('쿠팡 보기'), 'src') : bd(tx('제휴 링크 준비 중'), 'muted');
 const PRICE_LINE = () => tx('쿠팡가는 {d} 실측 기준이고, 나머지는 검색 기준가예요. 판매처와 시점에 따라 달라질 수 있어요.', { d: PRICE_ASOF });
 function toneName(t = toneResult()) { return tx(t.season + ' ' + t.sub); }
@@ -3042,6 +3109,12 @@ function row(p, step = 0) {
     <p class="whyl">${whyLine(p)}</p>${shadeHtml(p)}${chipHtml(p, true)}${alertHtml(p)}${altHtml(p)}
     <div class="pi-b">${tog}<button class="btn sub buy" data-act="${BUY(p) ? 'buy' : 'product'}" data-id="${p.id}">${BUY(p) ? tx('쿠팡에서 보기') : tx('성분·정보 보기')}</button></div></article>`;
 }
+function lrow(p) {
+  const nm = esc(brandOf(p.brand) + ' ' + p.name);
+  return `<article class="pi card litecard"><button class="pt" data-act="product" data-id="${p.id}" aria-label="${nm} ${tx('상세 보기')}">${pimg(p)}<span class="pt-t"><span class="by">${brandOf(p.brand)}</span><h3 lang="ko">${p.name}</h3><span class="pr">${priceHtml(p)}<small>${unitLine(p)}</small>${priceBd(p)}</span><span class="sp">${p.vol || tx('용량 확인 중')}</span></span></button>
+    <p class="whyl">${tx('가격과 판매처만 확인했어요 · {d} 기준', { d: liteAsof(p) })}</p>
+    <div class="pi-b"><button class="btn sub buy" data-act="buy" data-id="${p.id}">${tx('쿠팡에서 보기')}</button></div></article>`;
+}
 const tblBtn = () => `<button class="pill" data-act="table" data-id="${S.table ? 0 : 1}">${S.table ? tx('카드로 보기') : tx('표로 보기')}</button>`;
 const skinBase = () => tx(REAL() ? '내 피부' : '예시 피부');
 /* 구매 링크가 없는 제품은 접어서 뒤에 둡니다 */
@@ -3049,7 +3122,12 @@ const infoOnly = (L, body) => L.length ? `<details class="more"><summary>${tx('�
 const CAPS = [[30000, '3만 원'], [50000, '5만 원'], [0, '제한 없음']];
 function vRoutine() {
   const top = `<div class="stick"><h1 class="in">${tx('루틴')}</h1><div class="strip" data-keep="cat-cat" role="tablist" aria-label="${tx('카테고리')}">${catTabs(S.cat, 'cat', { id: 'mine', name: '내 루틴' })}</div></div>`;
-  if (S.cat !== 'mine') { const L = sortList(ranked(S.cat)), A = L.filter(BUY), B = L.filter(p => !BUY(p)), c = catById(S.cat); return top + `<div class="in"><h2 class="sr">${tx(c.name)}</h2>${adHtml()}<div class="bar2"><span class="cnt"><b>${tx('{b} 기준 {n}개', { b: skinBase(), n: A.length })}</b><small>${tx(REAL() ? '성분 기준 참고 등급' : '예시 피부 기준이에요. 체크하면 내 피부로 바뀌어요')}</small></span>${tblBtn()}</div></div>${S.table ? tableHtml(A) : A.map(p => row(p)).join('')}<div class="in">${infoOnly(B, B.map(p => prow(p)).join(''))}</div>${footHtml()}`; }
+  if (S.cat !== 'mine') {
+    const L = sortList(ranked(S.cat)), A = L.filter(BUY), B = L.filter(p => !BUY(p)), c = catById(S.cat), LT = sortLites(LITE.filter(p => p.cat === S.cat), S.sort);
+    const head = (A.length ? tx('{b} 기준 {n}개', { b: skinBase(), n: A.length }) : '') + (A.length && LT.length ? ' · ' : '') + (LT.length ? tx('쿠팡 실측 추가 {n}개', { n: LT.length }) : '');
+    const hint = A.length ? tx(REAL() ? '성분 기준 참고 등급' : '예시 피부 기준이에요. 체크하면 내 피부로 바뀌어요') : tx('가격과 판매처만 확인했어요 · {d} 기준', { d: PRICE_ASOF });
+    return top + `<div class="in"><h2 class="sr">${tx(c.name)}</h2>${adHtml()}<div class="bar2"><span class="cnt"><b>${head}</b><small>${hint}</small></span>${tblBtn()}</div></div>${S.table ? tableHtml(A) : A.map(p => row(p)).join('')}${LT.map(p => lrow(p)).join('')}<div class="in">${infoOnly(B, B.map(p => prow(p)).join(''))}</div>${footHtml()}`;
+  }
   const L = S.routine[S.slot].map(byId), T = routineTotals(), R = judge(S.routine[S.slot], S.slot);
   return top + `<div class="in">${seg([['am', tx('아침')], ['pm', tx('저녁')]], S.slot, k => `data-act="slot" data-id="${k}"`, tx('시간대'), 'big')}
     <section class="card total"><p class="lab">${tx('새로 살 제품 {n}개 · 아침과 저녁 합계', { n: T.need.length })}</p><p class="big">${won(T.now)}</p><p class="tsub">${[T.owned ? tx('집에 있는 {n}개는 뺐어요', { n: T.owned }) : tx('집에 있는 제품은 ‘이미 있어요’를 눌러 빼세요'), T.over > 0 ? tx('예산보다 {w} 많아요', { w: won(T.over) }) : ''].filter(Boolean).join(' · ')}</p>
@@ -3290,7 +3368,8 @@ let INDEX = null;
 const buildIndex = () => INDEX || (INDEX = {
   ing: INGREDIENTS.map(i => ({ x: i, t: norm([i.ko, i.en, i.role, ...(TR[i.role] || []), ...(IT[i.id].n || [])].join('|').replace(/\|/g, '\u0001')), c: cho(i.ko) })),
   prod: PRODUCTS.map(p => ({ x: p, t: norm([p.name, p.brand, BRAND[p.brand] || '', catById(p.cat).name, ...(TR[catById(p.cat).name] || [])].join('\u0001')), c: cho(p.brand + p.name) })),
-  guide: GUIDES.map(g => ({ x: g, t: norm([...g.name, ...g.sub, ...(g.notes ? g.notes.flatMap(n => n.slice(1)) : [])].join('\u0001')), c: cho(g.name[0]) }))
+  guide: GUIDES.map(g => ({ x: g, t: norm([...g.name, ...g.sub, ...(g.notes ? g.notes.flatMap(n => n.slice(1)) : [])].join('\u0001')), c: cho(g.name[0]) })),
+  lite: LITE.map(p => ({ x: p, t: norm([p.name, p.brand, BRAND[p.brand] || '', catById(p.cat).name, ...(TR[catById(p.cat).name] || [])].join('\u0001')), c: cho(p.brand + p.name) }))
 });
 /* 검색: ① 고민 사전 ② 성분 이름·역할 ③ 제품명·브랜드·파트 ④ 가이드 이름·노트. 모두 부분 일치와 초성을 받습니다 */
 function search(q) {
@@ -3305,14 +3384,15 @@ function search(q) {
   const mix = (f, all) => hit.length ? (joined ? hit.map(f).filter(a => a.length).reduce((a, b) => a ? cross(a, b) : b, null) || [] : uniq(hit.flatMap(f))) : [];
   const I = buildIndex(), by = L => latin1 ? [] : L.filter(o => o.t.includes(n) || (c1 && o.c.includes(j)) || (!c1 && n.length > 1 && jamo(o.t).includes(j))).map(o => o.x);
   const nameHit = by(I.prod);
-  return { ings: uniq([...mix(ingsOf), ...by(I.ing)]), prods: uniq([...mix(prodsOf), ...nameHit]), guides: uniq([...mix(guidesOf), ...by(I.guide)]), note: hit.length === 1 ? hit[0].note : '', c: hit[0] && (hit.length === 1 || !joined) ? hit[0] : null };
+  return { ings: uniq([...mix(ingsOf), ...by(I.ing)]), prods: uniq([...mix(prodsOf), ...nameHit]), guides: uniq([...mix(guidesOf), ...by(I.guide)]), lites: by(I.lite), note: hit.length === 1 ? hit[0].note : '', c: hit[0] && (hit.length === 1 || !joined) ? hit[0] : null };
 }
 
 /* ==========================================================================
    둘러보기: 1단계 파트 → 2단계 고민·스타일
    ========================================================================== */
 const PARTS = [
-  { id: 'all', name: '전체' }, { id: 'cleanser', name: '폼클렌징', cats: ['cleanser'] }, { id: 'toner', name: '토너', cats: ['toner'] }, { id: 'serum', name: '세럼', cats: ['serum'] },
+  { id: 'all', name: '전체' }, { id: 'cleanser', name: '폼클렌징', cats: ['cleanser'] }, { id: 'oil', name: '클렌징오일·밤', cats: ['oil'] }, { id: 'water', name: '클렌징워터', cats: ['water'] },
+  { id: 'toner', name: '토너', cats: ['toner'] }, { id: 'pad', name: '토너패드', cats: ['pad'] }, { id: 'serum', name: '세럼', cats: ['serum'] },
   { id: 'cream', name: '수분크림', cats: ['cream'] }, { id: 'sun', name: '선크림', cats: ['sun'] }, { id: 'toneup', name: '톤업', cats: ['toneup'] }, { id: 'base', name: '비비·쿠션', cats: ['bb', 'cushion'] },
   { id: 'hair', name: '헤어', sub: '스타일·염색·케어', hall: 'hair' }, { id: 'scent', name: '향수', sub: '무드별 추천', hall: 'scent' }, { id: 'body', name: '바디·립·그루밍', sub: '로션부터 면도까지', hall: 'body' }, { id: 'men', name: '남자전용관', sub: '올인원·헤어·향수', hall: 'men' }
 ];
@@ -3371,9 +3451,10 @@ function prodsAll(cs) {
 }
 function exData(k) {
   const e = EX[k], P = partOf(e.part), q = e.q.trim(), done = d => { const fit = e.fitOnly && REAL() ? d.prods.filter(p => fitGrade(p) === 'good') : d.prods; return { ...d, cut: d.prods.length - fit.length, prods: sortProds(fit, sortOf(e)) }; };
-  if (q) { const r = search(q); return done({ q, cs: r && r.c ? [r.c] : [], combo: r && r.combo, prods: r ? r.prods : [], guides: r ? r.guides : [], note: r && r.note, c: r && r.c }); }
+  const lites0 = e.needs.length ? [] : LITE.filter(l => !P.cats || P.cats.includes(l.cat));
+  if (q) { const r = search(q); return done({ q, cs: r && r.c ? [r.c] : [], combo: r && r.combo, prods: r ? r.prods : [], guides: r ? r.guides : [], note: r && r.note, c: r && r.c, lites: r && r.lites ? r.lites : [] }); }
   const cs = e.needs.map(concern), base = !cs.length ? ranked('all') : cs.length === 1 ? prodsOf(cs[0]) : prodsAll(cs);
-  return done({ prods: P.cats ? base.filter(p => P.cats.includes(p.cat)) : base, guides: [], all: base.length, c: cs[0] || null, cs });
+  return done({ prods: P.cats ? base.filter(p => P.cats.includes(p.cat)) : base, guides: [], all: base.length, c: cs[0] || null, cs, lites: lites0 });
 }
 /* 헤어·향수·바디·남자전용관: 기본 화면에서는 접어 두고 "더 보기"를 누르면 열립니다 */
 function hallData(e) {
@@ -3405,23 +3486,26 @@ function exFilters(e, pc) {
 const exDirty = e => Object.keys(EX0).some(k => k !== 'more' && String(e[k]) !== String(EX0[k]));
 /* 고른 조건으로 실제 계산한 결과 요약. 결과가 없으면 만들지 않습니다 */
 function exBanner(e, D, np) {
-  if (!D.prods.length) return '';
-  const q = e.q.trim(), P = partOf(e.part), part = !q && e.part !== 'all', conds = q ? [D.combo || (D.c ? tx(D.c.k) : esc(q))] : e.needs.map(n => tx(n)), ni = D.prods.length - np;
+  if (!D.prods.length && !(D.lites || []).length) return '';
+  const q = e.q.trim(), P = partOf(e.part), part = !q && e.part !== 'all', conds = q ? [D.combo || (D.c ? tx(D.c.k) : esc(q))] : e.needs.map(n => tx(n)), ni = D.prods.length - np, nl = (D.lites || []).length;
   const box = (t, b, s) => `<section class="xsec"><small>${tx(t)}</small><p><b>${b}</b></p>${s ? `<p class="xs">${s}</p>` : ''}</section>`;
-  if (!conds.length && !part) { const B = D.prods.filter(BUY); return box('지금 목록', tx('쿠팡 실측 {n}개 · 할인 중 {m}개 · {d} 기준', { n: B.length, m: B.filter(p => offOf(p)).length, d: PRICE_ASOF }), ''); }
+  if (!conds.length && !part) { const B = D.prods.filter(BUY), nl = (D.lites || []).length; return box('지금 목록', tx('쿠팡 실측 {n}개 · 할인 중 {m}개 · {d} 기준', { n: B.length + nl, m: B.filter(p => offOf(p)).length, d: PRICE_ASOF }), ''); }
   const has = i => D.prods.filter(p => p.ing.includes(i.id)).length, L = D.cs.map(ingsOf), names = A => A.slice(0, 3).map(ingName).join(', ');
   const both = L.length > 1 ? L[0].filter(i => L.every(x => x.includes(i)) && has(i)) : [], any = [...new Set(L.flat())].filter(has).sort((a, b) => has(b) - has(a));
-  return box(D.combo || conds.length + part > 1 ? '오늘의 교집합' : '지금 고른 조건', [conds.join(' × '), np ? tx('{p} {n}개', { p: tx(part ? P.name : '제품'), n: np }) : '', ni ? tx('정보만 {n}개', { n: ni }) : ''].filter(Boolean).join(' · '),
+  return box(D.combo || conds.length + part > 1 ? '오늘의 교집합' : '지금 고른 조건', [conds.join(' × '), np + nl ? tx('{p} {n}개', { p: tx(part ? P.name : '제품'), n: np + nl }) : '', ni ? tx('정보만 {n}개', { n: ni }) : ''].filter(Boolean).join(' · '),
     both.length ? tx('같이 쓰는 성분 {i}', { i: names(both) }) : any.length ? tx('이 제품들에 든 성분 {i}', { i: names(any) }) : '');
 }
 const exRail = (key, title, sub, L, cs) => L.length ? `<section class="xrail"><h3>${tx(title)}</h3><p>${sub}</p><div class="rail" data-keep="${key}" role="group" aria-label="${tx(title)}">${L.map((p, i) => pcard(p, i, cs)).join('')}</div></section>` : '';
-/* 순서: 파트 → 고민 → 정렬 바 → 개수와 기준 → 광고 고지 → 교집합 → 가로 목록 → 전체 제품 → 안내·전용관 */
+/* v8.5: 판매처·가격만 확인한 추가 제품(LITE) 묶음 */
+const sortLites = (L, srt) => { const u = p => p.ml ? p.price / p.ml : Infinity; return [...L].sort(srt === 'unit' ? (a, b) => u(a) - u(b) : (a, b) => a.price - b.price); };
+const liteBlock = (L, srt) => `<section class="liteblock"><h3 class="xall">${tx('쿠팡 실측 추가 제품 ({n})', { n: L.length })}</h3><p class="hint">${tx('판매처와 가격만 확인한 제품이에요. 성분·피부 적합도는 준비 중이라 점수와 등급을 드리지 않아요.')}</p><div class="grid">${sortLites(L, srt).map((p, i) => lcard(p, i)).join('')}</div></section>`;
+/* 순서: 파트 → 고민 → 정렬 바 → 개수와 기준 → 광고 고지 → 교집합 → 가로 목록 → 전체 제품 → 추가 제품 → 안내·전용관 */
 function exHtml(k) {
-  const e = EX[k], pc = k === 'pc', q = e.q.trim(), P = partOf(e.part), D = exData(k), np = D.prods.filter(BUY).length, ng = D.guides.length, any = D.prods.length + ng, srt = sortOf(e), only = e.fitOnly && REAL();
+  const e = EX[k], pc = k === 'pc', q = e.q.trim(), P = partOf(e.part), D = exData(k), LT = D.lites || [], np = D.prods.filter(BUY).length, ng = D.guides.length, any = D.prods.length + ng + LT.length, srt = sortOf(e), only = e.fitOnly && REAL();
   const chips = `<div class="strip ex-part" data-keep="ex-part" role="tablist" aria-label="${tx('제품 파트')}">${PARTS.filter(p => !p.hall).map(p => `<button type="button" role="tab" aria-selected="${!q && e.part === p.id}" class="${!q && e.part === p.id ? 'on' : ''}" data-act="ex-part" data-id="${p.id}">${tx(pc && p.id === 'base' ? '비비/쿠션' : p.name)}</button>`).join('')}</div>`;
-  const count = [np || !ng ? tx('<b>제품 {n}개</b>', { n: np }) : '', !np && D.prods.length ? tx('정보만 {n}개', { n: D.prods.length }) : '', ng ? tx('<b>가이드 {n}개</b>', { n: ng }) : ''].filter(Boolean).join(' · ');
+  const count = [np + LT.length || !ng ? tx('<b>제품 {n}개</b>', { n: np + LT.length }) : '', !np && D.prods.length ? tx('정보만 {n}개', { n: D.prods.length }) : '', ng ? tx('<b>가이드 {n}개</b>', { n: ng }) : ''].filter(Boolean).join(' · ');
   const bar = `<div class="ex-sort" role="group" aria-label="${tx('정렬')}"><button type="button" class="sortb" data-act="ex-sort" data-id="${k}" aria-haspopup="dialog" aria-label="${esc(tx('정렬 바꾸기, 지금 {s}', { s: sortName(srt) }))}">${sortName(srt)}${icon('down')}</button>${REAL() ? chip(tx('잘 맞음만'), e.fitOnly, 'data-act="ex-fit"') : ''}${exDirty(e) ? `<button type="button" class="pill" data-act="ex-reset">${tx('초기화')}</button>` : ''}</div>`;
-  const cnt = `<div class="ex-cnt"><p role="status">${count}</p>${D.prods.length ? `<small>${tx(EX_SORTS.find(x => x[0] === srt)[2](), { d: PRICE_ASOF })}</small>` : ''}</div>`;
+  const cnt = `<div class="ex-cnt"><p role="status">${count}</p>${D.prods.length || LT.length ? `<small>${tx(EX_SORTS.find(x => x[0] === srt)[2](), { d: PRICE_ASOF })}</small>` : ''}</div>`;
   let body;
   if (!any && only && D.cut) body = `<div class="card empty"><p><b>${tx('이 조건에는 잘 맞음 등급인 제품이 없어요')}</b>${tx('등급을 가리지 않으면 {n}개 있어요.', { n: D.cut })}</p><button type="button" class="btn sub wide" data-act="ex-fit">${tx('모든 등급 보기')}</button></div>`;
   else if (!any && !q && D.cs.length > 1 && !D.all) body = `<div class="card dzero"><p class="zt">${tx('{x} 같이 잡는 성분·제품 {n}건', { x: e.needs.map(n => tx(n)).join(' × '), n: 0 })}</p><p class="zm">${tx(D.cs.length > 2 ? '모두 되는 항목은 지금 목록에 없어요' : '둘 다 되는 항목은 지금 목록에 없어요')}</p><p class="hint">${tx('고른 고민을 한 번에 챙기는 제품이 없어서, 고민마다 따로 나눴어요.')}</p></div><section class="rel dPairs"><h2>${tx('따로 챙기기 좋은 짝')}</h2>${adHtml()}${D.cs.map((c, i) => pairCard(String(i + 1), tx('{k}에 좋은 성분·제품', { k: tx(c.k) }), ingsOf(c).slice(0, 5), prodsOf(c).slice(0, 3))).join('')}</section>`;
@@ -3430,7 +3514,7 @@ function exHtml(k) {
     /* 가로 목록은 기본순일 때만: 정렬을 고른 사람에게는 정렬한 목록이 바로 보이게 합니다 */
     const rails = q || srt ? '' : exRail('rail-off', '실측가 내려간 순', tx('정가 대비 할인율이 큰 제품부터예요 · {d} 실측', { d: PRICE_ASOF }), D.prods.filter(p => offOf(p)).sort((a, b) => offOf(b) - offOf(a) || a.price - b.price).slice(0, 8), D.cs)
       + (REAL() && !e.fitOnly ? exRail('rail-fit', '내 피부에 잘 맞음', tx('{b} 기준 추정이고 성분으로 본 참고 등급이에요', { b: tx(S.basis === '고민 선택' ? '고른 고민' : S.basis) }), D.prods.filter(p => BUY(p) && fitGrade(p) === 'good').slice(0, 5), D.cs) : '');
-    body = `${np ? adHtml() : ''}${D.note ? `<p class="hint">${tx(D.note)}</p>` : ''}${exBanner(e, D, np)}${D.cs.length === 1 ? concernCard(D.c) : ''}${rails}${np && !q ? `<h3 class="xall">${tx('전체 제품 ({n})', { n: np })}</h3>` : ''}${D.prods.length ? prodGroups(D.prods, D.c, { cs: D.cs, flat: !!srt }) + `<p class="hint pricehint">${PRICE_LINE()}</p>` : ''}${ng ? `<div class="grid"><h3 class="ghead">${tx('관련 가이드 {n}개', { n: ng })}</h3>${D.guides.map((g, i) => gcard(g, i)).join('')}</div>${hairAI(D.guides) ? `<p class="ex-note">${hairAI(D.guides)}</p>` : ''}` : ''}`;
+    body = `${np || LT.length ? adHtml() : ''}${D.note ? `<p class="hint">${tx(D.note)}</p>` : ''}${exBanner(e, D, np)}${D.cs.length === 1 ? concernCard(D.c) : ''}${rails}${np && !q ? `<h3 class="xall">${tx('성분 분석 제품 ({n})', { n: np })}</h3>` : ''}${D.prods.length ? prodGroups(D.prods, D.c, { cs: D.cs, flat: !!srt }) + `<p class="hint pricehint">${PRICE_LINE()}</p>` : ''}${LT.length ? liteBlock(LT, srt) : ''}${ng ? `<div class="grid"><h3 class="ghead">${tx('관련 가이드 {n}개', { n: ng })}</h3>${D.guides.map((g, i) => gcard(g, i)).join('')}</div>${hairAI(D.guides) ? `<p class="ex-note">${hairAI(D.guides)}</p>` : ''}` : ''}`;
   }
   return `${pc ? '' : `<h2 class="sec">${tx('제품 둘러보기')}</h2>`}<div class="ex-stick">${chips}${exFilters(e, pc)}${bar}</div>${cnt}${body}${q ? '' : hallsHtml(e, !np)}`;
 }
@@ -3446,6 +3530,13 @@ function pcard(p, i = 0, cs = null) {
   return `<article class="pcard${buy ? '' : ' info'}" style="--i:${i}"><button type="button" class="pc-main" data-act="product" data-id="${p.id}"><span class="pc-img">${pimg(p)}${g ? `<span class="ov tl">${g}</span>` : ''}<span class="ov bl">${bd(tx(buy ? '쿠팡 실측가' : p.chk ? '기준가' : '참고값'), buy ? 'src' : '')}</span></span><span class="pc-t"><small>${brandOf(p.brand)} · ${tx(catById(p.cat).name)}</small><b lang="ko">${baseName(p)}</b></span></button>${favBtn(p)}
     <div class="pc-b">${priceBlock(p)}<p class="pc-w">${whyLine(p, cs)}</p>${buy ? '' : `<p class="pc-n">${tx('제휴 링크 준비 중')}</p>`}</div>
     <div class="pc-a"><button type="button" class="pc-btn" data-act="evid" data-id="${p.id}" aria-label="${nm} ${ev}">${ev}</button>${buy ? `<a class="pc-btn go" href="${p.coupang}" target="_blank" rel="sponsored noopener" aria-label="${nm} ${go}">${go}</a>` : ''}</div></article>`;
+}
+/* v8.5: 판매처·가격만 확인한 추가 제품 카드. 등급·성분 문구 대신 확인한 사실만 적습니다 */
+function lcard(p, i = 0) {
+  const nm = esc(brandOf(p.brand) + ' ' + baseName(p));
+  return `<article class="pcard litecard" style="--i:${i}"><button type="button" class="pc-main" data-act="product" data-id="${p.id}"><span class="pc-img">${pimg(p)}<span class="ov bl">${bd(tx('쿠팡 실측가'), 'src')}</span></span><span class="pc-t"><small>${brandOf(p.brand)} · ${tx(catById(p.cat).name)}</small><b lang="ko">${baseName(p)}</b></span></button>${favBtn(p)}
+    <div class="pc-b">${priceBlock(p)}<p class="pc-w">${tx('가격과 판매처만 확인했어요 · {d} 기준', { d: liteAsof(p) })}</p></div>
+    <div class="pc-a"><button type="button" class="pc-btn" data-act="product" data-id="${p.id}" aria-label="${nm} ${tx('상세 보기')}">${tx('상세 보기')}</button><a class="pc-btn go" href="${p.coupang}" target="_blank" rel="sponsored noopener" aria-label="${nm} ${tx('쿠팡 보기')}">${tx('쿠팡 보기')}</a></div></article>`;
 }
 const renderEx = k => { const r = $(k === 'pc' ? '#ex-pc' : '#ex-home'); if (r) swap(r, exHtml(k)); if (k === 'pc') { const c = $('#sec-products .x'), i = $('#ex-q'); if (c) c.hidden = !EX.pc.q; if (i && i.value !== EX.pc.q) i.value = EX.pc.q; } };
 document.addEventListener('toggle', ev => { const t = ev.target; if (t.matches && t.matches('[data-more]') && t.isConnected) EX[exKey(t)].more = t.open; }, true);
